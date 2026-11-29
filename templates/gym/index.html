@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torque Athletic Club | Strength, HIIT, boxing, spin and recovery</title>
+  <meta name="description" content="Torque is a training club on Foundry Row with 68 coached classes a week: strength, HIIT, boxing, spin, yoga and recovery. Claim a free week, no card needed.">
+  <meta name="theme-color" content="#0d0f12">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Torque Athletic Club | Built in the reps">
+  <meta property="og:description" content="68 coached classes a week, one gym floor, a recovery suite and a free first week.">
+  <meta property="og:site_name" content="Torque Athletic Club">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline SVG favicon (no extra request) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0f12'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23c6ff3d'/%3E%3C/svg%3E">
+
+  <!-- Fonts: the only external request. Archivo (variable width axis) for display, Inter for text. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Flag JS early so reveal-hidden styles only apply when scripts can un-hide them -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Structured data: replace every value for a real client -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ExerciseGym",
+    "name": "Torque Athletic Club",
+    "description": "Training club with coached strength, HIIT, boxing, spin, yoga and recovery classes, a full gym floor and a sauna and cold plunge suite.",
+    "telephone": "+1-555-014-2290",
+    "email": "hello@torque.example",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "214 Foundry Row",
+      "addressLocality": "Riverton",
+      "addressRegion": "OR",
+      "postalCode": "97214",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "05:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "07:00", "closes": "19:00" }
+    ],
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Sauna and cold plunge", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Group fitness studios", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Locker rooms and showers", "value": true }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+
+<!-- ================= SVG ICON SPRITE (stroke icons use currentColor) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4.5 14H11l-1 8 9-12.5h-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1 6.4 20.2l1.2-6.3L3 9.6l6.3-.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+  <!-- facility and quiz icons -->
+  <symbol id="i-barbell" viewBox="0 0 24 24"><path d="M2 12h20M6 6.5v11M3.5 9v6M18 6.5v11M20.5 9v6"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l2.5-6 4 12 2.5-6H22"/></symbol>
+  <symbol id="i-studio" viewBox="0 0 24 24"><path d="M3 20h18M6 20l6-13 6 13M9.2 14h5.6"/><circle cx="12" cy="4" r="1.2"/></symbol>
+  <symbol id="i-sauna" viewBox="0 0 24 24"><path d="M8 3c-2 3 2 4 0 7M12 3c-2 3 2 4 0 7M16 3c-2 3 2 4 0 7"/><path d="M4 14h16v3a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 17z"/></symbol>
+  <symbol id="i-locker" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M9 11v2M15 11v2"/></symbol>
+  <symbol id="i-shower" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0z"/><path d="M12 2v2M8 12.5v1.5M12 12.5v3M16 12.5v1.5M10 18v2M14 18v2"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M9 3h6v3l1.5 2.2V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2V8.2L9 6z"/><path d="M7.5 13h9"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 10 8h5l3 8.5M10 8 12.5 16.5M9 6h3"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 10V7a3.5 3.5 0 0 1 7 0v1h1.5A3.5 3.5 0 0 1 19 11.5V15a6 6 0 0 1-6 6h-1a5 5 0 0 1-5-5z"/><path d="M7 16h8"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- DEMO-ONLY: remove for client sites -->
+<a class="demo-chip" href="../../projects.html#web">&larr; Back to portfolio</a>
+<!-- /DEMO-ONLY -->
+
+<!-- ================= HEADER + OFF-CANVAS NAV ================= -->
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="#top" aria-label="Torque Athletic Club, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="f-volt" d="M6 2h24l-4 28H2z"/>
+        <path class="f-ink" d="M18.5 7 9.5 18H15l-1.5 7 9-11h-5.5z"/>
+      </svg>
+      <span class="brand__word">Torque</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#find">Find your plan</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <a class="btn btn--volt nav__cta" href="#join">Claim a free week</a>
+    </nav>
+
+    <a class="btn btn--volt btn--sm header-cta" href="#join">Free week</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+<div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero sec sec--paper" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="chip chip--live" id="live-chip" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="live-text">Studio is open</span>
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hl hl--solid"><span>Built</span></span>
+          <span class="hl hl--outline"><span>in the</span></span>
+          <span class="hl hl--volt"><span>reps.</span></span>
+        </h1>
+        <p class="hero__lede">Torque is a training club on Foundry Row. Strength, HIIT, boxing, spin, yoga and recovery under one roof, with coaches who learn your name by Thursday.</p>
+        <div class="hero__cta">
+          <a class="btn btn--volt btn--lg" href="#join"><span>Claim a free week</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn btn--line btn--lg" href="#schedule">See classes</a>
+        </div>
+        <p class="hero__fine">No card. No contract. Seven days of everything.</p>
+      </div>
+
+      <!-- Hero illustration: swap the whole .media for a photo (see README) -->
+      <div class="hero__art">
+        <div class="media media--hero">
+          <svg class="hero-art" viewBox="0 0 560 600" aria-hidden="true" focusable="false">
+            <circle class="f-volt" cx="280" cy="290" r="236"/>
+            <circle class="ring-spin" cx="280" cy="290" r="262" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 13"/>
+            <!-- barbell -->
+            <rect class="f-ink" x="18" y="204" width="524" height="14" rx="7"/>
+            <rect class="f-ink" x="92" y="104" width="30" height="214" rx="9"/>
+            <rect class="f-cobalt" x="126" y="132" width="22" height="158" rx="7"/>
+            <rect class="f-ink" x="152" y="158" width="16" height="106" rx="5"/>
+            <rect class="f-paper" x="172" y="196" width="12" height="30" rx="3"/>
+            <rect class="f-ink" x="438" y="104" width="30" height="214" rx="9"/>
+            <rect class="f-cobalt" x="412" y="132" width="22" height="158" rx="7"/>
+            <rect class="f-ink" x="392" y="158" width="16" height="106" rx="5"/>
+            <rect class="f-paper" x="376" y="196" width="12" height="30" rx="3"/>
+            <!-- kettlebell -->
+            <path class="s-ink" d="M214 372C214 286 346 286 346 372" fill="none" stroke-width="30" stroke-linecap="round"/>
+            <circle class="f-ink" cx="280" cy="412" r="98"/>
+            <path d="M212 380a74 74 0 0 1 36-40" fill="none" stroke="var(--c-paper)" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>
+            <text class="kb-label" x="280" y="476" text-anchor="middle">24 KG</text>
+            <!-- weight plate seen face-on -->
+            <circle class="f-cobalt" cx="104" cy="446" r="52"/>
+            <circle class="f-paper" cx="104" cy="446" r="38" opacity=".18"/>
+            <circle class="f-ink" cx="104" cy="446" r="12"/>
+            <!-- stopwatch -->
+            <rect class="f-ink" x="462" y="352" width="16" height="14" rx="3"/>
+            <circle class="f-ink" cx="470" cy="420" r="52"/>
+            <circle class="f-paper" cx="470" cy="420" r="41"/>
+            <circle cx="470" cy="420" r="34" fill="none" stroke="var(--c-ink)" stroke-width="5" stroke-dasharray="2 15.8"/>
+            <line class="watch-hand" x1="470" y1="420" x2="470" y2="392" stroke="var(--c-cobalt)" stroke-width="4" stroke-linecap="round"/>
+            <circle class="f-ink" cx="470" cy="420" r="5"/>
+            <!-- heart-rate line -->
+            <path class="ekg" pathLength="1" d="M0 556H96l16-6 14 6h34l14-52 26 98 20-70 12 24h52l12-6 14 6h34l16-54 26 104 20-74 12 24H560" fill="none" stroke="var(--c-cobalt)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="bpm" aria-hidden="true">
+            <svg class="ico"><use href="#i-heart"/></svg>
+            <span class="bpm__num" id="bpm-num">142</span>
+            <span class="bpm__unit">bpm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MARQUEE (two crossing bands; speed follows scroll velocity) ================= -->
+  <section class="marquee" aria-label="Disciplines we coach">
+    <p class="sr-only">Strength, HIIT, boxing, spin, yoga and mobility, and recovery.</p>
+    <div class="band band--ink" aria-hidden="true">
+      <div class="band__track" data-marquee data-dir="1">
+        <div class="band__group">
+          <span>Strength</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">HIIT</span><svg class="ico"><use href="#i-bolt"/></svg><span>Boxing</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">Spin</span><svg class="ico"><use href="#i-bolt"/></svg><span>Yoga</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">Recovery</span><svg class="ico"><use href="#i-bolt"/></svg>
+        </div>
+        <div class="band__group" data-clone>
+          <span>Strength</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">HIIT</span><svg class="ico"><use href="#i-bolt"/></svg><span>Boxing</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">Spin</span><svg class="ico"><use href="#i-bolt"/></svg><span>Yoga</span><svg class="ico"><use href="#i-bolt"/></svg><span class="is-outline">Recovery</span><svg class="ico"><use href="#i-bolt"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="band band--volt" aria-hidden="true">
+      <div class="band__track" data-marquee data-dir="-1">
+        <div class="band__group">
+          <span>Show up</span><svg class="ico"><use href="#i-pulse"/></svg><span>Lift heavy</span><svg class="ico"><use href="#i-pulse"/></svg><span>Move well</span><svg class="ico"><use href="#i-pulse"/></svg><span>Recover hard</span><svg class="ico"><use href="#i-pulse"/></svg><span>Go again</span><svg class="ico"><use href="#i-pulse"/></svg>
+        </div>
+        <div class="band__group" data-clone>
+          <span>Show up</span><svg class="ico"><use href="#i-pulse"/></svg><span>Lift heavy</span><svg class="ico"><use href="#i-pulse"/></svg><span>Move well</span><svg class="ico"><use href="#i-pulse"/></svg><span>Recover hard</span><svg class="ico"><use href="#i-pulse"/></svg><span>Go again</span><svg class="ico"><use href="#i-pulse"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats sec sec--paper" aria-label="Torque in numbers">
+    <div class="container">
+      <ul class="stats__grid">
+        <li class="stat" data-reveal="pop" style="--i:0">
+          <p class="stat__num"><span data-count="5200" data-sep="1">5,200</span><span class="stat__suffix">+</span></p>
+          <p class="stat__label">active members, from first-timers to powerlifters</p>
+        </li>
+        <li class="stat" data-reveal="pop" style="--i:1">
+          <p class="stat__num"><span data-count="68">68</span></p>
+          <p class="stat__label">coached classes every week across three studios</p>
+        </li>
+        <li class="stat" data-reveal="pop" style="--i:2">
+          <p class="stat__num"><span data-count="4.9" data-decimals="1">4.9</span><svg class="ico ico--solid" aria-hidden="true"><use href="#i-star"/></svg></p>
+          <p class="stat__label">average rating from 1,900 member reviews</p>
+        </li>
+        <li class="stat" data-reveal="pop" style="--i:3">
+          <p class="stat__num"><span data-count="94">94</span><span class="stat__suffix">%</span></p>
+          <p class="stat__label">of members still training with us after six months</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMS (expanding panels / vertical accordion) ================= -->
+  <section class="sec sec--ink slash" id="programs" aria-labelledby="programs-title">
+    <div class="container">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="programs-title">Six ways to work</h2>
+        <p class="sec__lede">Pick a lane or mix them all. Every class has a scaled option, so the person next to you can be a day-one beginner or a five-year regular.</p>
+      </header>
+
+      <div class="disc" id="disc" data-reveal="up">
+
+        <article class="disc__panel is-active" style="--p-bg:var(--c-volt);--p-fg:var(--c-ink);--p-accent:var(--c-cobalt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-hiit" aria-expanded="true" aria-controls="disc-body-hiit"><span class="disc__name">HIIT</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-hiit" role="region" aria-labelledby="disc-btn-hiit">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 10"/><circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="3"/><path d="M118 14 46 112h50l-14 74 74-100h-50z" style="fill:var(--p-accent)"/></svg>
+              </div>
+              <p class="disc__text">Intervals built around a clock, not a mood. Work for 40 seconds, reset for 20, repeat until the coach says stop. Scaled for everyone in the room.</p>
+              <ul class="disc__meta"><li>30 to 45 min</li><li>Intensity 4 to 5</li><li>All levels</li></ul>
+              <button class="btn btn--ink btn--sm" type="button" data-go-disc="hiit">See HIIT classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="disc__panel" style="--p-bg:var(--c-paper);--p-fg:var(--c-ink);--p-accent:var(--c-volt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-strength" aria-expanded="false" aria-controls="disc-body-strength"><span class="disc__name">Strength</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-strength" role="region" aria-labelledby="disc-btn-strength">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect x="6" y="94" width="188" height="12" rx="6" fill="currentColor"/><rect x="30" y="44" width="22" height="112" rx="7" fill="currentColor"/><rect x="56" y="62" width="16" height="76" rx="5" style="fill:var(--p-accent);stroke:currentColor;stroke-width:3"/><rect x="148" y="44" width="22" height="112" rx="7" fill="currentColor"/><rect x="128" y="62" width="16" height="76" rx="5" style="fill:var(--p-accent);stroke:currentColor;stroke-width:3"/></svg>
+              </div>
+              <p class="disc__text">Barbell, dumbbell and sled work programmed in four-week blocks, so the numbers on the bar actually go up. Foundations classes teach the lifts from scratch.</p>
+              <ul class="disc__meta"><li>60 min</li><li>Intensity 3 to 5</li><li>Foundations included</li></ul>
+              <button class="btn btn--ink btn--sm" type="button" data-go-disc="strength">See strength classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="disc__panel" style="--p-bg:var(--c-paper-3);--p-fg:var(--c-ink);--p-accent:var(--c-volt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-yoga" aria-expanded="false" aria-controls="disc-body-yoga"><span class="disc__name">Yoga &amp; Mobility</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-yoga" role="region" aria-labelledby="disc-btn-yoga">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="68" r="38" style="fill:var(--p-accent);stroke:currentColor;stroke-width:3"/><path d="M14 170 100 94l86 76z" fill="currentColor"/><path d="M46 170 100 122l54 48z" style="fill:var(--p-accent)"/><path d="M6 182h188" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+              </div>
+              <p class="disc__text">Strong, slow flows plus joint-by-joint mobility work. The class that makes every other class easier and every desk day hurt less.</p>
+              <ul class="disc__meta"><li>60 min</li><li>Intensity 1 to 2</li><li>Mats provided</li></ul>
+              <button class="btn btn--ink btn--sm" type="button" data-go-disc="yoga">See yoga classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="disc__panel" style="--p-bg:var(--c-cobalt);--p-fg:#ffffff;--p-accent:var(--c-volt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-boxing" aria-expanded="false" aria-controls="disc-body-boxing"><span class="disc__name">Boxing</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-boxing" role="region" aria-labelledby="disc-btn-boxing">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M52 112V70a44 44 0 0 1 88 0v14h8a28 28 0 0 1 28 28v22a52 52 0 0 1-52 52h-8a52 52 0 0 1-64-50z" style="fill:var(--p-accent)"/><rect x="40" y="150" width="108" height="30" rx="8" fill="currentColor"/><path d="M52 112h56a14 14 0 0 1 0 28H72" fill="none" stroke="var(--c-ink)" stroke-width="6" stroke-linecap="round"/></svg>
+              </div>
+              <p class="disc__text">Technique first: stance, footwork, combinations on the bag and the pads. No sparring unless you ask for it. Wraps and gloves are on the house.</p>
+              <ul class="disc__meta"><li>50 min</li><li>Intensity 3 to 4</li><li>Gloves provided</li></ul>
+              <button class="btn btn--volt btn--sm" type="button" data-go-disc="boxing">See boxing classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="disc__panel" style="--p-bg:var(--c-ink-3);--p-fg:var(--c-paper);--p-accent:var(--c-volt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-spin" aria-expanded="false" aria-controls="disc-body-spin"><span class="disc__name">Spin</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-spin" role="region" aria-labelledby="disc-btn-spin">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="8"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M100 100V22M100 100l55-55M100 100h78M100 100l55 55M100 100v78M100 100l-55 55M100 100H22M100 100 45 45"/></g><circle cx="100" cy="100" r="22" style="fill:var(--p-accent)"/><circle cx="100" cy="100" r="7" fill="var(--c-ink)"/></svg>
+              </div>
+              <p class="disc__text">Coached rides on the beat: climbs, sprints and endurance blocks with your output on the screen if you want it, off if you don't.</p>
+              <ul class="disc__meta"><li>40 to 45 min</li><li>Intensity 4 to 5</li><li>Shoes to clip in or not</li></ul>
+              <button class="btn btn--volt btn--sm" type="button" data-go-disc="spin">See spin classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="disc__panel" style="--p-bg:var(--c-paper-2);--p-fg:var(--c-ink);--p-accent:var(--c-cobalt)">
+          <h3 class="disc__title"><button class="disc__btn" type="button" id="disc-btn-recovery" aria-expanded="false" aria-controls="disc-body-recovery"><span class="disc__name">Recovery</span><svg class="ico disc__toggle" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="disc__body" id="disc-body-recovery" role="region" aria-labelledby="disc-btn-recovery">
+            <div class="disc__inner">
+              <div class="media disc__art">
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M10 60q22-22 45 0t45 0 45 0 45 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M10 100q22-22 45 0t45 0 45 0 45 0" fill="none" style="stroke:var(--p-accent)" stroke-width="8" stroke-linecap="round"/><path d="M10 140q22-22 45 0t45 0 45 0 45 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="176" r="8" style="fill:var(--p-accent)"/></svg>
+              </div>
+              <p class="disc__text">Contrast therapy, guided stretching and breath work. Sauna, cold plunge and a coach who tells you when to stop pushing and start repairing.</p>
+              <ul class="disc__meta"><li>45 min</li><li>Intensity 1</li><li>Towels provided</li></ul>
+              <button class="btn btn--ink btn--sm" type="button" data-go-disc="recovery">See recovery classes <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIND YOUR PLAN (quiz) ================= -->
+  <section class="sec sec--volt slash slash--r" id="find" aria-labelledby="find-title">
+    <div class="container quiz">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="find-title">Find your plan</h2>
+        <p class="sec__lede">Four questions, thirty seconds. We match you with a membership and the first classes to book.</p>
+      </header>
+
+      <div class="quiz__card" data-reveal="up">
+        <noscript><p class="quiz__nojs">The plan finder needs JavaScript. You can still compare every membership in the Plans section below.</p></noscript>
+        <div class="quiz__progress" id="quiz-progress">
+          <div class="quiz__bar" role="progressbar" aria-label="Plan finder progress" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1"><span id="quiz-bar"></span></div>
+          <p class="quiz__step" id="quiz-step" aria-live="polite">Question 1 of 4</p>
+        </div>
+        <form id="quiz-form" novalidate>
+          <fieldset class="quiz__set">
+            <legend class="quiz__legend" id="quiz-legend" tabindex="-1"></legend>
+            <div class="quiz__opts" id="quiz-opts"></div>
+          </fieldset>
+          <div class="quiz__nav">
+            <button class="btn btn--line btn--sm" type="button" id="quiz-back"><svg class="ico" aria-hidden="true"><use href="#i-arrow-l"/></svg> Back</button>
+            <button class="btn btn--ink btn--sm" type="submit" id="quiz-next" disabled>Next <svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          </div>
+        </form>
+        <div class="quiz__result" id="quiz-result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section class="sec sec--paper slash" id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <header class="sec__head sec__head--row" data-reveal="wipe">
+        <div>
+          <h2 class="display" id="schedule-title">This week on the floor</h2>
+          <p class="sec__lede">Pick a day, filter by discipline or coach and book in two taps. Full class? Join the waitlist and we text you when a spot opens.</p>
+        </div>
+        <button class="pill-btn" id="my-bookings-btn" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg>
+          <span>My bookings</span>
+          <span class="pill-btn__count" id="bookings-count">0</span>
+        </button>
+      </header>
+
+      <noscript><p class="quiz__nojs">The class schedule needs JavaScript. Call (555) 014-2290 to book.</p></noscript>
+
+      <div class="sched__tools" data-reveal="up">
+        <div class="scroller" aria-label="Days of the week">
+          <div class="daytabs" id="day-tabs" role="tablist" aria-label="Choose a day"></div>
+        </div>
+        <div class="filters">
+          <div class="filters__row">
+            <p class="filters__label" id="fl-disc">Discipline</p>
+            <div class="scroller"><div class="chips" id="disc-chips" role="group" aria-labelledby="fl-disc"></div></div>
+          </div>
+          <div class="filters__row">
+            <p class="filters__label" id="fl-coach">Coach</p>
+            <div class="scroller"><div class="chips" id="coach-chips" role="group" aria-labelledby="fl-coach"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sched__count" id="sched-count" role="status" aria-live="polite"></p>
+      <div id="day-panel" role="tabpanel" tabindex="-1">
+        <ul class="classes" id="class-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEMBERSHIP PLANS ================= -->
+  <section class="sec sec--ink slash slash--r plans" id="plans" aria-labelledby="plans-title">
+    <div class="ghost-word" aria-hidden="true">Member</div>
+    <div class="container">
+      <header class="sec__head sec__head--row" data-reveal="wipe">
+        <div>
+          <h2 class="display" id="plans-title">Pick a membership</h2>
+          <p class="sec__lede">Month to month or save by paying yearly. Every plan starts with a free week, and none of them ask you to sign a contract.</p>
+        </div>
+        <div class="billing" role="group" aria-label="Billing period">
+          <span class="billing__label" id="bill-m-label">Monthly</span>
+          <button class="switch" id="billing-switch" type="button" role="switch" aria-checked="false" aria-labelledby="bill-m-label bill-a-label"><span class="switch__knob"></span></button>
+          <span class="billing__label" id="bill-a-label">Annual <span class="save-tag" id="save-tag"></span></span>
+        </div>
+      </header>
+
+      <noscript><p class="quiz__nojs">Membership prices are filled in by JavaScript. Call (555) 014-2290 for current rates.</p></noscript>
+      <div class="plans__grid" id="plans-grid"></div>
+
+      <div class="compare" data-reveal="up">
+        <h3 class="compare__title">Compare every feature</h3>
+        <div class="compare__wrap" id="compare-wrap">
+          <table class="compare__table" id="compare-table">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Floor</th><th scope="col" class="is-featured">Club</th><th scope="col">Elite</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Strength and cardio floor</th><td data-label="Floor"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Club" class="is-featured"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Elite"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Group classes</th><td data-label="Floor">8 per month</td><td data-label="Club" class="is-featured">Unlimited</td><td data-label="Elite">Unlimited</td></tr>
+              <tr><th scope="row">Locker rooms and showers</th><td data-label="Floor"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Club" class="is-featured"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Elite"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Sauna and cold plunge</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Elite"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Booking window</th><td data-label="Floor">3 days ahead</td><td data-label="Club" class="is-featured">7 days ahead</td><td data-label="Elite">14 days ahead</td></tr>
+              <tr class="is-extra"><th scope="row">Guest passes</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured">1 per month</td><td data-label="Elite">3 per month</td></tr>
+              <tr class="is-extra"><th scope="row">1:1 coach session</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Elite">Monthly</td></tr>
+              <tr class="is-extra"><th scope="row">Body scan and plan reset</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Elite">Quarterly</td></tr>
+              <tr class="is-extra"><th scope="row">Towel service</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Elite"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+              <tr class="is-extra"><th scope="row">Membership freeze</th><td data-label="Floor"><span class="no" aria-hidden="true">&ndash;</span><span class="sr-only">Not included</span></td><td data-label="Club" class="is-featured">1 month a year</td><td data-label="Elite">2 months a year</td></tr>
+              <tr class="is-extra"><th scope="row">Member app and progress tracking</th><td data-label="Floor"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Club" class="is-featured"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td><td data-label="Elite"><svg class="ico yes" aria-hidden="true"><use href="#i-check"/></svg><span class="sr-only">Included</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn--line btn--sm compare__more" id="compare-more" type="button" aria-expanded="false" aria-controls="compare-table"><span>Show all features</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COACHES ================= -->
+  <section class="sec sec--paper slash" id="coaches" aria-labelledby="coaches-title">
+    <div class="container">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="coaches-title">The people behind the clock</h2>
+        <p class="sec__lede">Six head coaches, every one certified and still training. Pick your favourite and we will filter the schedule to their classes.</p>
+      </header>
+
+      <ul class="coaches">
+        <li class="coach" data-reveal="up" style="--i:0">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-volt"/><path class="f-ink" d="M18 200c0-48 38-66 82-66s82 18 82 66z"/><rect class="f-ink" x="88" y="108" width="24" height="32"/><circle class="f-paper" cx="100" cy="86" r="38"/><path class="f-cobalt" d="M60 76a40 40 0 0 1 80 0v8H60z"/><circle class="f-ink" cx="152" cy="92" r="16"/></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Dani Okafor</h3>
+            <p class="coach__role">Head of conditioning</p>
+            <ul class="tags"><li>HIIT</li><li>Spin</li><li>Conditioning</li></ul>
+            <p class="coach__certs">CSCS, Precision Nutrition L1</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="dani"><span>Book with Dani</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+        <li class="coach" data-reveal="up" style="--i:1">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-cobalt"/><path class="f-paper" d="M14 200c0-50 40-68 86-68s86 18 86 68z"/><rect class="f-paper" x="86" y="106" width="28" height="34"/><circle class="f-paper" cx="100" cy="84" r="40"/><path class="f-volt" d="M58 80a42 42 0 0 1 84 0v-4a42 42 0 0 0-84 0z"/><path class="f-ink" d="M60 74a40 40 0 0 1 80 0z"/><rect class="f-ink" x="56" y="70" width="88" height="10" rx="5"/></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Marcus Reyes</h3>
+            <p class="coach__role">Strength lead</p>
+            <ul class="tags"><li>Barbell</li><li>Olympic lifting</li><li>Programming</li></ul>
+            <p class="coach__certs">USAW Level 2, NSCA-CPT</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="marcus"><span>Book with Marcus</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+        <li class="coach" data-reveal="up" style="--i:2">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-paper3"/><path class="f-ink" d="M22 200c0-46 36-64 78-64s78 18 78 64z"/><rect class="f-ink" x="89" y="108" width="22" height="34"/><circle class="f-ink" cx="100" cy="88" r="36"/><circle class="f-volt" cx="100" cy="42" r="19"/><path class="f-volt" d="M66 82a34 34 0 0 1 68 0c-14-14-54-14-68 0z"/></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Ines Varga</h3>
+            <p class="coach__role">Yoga and mobility</p>
+            <ul class="tags"><li>Vinyasa</li><li>Mobility</li><li>Breathwork</li></ul>
+            <p class="coach__certs">RYT-500, FRC Mobility Specialist</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="ines"><span>Book with Ines</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+        <li class="coach" data-reveal="up" style="--i:3">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-ink3"/><path class="f-volt" d="M16 200c0-50 40-66 84-66s84 16 84 66z"/><rect class="f-volt" x="86" y="106" width="28" height="36"/><circle class="f-volt" cx="100" cy="86" r="39"/><path class="f-ink" d="M58 84a42 42 0 0 1 84 0v10H58z"/><rect class="f-paper" x="54" y="80" width="92" height="8" rx="4"/><circle class="f-cobalt" cx="154" cy="150" r="20"/></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Tomasz Kruk</h3>
+            <p class="coach__role">Boxing coach</p>
+            <ul class="tags"><li>Technique</li><li>Footwork</li><li>Pad work</li></ul>
+            <p class="coach__certs">USA Boxing Level 2, 12 years competing</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="tommy"><span>Book with Tomasz</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+        <li class="coach" data-reveal="up" style="--i:4">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-volt"/><path class="f-cobalt" d="M20 200c0-48 38-66 80-66s80 18 80 66z"/><rect class="f-cobalt" x="88" y="108" width="24" height="34"/><circle class="f-ink" cx="100" cy="86" r="38"/><path class="f-ink" d="M52 74h96a8 8 0 0 1 0 14H52a8 8 0 0 1 0-14z"/><path class="f-cobalt" d="M62 74a38 38 0 0 1 76 0z"/><path class="f-ink" d="M132 100c20 4 26 24 14 44-4-18-12-26-14-44z"/></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Priya Nair</h3>
+            <p class="coach__role">Spin master instructor</p>
+            <ul class="tags"><li>Rhythm rides</li><li>Climbs</li><li>Endurance</li></ul>
+            <p class="coach__certs">Indoor cycling master instructor, ACE-CPT</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="priya"><span>Book with Priya</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+        <li class="coach" data-reveal="up" style="--i:5">
+          <div class="media coach__avatar">
+            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" class="f-paper2"/><path class="f-ink" d="M18 200c0-48 38-66 82-66s82 18 82 66z"/><rect class="f-ink" x="88" y="108" width="24" height="34"/><circle class="f-ink" cx="100" cy="86" r="38"/><path class="f-paper" d="M62 64a38 38 0 0 1 76 0c-20-10-56-10-76 0z"/><g fill="none" class="s-cobalt" stroke-width="5"><circle cx="84" cy="90" r="11"/><circle cx="116" cy="90" r="11"/><path d="M95 90h10"/></g></svg>
+          </div>
+          <div class="coach__body">
+            <h3 class="coach__name">Jonah Pike</h3>
+            <p class="coach__role">Recovery and rehab strength</p>
+            <ul class="tags"><li>Contrast therapy</li><li>Posterior chain</li><li>Return to training</li></ul>
+            <p class="coach__certs">DPT, Precision Nutrition L1</p>
+          </div>
+          <button class="coach__book" type="button" data-coach="jonah"><span>Book with Jonah</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS: before / after slider ================= -->
+  <section class="sec sec--ink slash slash--r" id="results" aria-labelledby="results-title">
+    <div class="container results">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="results-title">Twelve weeks later</h2>
+        <p class="sec__lede">Real programmes, real members, illustrated here as scenes. Drag the handle, or focus it and use the arrow keys, to compare week one with week twelve.</p>
+      </header>
+
+      <div class="results__grid">
+        <div class="ba" id="ba" data-reveal="up" style="--pos:50%">
+          <div class="media ba__stage">
+            <!-- BEFORE scene -->
+            <svg class="ba__scene ba__scene--before" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="400" height="480" class="f-paper3"/>
+              <rect y="380" width="400" height="100" class="f-paper2"/>
+              <path d="M0 380h400" class="s-ink" stroke-width="3" opacity=".25"/>
+              <g class="ba__fig" id="ba-fig-before">
+                <circle class="f-ink" cx="176" cy="132" r="32" opacity=".78"/>
+                <path class="f-ink" opacity=".78" d="M146 176q-30 10-24 70 4 50 8 100h120c0-50 8-96 2-130-4-30-30-48-60-40z"/>
+                <path class="f-ink" opacity=".78" d="M128 190q-26 56-18 120h20q-4-56 20-96z"/>
+                <rect class="f-ink" opacity=".78" x="138" y="340" width="40" height="44" rx="4"/>
+                <rect class="f-ink" opacity=".78" x="196" y="340" width="40" height="44" rx="4"/>
+              </g>
+              <path d="M300 40a24 24 0 0 1 48 0M296 64h56" class="s-ink" fill="none" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+            </svg>
+            <!-- AFTER scene (clipped by --pos) -->
+            <svg class="ba__scene ba__scene--after" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect width="400" height="480" class="f-volt"/>
+              <circle cx="200" cy="250" r="190" fill="none" class="s-ink" stroke-width="3" stroke-dasharray="3 12" opacity=".5"/>
+              <rect y="380" width="400" height="100" class="f-ink"/>
+              <g class="ba__fig" id="ba-fig-after">
+                <rect class="f-ink" x="20" y="64" width="360" height="12" rx="6"/>
+                <rect class="f-ink" x="52" y="22" width="26" height="96" rx="8"/>
+                <rect class="f-cobalt" x="82" y="38" width="18" height="64" rx="6"/>
+                <rect class="f-ink" x="322" y="22" width="26" height="96" rx="8"/>
+                <rect class="f-cobalt" x="300" y="38" width="18" height="64" rx="6"/>
+                <circle class="f-ink" cx="200" cy="128" r="30"/>
+                <path class="f-ink" d="M118 150l82 14 82-14 14 20-22 20 8 150H118l8-150-22-20z"/>
+                <path class="f-ink" d="M116 74l-14 90 28 8 22-70zM284 74l14 90-28 8-22-70z"/>
+                <path class="f-ink" d="M136 340h54v44h-54zM210 340h54v44h-54z"/>
+              </g>
+            </svg>
+            <span class="ba__tag ba__tag--before">Week 1</span>
+            <span class="ba__tag ba__tag--after">Week 12</span>
+            <input class="ba__range" id="ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="Before and after comparison position" aria-valuetext="50 percent week 12">
+            <div class="ba__handle" aria-hidden="true"><span class="ba__grip"><svg class="ico"><use href="#i-arrow-l"/></svg><svg class="ico"><use href="#i-arrow-r"/></svg></span></div>
+          </div>
+        </div>
+
+        <div class="results__side" data-reveal="up" style="--i:1">
+          <div class="members" role="group" aria-label="Choose a member story" id="members"></div>
+          <p class="results__quote" id="member-quote"></p>
+          <ul class="results__stats" id="member-stats" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACILITIES ================= -->
+  <section class="sec sec--paper slash" id="facilities" aria-labelledby="fac-title">
+    <div class="container">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="fac-title">Eleven thousand square feet</h2>
+        <p class="sec__lede">One floor plan, nothing wasted. Tap a zone on the map to see what lives there.</p>
+      </header>
+
+      <div class="fac">
+        <ul class="fac__grid">
+          <li class="fac__item" data-reveal="pop" style="--i:0"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-barbell"/></svg><h3>Strength floor</h3><p>Eight racks, two platforms, dumbbells to 60 kg and a 20 m sled lane.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:1"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-pulse"/></svg><h3>Cardio deck</h3><p>Rowers, ski-ergs, air bikes and treadmills facing the street windows.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:2"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-studio"/></svg><h3>Three studios</h3><p>Sprung floors, studio sound and lighting that dims for yoga.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:3"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-sauna"/></svg><h3>Sauna and plunge</h3><p>Cedar sauna at 85 degrees and a cold plunge held at 8.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:4"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-locker"/></svg><h3>Locker rooms</h3><p>Full-size lockers, hair dryers, and a day-locker option for visitors.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:5"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-shower"/></svg><h3>Showers</h3><p>Fourteen stalls with real water pressure and a private changing area.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:6"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-fuel"/></svg><h3>Fuel bar</h3><p>Protein shakes, cold brew and real breakfast burritos until noon.</p></li>
+          <li class="fac__item" data-reveal="pop" style="--i:7"><svg class="ico ico--xl" aria-hidden="true"><use href="#i-bike"/></svg><h3>Bike room</h3><p>Secure indoor racks for forty bikes, with a repair stand and pump.</p></li>
+        </ul>
+
+        <div class="plan" id="plan-map" data-reveal="up">
+          <div class="media plan__stage" id="plan-stage">
+            <svg class="plan__svg" viewBox="0 0 800 470" role="img" aria-label="Floor plan of the club: strength floor on the left, cardio deck and sauna along the top right, studios at the bottom right, lockers at the bottom left.">
+              <rect x="10" y="10" width="780" height="450" rx="20" class="plan__shell"/>
+              <g class="plan__zones">
+                <rect class="zone" data-zone="weights" x="30" y="30" width="380" height="280" rx="10"/>
+                <rect class="zone" data-zone="cardio" x="430" y="30" width="200" height="170" rx="10"/>
+                <rect class="zone" data-zone="sauna" x="650" y="30" width="120" height="170" rx="10"/>
+                <rect class="zone" data-zone="studio" x="430" y="220" width="340" height="140" rx="10"/>
+                <rect class="zone" data-zone="lockers" x="30" y="330" width="200" height="110" rx="10"/>
+                <rect class="zone zone--quiet" x="250" y="330" width="160" height="110" rx="10"/>
+                <rect class="zone zone--quiet" x="430" y="380" width="340" height="60" rx="10"/>
+              </g>
+              <!-- details -->
+              <g class="plan__detail" fill="none" stroke-width="3">
+                <path d="M60 70h140M60 110h140M60 150h140M60 190h140" stroke-dasharray="26 14"/>
+                <rect x="250" y="64" width="120" height="70" rx="6"/><rect x="250" y="160" width="120" height="70" rx="6"/>
+                <path d="M60 260h330" stroke-dasharray="8 10"/>
+                <rect x="452" y="56" width="36" height="60" rx="6"/><rect x="500" y="56" width="36" height="60" rx="6"/><rect x="548" y="56" width="36" height="60" rx="6"/><rect x="452" y="130" width="130" height="38" rx="6"/>
+                <path d="M662 52h96M662 76h96M662 100h96M662 124h96M662 148h96"/>
+                <path d="M452 246h140M452 270h140M452 294h140M452 318h140" stroke-dasharray="4 8"/><path d="M640 232v116M700 232v116" />
+                <path d="M54 352v66M84 352v66M114 352v66M144 352v66M174 352v66M204 352v66"/>
+              </g>
+              <g class="plan__labels">
+                <text x="50" y="292">Strength floor</text>
+                <text x="450" y="190">Cardio deck</text>
+                <text x="662" y="190">Sauna</text>
+                <text x="450" y="348">Studios</text>
+                <text x="50" y="430">Lockers</text>
+                <text x="270" y="430">Fuel bar</text>
+                <text x="450" y="418">Entrance and bike room</text>
+              </g>
+            </svg>
+            <button class="hot" type="button" data-hot="weights" style="left:27%;top:37%" aria-expanded="false" aria-controls="plan-tip"><span class="sr-only">Strength floor</span></button>
+            <button class="hot" type="button" data-hot="cardio" style="left:66%;top:24%" aria-expanded="false" aria-controls="plan-tip"><span class="sr-only">Cardio deck</span></button>
+            <button class="hot" type="button" data-hot="sauna" style="left:88%;top:25%" aria-expanded="false" aria-controls="plan-tip"><span class="sr-only">Sauna and cold plunge</span></button>
+            <button class="hot" type="button" data-hot="studio" style="left:74%;top:62%" aria-expanded="false" aria-controls="plan-tip"><span class="sr-only">Studios</span></button>
+            <button class="hot" type="button" data-hot="lockers" style="left:16%;top:82%" aria-expanded="false" aria-controls="plan-tip"><span class="sr-only">Locker rooms</span></button>
+            <div class="plan__tip" id="plan-tip" role="status" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="sec sec--cobalt slash slash--r stories" id="stories" aria-labelledby="stories-title">
+    <div class="ghost-word" aria-hidden="true">Reps</div>
+    <div class="container">
+      <header class="sec__head sec__head--row" data-reveal="wipe">
+        <h2 class="display" id="stories-title">What members say</h2>
+        <div class="car-nav">
+          <button class="icon-btn" id="car-prev" type="button" aria-label="Previous review"><svg class="ico" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+          <button class="icon-btn" id="car-next" type="button" aria-label="Next review"><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </header>
+
+      <div class="car" role="region" aria-roledescription="carousel" aria-label="Member reviews" data-reveal="up">
+        <div class="car__track" id="car-track" tabindex="0" aria-label="Reviews, scroll sideways or use the arrow keys">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+            <svg class="ico slide__q" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <blockquote><p>I walked in at 41 convinced I was too far behind. Marcus put a barbell in my hands, taught me to hinge, and I have not missed a Tuesday since.</p></blockquote>
+            <figcaption><span class="slide__av" aria-hidden="true">MR</span><span><strong>Mia R.</strong><br>Member for 14 months. Down 11 kg, deadlift up 42.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+            <svg class="ico slide__q" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <blockquote><p>The 6:30 PM HIIT is the only appointment I never cancel. Dani counts the last ten seconds like it is a rocket launch.</p></blockquote>
+            <figcaption><span class="slide__av" aria-hidden="true">DA</span><span><strong>Devon A.</strong><br>Member for 2 years. Shaved 3 minutes off his 5K.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+            <svg class="ico slide__q" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <blockquote><p>Ines's mobility class fixed the shoulder that three physios could not. Now I use the sauna after and call it rehab.</p></blockquote>
+            <figcaption><span class="slide__av" aria-hidden="true">SK</span><span><strong>Sasha K.</strong><br>Member for 9 months. Pain-free overhead press.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+            <svg class="ico slide__q" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <blockquote><p>Never thought I would box. Tomasz makes you feel like a pro on day one and a beginner on day thirty, in the best way.</p></blockquote>
+            <figcaption><span class="slide__av" aria-hidden="true">LM</span><span><strong>Luis M.</strong><br>Member for 7 months. Three bag classes a week.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+            <svg class="ico slide__q" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <blockquote><p>Spin, sauna, shower, coffee. I am out the door in 70 minutes and I feel like I won the day before 8 AM.</p></blockquote>
+            <figcaption><span class="slide__av" aria-hidden="true">PT</span><span><strong>Priyanka T.</strong><br>Member for 3 years. Early-bird regular.</span></figcaption>
+          </figure>
+        </div>
+        <div class="car__dots" id="car-dots" role="group" aria-label="Choose a review"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SIGN UP ================= -->
+  <section class="sec sec--ink slash join" id="join" aria-labelledby="join-title">
+    <div class="container join__grid">
+      <div class="join__copy" data-reveal="wipe">
+        <h2 class="display" id="join-title">Claim your free week</h2>
+        <p class="sec__lede">Seven days of full Club access: gym floor, every class, sauna and plunge. No card, no contract, no hard sell at the end.</p>
+        <ul class="perks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Unlimited classes for seven days</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>A 20-minute floor intro with a coach</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sauna and cold plunge after every session</li>
+        </ul>
+      </div>
+
+      <div class="join__panel" data-reveal="up" style="--i:1">
+        <form class="form" id="join-form" novalidate>
+          <p class="prefill" id="prefill-note" hidden></p>
+          <div class="field">
+            <label for="j-name">Full name</label>
+            <input id="j-name" name="name" type="text" autocomplete="name" required aria-describedby="j-name-err">
+            <p class="field__err" id="j-name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="j-email">Email</label>
+            <input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="j-email-err">
+            <p class="field__err" id="j-email-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="j-phone">Mobile <span class="field__opt">(optional, for class reminders)</span></label>
+            <input id="j-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="j-phone-err">
+            <p class="field__err" id="j-phone-err" role="alert"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="j-goal">Main goal</label>
+              <select id="j-goal" name="goal" required aria-describedby="j-goal-err">
+                <option value="">Choose one</option>
+                <option value="strength">Get stronger</option>
+                <option value="burn">Burn fat, build stamina</option>
+                <option value="move">Move and feel better</option>
+                <option value="fight">Learn to box</option>
+              </select>
+              <p class="field__err" id="j-goal-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="j-plan">Plan you are curious about</label>
+              <select id="j-plan" name="plan"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="j-start">First day</label>
+            <input id="j-start" name="start" type="date" required aria-describedby="j-start-err">
+            <p class="field__err" id="j-start-err" role="alert"></p>
+          </div>
+          <div class="field field--check">
+            <input id="j-consent" name="consent" type="checkbox" required aria-describedby="j-consent-err">
+            <label for="j-consent">Text and email me about my free week. I can stop any time.</label>
+            <p class="field__err" id="j-consent-err" role="alert"></p>
+          </div>
+          <!-- Front-end only. To go live, set the form's action to your endpoint (or use fetch() in script.js, see joinForm handler). -->
+          <button class="btn btn--volt btn--lg form__submit" type="submit"><span>Claim my free week</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        </form>
+
+        <div class="pass-wrap" id="pass-wrap" hidden aria-live="polite">
+          <h3 class="pass-title" id="pass-title" tabindex="-1">You are in.</h3>
+          <p class="pass-sub" id="pass-sub"></p>
+          <div class="pass" id="pass">
+            <div class="pass__main">
+              <svg class="pass__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="f-ink" d="M6 2h24l-4 28H2z"/><path class="f-volt" d="M18.5 7 9.5 18H15l-1.5 7 9-11h-5.5z"/></svg>
+              <p class="pass__kicker">Free week pass</p>
+              <p class="pass__name" id="pass-name"></p>
+              <dl class="pass__meta">
+                <div><dt>Valid</dt><dd id="pass-dates"></dd></div>
+                <div><dt>Plan</dt><dd id="pass-plan"></dd></div>
+              </dl>
+            </div>
+            <div class="pass__stub">
+              <svg class="pass__bars" id="pass-bars" viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <p class="pass__code" id="pass-code"></p>
+            </div>
+          </div>
+          <div class="pass-actions">
+            <a class="btn btn--volt btn--sm" href="#schedule">Book your first class</a>
+            <button class="btn btn--line btn--sm" id="pass-reset" type="button">Start over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="sec sec--paper slash slash--r" id="faq" aria-labelledby="faq-title">
+    <div class="container faq">
+      <header class="sec__head" data-reveal="wipe">
+        <h2 class="display" id="faq-title">Before you ask</h2>
+        <p class="sec__lede">Still unsure? Call (555) 014-2290 or email <a class="ulink" href="mailto:hello@torque.example">hello@torque.example</a> and a coach will reply the same day.</p>
+      </header>
+      <div class="faq__list" id="faq-list" data-reveal="up">
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>What does the free week include?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Seven days of Club access starting on the day you pick: the full gym floor, every group class, the sauna and cold plunge, plus a 20-minute floor intro with a coach. We do not ask for a card.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>I have never trained. Is this for me?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Yes. Every class has scaled options, and the Foundations classes teach the movements from scratch. Tell the coach it is your first time and they will check in with you during the session.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>How do bookings and cancellations work?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Book from the schedule up to 3, 7 or 14 days ahead depending on your plan. Cancel free of charge up to four hours before class. Later than that counts as one of your monthly classes.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>What happens if a class is full?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Join the waitlist. If someone cancels, the next person in line is booked automatically and gets a text. Waitlist spots are released two hours before class, so you are never left guessing at the door.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>Can I freeze or cancel my membership?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Monthly members cancel any time with 30 days' notice, no fee. Annual members can freeze for one or two months a year depending on plan. Injured? Show us a note and we pause you at no cost.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>What should I bring?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Water and trainers. Mats, wraps, gloves and bikes are provided. Elite members also get towels. We sell cycling shoes at the desk if you want to clip in.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7"><span>Is there parking?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>There is a free 30-space lot behind the building, entered from Canal Street, plus two-hour street parking on Foundry Row. The bike room holds forty bikes and is open whenever the club is.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION + HOURS ================= -->
+  <section class="sec sec--paper2 slash visit" id="visit" aria-labelledby="visit-title">
+    <div class="container visit__grid">
+      <div class="visit__info" data-reveal="up">
+        <h2 class="display" id="visit-title">Find the front door</h2>
+        <p class="chip chip--status" id="open-chip" role="status"><span class="pulse-dot" aria-hidden="true"></span><span id="open-text">Checking hours</span></p>
+        <address class="visit__addr">
+          <p><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>214 Foundry Row<br>Eastbank, Riverton, OR 97214</span></p>
+          <p><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a class="ulink" href="tel:+15550142290">(555) 014-2290</a></p>
+          <p><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a class="ulink" href="mailto:hello@torque.example">hello@torque.example</a></p>
+        </address>
+        <table class="hours">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody id="hours-body">
+            <tr data-day="1"><th scope="row">Monday</th><td>5:00 AM to 10:00 PM</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>5:00 AM to 10:00 PM</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>5:00 AM to 10:00 PM</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>5:00 AM to 10:00 PM</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>5:00 AM to 10:00 PM</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>7:00 AM to 8:00 PM</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>7:00 AM to 7:00 PM</td></tr>
+          </tbody>
+        </table>
+        <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&amp;query=214+Foundry+Row+Riverton+OR" target="_blank" rel="noopener"><span>Get directions</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+      </div>
+
+      <div class="visit__map" data-reveal="up" style="--i:1">
+        <div class="media map">
+          <svg viewBox="0 0 640 520" role="img" aria-label="Stylised map: Torque sits on Foundry Row between Canal Street and Eastbank Park, one block from the river.">
+            <rect width="640" height="520" class="f-paper3"/>
+            <path d="M-20 400C120 360 200 440 340 400s220-60 320-20v160H-20z" class="f-cobalt" opacity=".22"/>
+            <path d="M-20 400C120 360 200 440 340 400s220-60 320-20" fill="none" class="s-cobalt" stroke-width="4" opacity=".5"/>
+            <rect x="380" y="40" width="220" height="150" rx="14" class="f-volt" opacity=".6"/>
+            <g class="map__blocks" fill="var(--c-paper)">
+              <rect x="30" y="40" width="120" height="90" rx="6"/><rect x="170" y="40" width="80" height="90" rx="6"/><rect x="270" y="40" width="90" height="90" rx="6"/>
+              <rect x="30" y="170" width="120" height="70" rx="6"/><rect x="170" y="170" width="80" height="70" rx="6"/><rect x="270" y="170" width="90" height="70" rx="6"/>
+              <rect x="30" y="280" width="120" height="70" rx="6"/><rect x="170" y="280" width="80" height="70" rx="6"/><rect x="270" y="280" width="90" height="70" rx="6"/>
+              <rect x="400" y="230" width="90" height="120" rx="6"/><rect x="510" y="230" width="90" height="120" rx="6"/>
+            </g>
+            <g class="s-ink" fill="none" stroke-width="3" stroke-dasharray="2 10" opacity=".35">
+              <path d="M0 150H640M0 260H640M160 0V400M260 0V400M380 0V400"/>
+            </g>
+            <text class="map__label" x="38" y="148">Canal Street</text>
+            <text class="map__label" x="38" y="272">Foundry Row</text>
+            <text class="map__label" x="396" y="214">Eastbank Park</text>
+            <text class="map__label map__label--water" x="440" y="470">Riverton Canal</text>
+            <g class="map__pin" transform="translate(316 262)">
+              <circle class="map__pulse" r="22" fill="none" stroke-width="3"/>
+              <path class="f-ink" d="M0 0c-22-22-34-34-34-52a34 34 0 0 1 68 0c0 18-12 30-34 52z" transform="translate(0 0)"/>
+              <path class="f-volt" d="M7-62-9-44h8l-2 14 12-18H2z" transform="translate(0 4)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer sec--ink" id="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <p class="footer__tag">Strength, motion and recovery under one roof.</p>
+      <a class="btn btn--volt" href="#join">Claim a free week</a>
+    </div>
+    <nav aria-label="Footer">
+      <p class="footer__head">Train</p>
+      <ul>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#coaches">Coaches</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer__head">Visit</p>
+      <ul>
+        <li>214 Foundry Row<br>Eastbank, Riverton, OR 97214</li>
+        <li><a href="tel:+15550142290">(555) 014-2290</a></li>
+        <li><a href="mailto:hello@torque.example">hello@torque.example</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__head">Open</p>
+      <ul>
+        <li>Mon to Fri, 5 AM to 10 PM</li>
+        <li>Saturday, 7 AM to 8 PM</li>
+        <li>Sunday, 7 AM to 7 PM</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer__word" aria-hidden="true">Torque</p>
+  <div class="container footer__legal">
+    <p>&copy; 2026 Torque Athletic Club. Demo template with fictional business details.</p>
+  </div>
+</footer>
+
+<!-- ================= STICKY MOBILE BAR ================= -->
+<div class="dock" id="dock">
+  <a class="btn btn--volt" href="#join"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span>Free week</span></a>
+  <button class="btn btn--line-light" id="dock-bookings" type="button"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span>My bookings</span><span class="pill-btn__count" id="dock-count">0</span></button>
+</div>
+
+<!-- ================= BOOKING DIALOG ================= -->
+<dialog class="dlg" id="book-dialog" aria-labelledby="book-title">
+  <div class="dlg__inner">
+    <button class="dlg__close" type="button" data-close aria-label="Close dialog"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 class="dlg__title" id="book-title">Book your spot</h2>
+    <div id="book-form-view">
+      <div class="dlg__summary" id="book-summary"></div>
+      <form class="form" id="book-form" novalidate>
+        <div class="field">
+          <label for="b-name">Full name</label>
+          <input id="b-name" type="text" autocomplete="name" required aria-describedby="b-name-err">
+          <p class="field__err" id="b-name-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="b-email">Email</label>
+          <input id="b-email" type="email" autocomplete="email" inputmode="email" required aria-describedby="b-email-err">
+          <p class="field__err" id="b-email-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="b-phone">Mobile</label>
+          <input id="b-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="b-phone-err">
+          <p class="field__err" id="b-phone-err" role="alert"></p>
+        </div>
+        <!-- Front-end only: replace the submit handler in script.js (bookForm) with a real booking API call. -->
+        <button class="btn btn--volt form__submit" type="submit" id="book-submit">Confirm booking</button>
+      </form>
+    </div>
+    <div id="book-done-view" hidden>
+      <div class="dlg__summary" id="book-done-summary"></div>
+      <p class="dlg__ref">Reference <strong id="book-ref"></strong></p>
+      <p class="dlg__note" id="book-note"></p>
+      <div class="dlg__actions">
+        <button class="btn btn--volt btn--sm" type="button" id="book-ics"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Add to calendar</span></button>
+        <button class="btn btn--line btn--sm" type="button" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================= MY BOOKINGS DIALOG ================= -->
+<dialog class="dlg" id="bookings-dialog" aria-labelledby="bookings-title">
+  <div class="dlg__inner">
+    <button class="dlg__close" type="button" data-close aria-label="Close dialog"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 class="dlg__title" id="bookings-title">My bookings</h2>
+    <ul class="mybook" id="mybook-list"></ul>
+    <p class="mybook__empty" id="mybook-empty" hidden>Nothing booked yet. Pick a class from the schedule and it will show up here.</p>
+    <div class="dlg__actions"><button class="btn btn--line btn--sm" type="button" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
