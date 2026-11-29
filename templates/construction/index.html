@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Adds the .js hook before first paint so reveal styles never flash and never strand content when JS is off -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <title>Ironbound Builders | Custom Homes, Renovations &amp; Commercial Construction</title>
+  <meta name="description" content="Ironbound Builders is a licensed general contractor building custom homes, renovations, kitchens, baths, roofs and commercial fit-outs. Fixed-price quotes, one accountable crew, 10-year structural warranty.">
+  <meta name="theme-color" content="#14171a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ironbound Builders | Built to the line">
+  <meta property="og:description" content="Custom homes, renovations and commercial fit-outs. Fixed-price quotes and a 10-year structural warranty.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Inline SVG favicon (I-beam mark) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ffb800'/%3E%3Cpath d='M9 9h22v6h-8v10h8v6H9v-6h8V15H9z' fill='%2314171a'/%3E%3C/svg%3E">
+
+  <!-- Fonts: heavy condensed display + clean body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- LocalBusiness structured data: edit name, address, phone, hours and geo for each client -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Ironbound Builders",
+    "description": "Licensed general contractor for custom homes, renovations, kitchens and baths, roofing and commercial fit-outs.",
+    "url": "https://ironbound.example/",
+    "telephone": "+1-555-010-4187",
+    "email": "hello@ironbound.example",
+    "priceRange": "$$$",
+    "foundingDate": "2002",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2140 Foundry Street",
+      "addressLocality": "Riverton",
+      "addressRegion": "CO",
+      "postalCode": "80000",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 39.9, "longitude": -105.1 },
+    "areaServed": "Riverton and the surrounding tri-county area",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "17:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Construction services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New home construction" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renovations and additions" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kitchen and bathroom remodeling" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial fit-out" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roofing" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction project management" } }
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- ============ SVG SPRITE: icons + shared gradients (aria-hidden, referenced with <use>) ============ -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3d"/><stop offset=".6" stop-color="#7a5a52"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+      <linearGradient id="g-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa8c6"/><stop offset="1" stop-color="#dde8ee"/></linearGradient>
+      <linearGradient id="g-morning" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbad2"/><stop offset=".7" stop-color="#f7e3bd"/><stop offset="1" stop-color="#ffd58a"/></linearGradient>
+      <linearGradient id="g-sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352f4c"/><stop offset=".55" stop-color="#c4501f"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
+      <linearGradient id="g-overcast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d979d"/><stop offset="1" stop-color="#cdd2d4"/></linearGradient>
+      <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7c9"/><stop offset="1" stop-color="#2d6176"/></linearGradient>
+      <pattern id="siding" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e9e4d9"/><rect y="7" width="8" height="1" fill="#cfc8b9"/></pattern>
+      <pattern id="brick" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#8a4630"/><path d="M0 .5h16M0 4.5h16M4 0v4M12 4v4" stroke="#6b3322" stroke-width="1"/></pattern>
+      <pattern id="hazard" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#ffb800"/><rect x="14" width="14" height="28" fill="#14171a"/></pattern>
+    </defs>
+
+    <!-- Trade icons (48 grid) -->
+    <symbol id="i-new" viewBox="0 0 48 48"><path d="M5 25 24 8l19 17"/><path d="M10 22v20h28V22"/><path d="M17 42V30h14v12"/><path d="M24 8v6M17 22v8M31 22v8"/></symbol>
+    <symbol id="i-reno" viewBox="0 0 48 48"><path d="M20 14l8-8 14 14-8 8z"/><path d="M27 21 8 40"/><path d="M5 37l6 6"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 48 48"><path d="M8 8h14a7 7 0 0 1 7 7v3"/><path d="M29 18h-7"/><path d="M5 28h38v5a9 9 0 0 1-9 9H14a9 9 0 0 1-9-9z"/><path d="M25 22v2M25 8v4"/></symbol>
+    <symbol id="i-commercial" viewBox="0 0 48 48"><path d="M10 42V6h20v36"/><path d="M30 18h8v24"/><path d="M4 42h40"/><path d="M16 14h8M16 22h8M16 30h8"/></symbol>
+    <symbol id="i-roof" viewBox="0 0 48 48"><path d="M4 30 24 10l20 20z"/><path d="M10 30v12h28V30"/><path d="M14 24h20M20 18h8"/><path d="M34 17V8h5v14"/></symbol>
+    <symbol id="i-pm" viewBox="0 0 48 48"><rect x="9" y="8" width="30" height="34" rx="3"/><path d="M18 8V5h12v3"/><path d="m15 20 3 3 5-6M28 21h6M15 32l3 3 5-6M28 33h6"/></symbol>
+    <!-- Credential icons (48 grid) -->
+    <symbol id="i-badge" viewBox="0 0 48 48"><circle cx="24" cy="20" r="13"/><path d="m17 32-4 13 11-5 11 5-4-13"/><path d="m18 20 4 4 8-9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4 8 10v12c0 10 7 17 16 22 9-5 16-12 16-22V10z"/><path d="m16 24 6 6 11-12"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 48 48"><path d="M8 30a16 16 0 0 1 32 0"/><path d="M4 30h40v6H4z"/><path d="M24 14v16M18 16v14M30 16v14"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M8 40C8 20 22 8 42 6c0 20-9 34-28 34z"/><path d="M8 40 28 20"/></symbol>
+    <symbol id="i-warranty" viewBox="0 0 48 48"><path d="M5 25 24 8l19 17"/><path d="M10 22v20h28V22"/><path d="m17 32 5 5 9-10"/></symbol>
+    <symbol id="i-years" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 5"/></symbol>
+    <!-- UI icons (24 grid) -->
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5"/></symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top" data-header>
+    <div class="wrap header__bar">
+      <a class="brand" href="#top" aria-label="Ironbound Builders, back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" fill="#ffb800"/><path d="M9 9h22v6h-8v10h8v6H9v-6h8V15H9z" fill="#14171a"/></svg>
+        <span class="brand__name">Ironbound<small>Builders</small></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-overlay" data-nav-overlay></div>
+      <nav id="site-nav" class="site-nav" aria-label="Primary" data-nav>
+        <button class="nav-close" type="button" data-nav-close aria-label="Close menu">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#services">Services</a></li>
+          <li><a class="site-nav__link" href="#projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#process">Process</a></li>
+          <li><a class="site-nav__link" href="#estimate">Estimate</a></li>
+          <li><a class="site-nav__link" href="#reviews">Reviews</a></li>
+          <li><a class="site-nav__link" href="#faq">FAQ</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="site-nav__foot">
+          <a class="site-nav__phone" href="tel:+15550104187">(555) 010-4187</a>
+          <a class="btn btn--amber" href="#estimate">Get a quote</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero theme-dark edge" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="hero__kicker"><span class="dimline" aria-hidden="true"></span>Licensed general contractor, building since 2002</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__line">We build</span>
+            <span class="hero__line hero__line--accent">to the line.</span>
+          </h1>
+          <p class="hero__lede">New homes, renovations and commercial fit-outs across the Riverton tri-county area. Fixed-price quotes, a published schedule, and one accountable crew from first survey stake to final walkthrough.</p>
+          <div class="hero__cta">
+            <a class="btn btn--amber btn--lg" href="#estimate">Get a free estimate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#projects">See our work</a>
+          </div>
+        </div>
+
+        <!-- Hero illustration: swap for a photo by replacing the <svg> with an <img> (see README) -->
+        <div class="hero__art media" role="img" aria-label="Illustration: a tower crane lowers a steel beam onto a four-storey building frame on a blueprint grid">
+          <svg viewBox="0 0 760 640" aria-hidden="true" focusable="false">
+            <!-- distant skyline -->
+            <g fill="#1d2328">
+              <rect x="0" y="480" width="58" height="100"/><rect x="58" y="440" width="46" height="140"/>
+              <rect x="600" y="430" width="62" height="150"/><rect x="662" y="380" width="52" height="200"/><rect x="714" y="470" width="46" height="110"/>
+            </g>
+            <!-- ground + hazard base -->
+            <rect x="0" y="580" width="760" height="60" fill="#0d1012"/>
+            <rect x="0" y="580" width="760" height="9" fill="url(#hazard)"/>
+
+            <!-- building frame -->
+            <g class="hero-frame" fill="none" stroke="#9fb0bd" stroke-width="2" stroke-linejoin="round">
+              <rect x="80" y="500" width="340" height="8" fill="#2a3238" stroke="none"/>
+              <rect x="80" y="420" width="340" height="8" fill="#2a3238" stroke="none"/>
+              <rect x="80" y="340" width="255" height="8" fill="#2a3238" stroke="none"/>
+              <path class="draw" pathLength="1" style="--d:.2s" d="M80 580V248M165 580V248M250 580V248M335 580V340M420 580V420"/>
+              <path class="draw" pathLength="1" style="--d:.7s" d="M80 500H420M80 420H420M80 340H335M80 260H250"/>
+              <path class="draw" pathLength="1" style="--d:1.1s" stroke="#6f8190" d="M80 580 165 500M165 580 80 500M335 500 420 420M420 500 335 420M80 420 165 340M165 420 80 340"/>
+            </g>
+
+            <!-- tower crane -->
+            <g fill="none" stroke="#ffb800" stroke-width="2" stroke-linejoin="round">
+              <path class="draw" pathLength="1" style="--d:.1s" d="M506 580V112M534 580V112"/>
+              <path class="draw" pathLength="1" style="--d:.5s" stroke-width="1.5" d="M506 580 534 556 506 532 534 508 506 484 534 460 506 436 534 412 506 388 534 364 506 340 534 316 506 292 534 268 506 244 534 220 506 196 534 172 506 148"/>
+              <rect x="494" y="574" width="52" height="7" fill="#ffb800" stroke="none"/>
+
+              <g class="crane-arm">
+                <rect x="506" y="96" width="28" height="18" fill="#14171a"/>
+                <path class="draw" pathLength="1" style="--d:.9s" d="M60 92H520M60 108H520M60 92V108"/>
+                <path class="draw" pathLength="1" style="--d:1.2s" stroke-width="1.5" d="M60 108 100 92 140 108 180 92 220 108 260 92 300 108 340 92 380 108 420 92 460 108 500 92"/>
+                <path class="draw" pathLength="1" style="--d:1.2s" d="M520 92 690 98M520 108H690M690 98V108"/>
+                <rect x="648" y="108" width="42" height="26" fill="#3a434a"/>
+                <path class="draw" pathLength="1" style="--d:1.4s" stroke-width="1.5" d="M520 92V38M520 38 300 92M520 38 660 99"/>
+                <circle class="beacon" cx="520" cy="35" r="4" fill="#d4501a" stroke="none"/>
+                <rect x="240" y="108" width="20" height="8" fill="#ffb800" stroke="none"/>
+                <!-- swinging hook, cable and steel beam -->
+                <g class="hook">
+                  <path d="M250 116V216" stroke-width="1.5"/>
+                  <rect x="243" y="216" width="14" height="10" fill="#ffb800" stroke="none"/>
+                  <path d="M250 226 202 236M250 226 298 236" stroke-width="1.2"/>
+                  <rect x="198" y="236" width="104" height="8" fill="#d4501a" stroke="none"/>
+                  <rect x="198" y="244" width="104" height="2" fill="#8c3410" stroke="none"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- dimension marks -->
+            <g class="dims" fill="none" stroke="#ffb800" stroke-width="1.2" opacity=".75">
+              <path d="M80 614H420M80 606v16M420 606v16M80 614l9-4v8zM420 614l-9-4v8z"/>
+              <path d="M44 248V580M36 248h16M36 580h16M44 248l-4 9h8zM44 580l-4-9h8z"/>
+              <text x="250" y="634" fill="#ffb800" stroke="none" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="15" text-anchor="middle">34&#8242;-0&#8243; GRIDLINE A-E</text>
+              <text transform="translate(31 414) rotate(-90)" fill="#ffb800" stroke="none" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="15" text-anchor="middle">32&#8242;-0&#8243;</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="wrap trust" aria-label="Credentials">
+        <li class="trust__item"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-badge"/></svg><span><strong>State licensed</strong>GC-0048213, in good standing</span></li>
+        <li class="trust__item"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Fully insured</strong><span data-cur>$</span>5M liability, bonded</span></li>
+        <li class="trust__item"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-years"/></svg><span><strong>24 years on site</strong>Family owned since 2002</span></li>
+        <li class="trust__item"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-warranty"/></svg><span><strong>10-year warranty</strong>On structure and envelope</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section id="stats" class="stats theme-amber edge" aria-label="Ironbound by the numbers">
+      <div class="wrap">
+        <dl class="stats__list" data-stagger>
+          <div class="stat reveal">
+            <dt>Projects delivered</dt>
+            <dd><span data-count="520" data-suffix="+">520+</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt>Years in business</dt>
+            <dd><span data-count="24">24</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt>In-house crew members</dt>
+            <dd><span data-count="68">68</span></dd>
+          </div>
+          <div class="stat reveal">
+            <dt>Days since our last lost-time injury</dt>
+            <dd><span data-count="1460">1,460</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="section theme-light grid-bg edge" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>What we build</p>
+          <h2 id="services-title" class="h2">Six trades. One crew. One schedule.</h2>
+          <p class="sec-head__lede">Most of our work is done by our own carpenters, masons and site leads, so the person who quoted your job is the person standing on it. Hover, focus or tap a card to see what is included.</p>
+        </header>
+
+        <ul class="services" data-stagger="3">
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-new"/></svg>
+                <h3 class="h3">New builds</h3>
+                <p>Custom homes and small multi-unit buildings, from survey stake to the final walkthrough.</p>
+                <p class="svc__time">Typically 8 to 14 months</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">New builds include</h4>
+                <ul>
+                  <li>Site prep, foundations and slab</li>
+                  <li>Framing, envelope and mechanical rough-in</li>
+                  <li>Finishes, landscaping and occupancy sign-off</li>
+                </ul>
+                <a class="svc__link" href="#estimate" data-estimate-type="new">Price a new build <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-reno"/></svg>
+                <h3 class="h3">Renovations and additions</h3>
+                <p>Gut remodels, second storeys and rear additions that tie into what is already standing.</p>
+                <p class="svc__time">Typically 3 to 9 months</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">Renovations include</h4>
+                <ul>
+                  <li>Structural assessment and engineered beams</li>
+                  <li>Dust-controlled demolition and shoring</li>
+                  <li>Seamless tie-ins to existing finishes</li>
+                </ul>
+                <a class="svc__link" href="#estimate" data-estimate-type="reno">Price a renovation <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-kitchen"/></svg>
+                <h3 class="h3">Kitchens and baths</h3>
+                <p>Cabinetry, tile, plumbing and lighting installed by one crew, so nobody waits on anybody.</p>
+                <p class="svc__time">Typically 3 to 8 weeks</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">Kitchens and baths include</h4>
+                <ul>
+                  <li>Layout drawings and 3D previews</li>
+                  <li>Custom cabinetry, stone and tile</li>
+                  <li>Licensed plumbing and electrical</li>
+                </ul>
+                <a class="svc__link" href="#estimate" data-estimate-type="kitbath">Price a kitchen or bath <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-commercial"/></svg>
+                <h3 class="h3">Commercial fit-out</h3>
+                <p>Offices, clinics and retail spaces built around your opening date and your inspectors.</p>
+                <p class="svc__time">Typically 6 to 16 weeks</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">Fit-out includes</h4>
+                <ul>
+                  <li>Tenant improvement permits and approvals</li>
+                  <li>After-hours and phased work</li>
+                  <li>Accessibility and fire-code compliance</li>
+                </ul>
+                <a class="svc__link" href="#estimate" data-estimate-type="commercial">Price a fit-out <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-roof"/></svg>
+                <h3 class="h3">Roofing and envelope</h3>
+                <p>Tear-offs, standing seam, flat roofs and flashing, plus 24-hour emergency tarping after storms.</p>
+                <p class="svc__time">Typically 2 days to 3 weeks</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">Roofing includes</h4>
+                <ul>
+                  <li>Deck repair and ice-and-water barrier</li>
+                  <li>Shingle, metal and membrane systems</li>
+                  <li>Gutters, flashing and a 25-year workmanship guarantee</li>
+                </ul>
+                <a class="svc__link" href="#estimate" data-estimate-type="roofing">Price a roof <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+          <li class="reveal">
+            <article class="svc">
+              <div class="svc__face">
+                <svg class="ico svc__icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pm"/></svg>
+                <h3 class="h3">Project management</h3>
+                <p>An owner's representative for jobs you are already running: schedules, budgets and subcontractors.</p>
+                <p class="svc__time">Billed monthly or per project</p>
+              </div>
+              <div class="svc__detail">
+                <h4 class="svc__detail-title">Project management includes</h4>
+                <ul>
+                  <li>Bid leveling and contract review</li>
+                  <li>Weekly cost and schedule reports</li>
+                  <li>Inspection and closeout coordination</li>
+                </ul>
+                <a class="svc__link" href="#contact">Talk to a project manager <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PROJECTS ============ -->
+    <section id="projects" class="section theme-dark grid-bg edge" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Featured projects</p>
+          <h2 id="projects-title" class="h2">Recent work, drawn to scale.</h2>
+          <p class="sec-head__lede">Six jobs from the last three years. Pick one to see the scope, duration and budget range.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects by type">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="residential" aria-pressed="false">Residential</button>
+          <button class="chip" type="button" data-filter="commercial" aria-pressed="false">Commercial</button>
+          <button class="chip" type="button" data-filter="renovation" aria-pressed="false">Renovation</button>
+        </div>
+        <p class="sr-only" role="status" id="filter-status" data-filter-status></p>
+
+        <!-- Each card carries its modal content in data-* attributes. Budgets are numbers; the currency symbol is set in script.js -->
+        <ul class="projects" id="project-grid" data-project-grid>
+          <li class="project" data-category="residential"
+              data-title="Maple Ridge Residence" data-kind="New build" data-location="Maple Ridge, CO" data-year="2024"
+              data-summary="A 3,100 sq ft family home on a sloped lot, clad in charcoal board and cedar with a glazed living wall facing the valley."
+              data-scope="Excavation and engineered retaining walls|Timber frame and cedar rainscreen|Radiant floor heating and heat-pump HVAC|Custom steel stair and millwork"
+              data-duration="11 months" data-budget-min="780000" data-budget-max="920000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="url(#g-dusk)"/>
+                <path d="M0 214Q80 178 170 205T400 188V300H0z" fill="#26323a"/>
+                <rect y="228" width="400" height="72" fill="#1a2227"/>
+                <g fill="#10181c"><path d="M26 234 44 168 62 234z"/><path d="M50 238 63 190 76 238z"/><path d="M336 236 356 160 376 236z"/><path d="M366 240 380 196 394 240z"/></g>
+                <path d="M185 232 130 300H250z" fill="#2b3339"/>
+                <ellipse cx="190" cy="232" rx="110" ry="7" fill="#ffb800" opacity=".22"/>
+                <rect x="120" y="152" width="130" height="80" fill="#2c353b"/>
+                <path d="M106 154 185 104 264 154z" fill="#161b1f"/>
+                <rect x="214" y="108" width="12" height="26" fill="#2c353b"/>
+                <rect x="250" y="178" width="66" height="54" fill="#8a4a2a"/>
+                <rect x="244" y="172" width="80" height="7" fill="#161b1f"/>
+                <rect x="134" y="170" width="46" height="46" fill="#ffc94d"/>
+                <path d="M157 170v46M134 193h46" stroke="#2c353b" stroke-width="3"/>
+                <rect x="194" y="178" width="44" height="38" fill="#ffd97a"/>
+                <rect x="264" y="192" width="40" height="26" fill="#ffd97a"/>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Maple Ridge Residence<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>New build</span><span>Maple Ridge, CO</span><span>2024</span></p>
+            </div>
+          </li>
+
+          <li class="project" data-category="residential renovation"
+              data-title="Harbor Street Lofts" data-kind="Warehouse conversion" data-location="Riverton Waterfront, CO" data-year="2023"
+              data-summary="A 1928 brick warehouse converted into eight live-work lofts, with the original timber posts, arched windows and loading dock kept intact."
+              data-scope="Masonry repointing and structural reinforcement|New glazed penthouse level|Eight loft units with new mechanical systems|Restored steel windows and fire escape"
+              data-duration="15 months" data-budget-min="2400000" data-budget-max="2900000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="url(#g-day)"/>
+                <rect y="246" width="400" height="54" fill="#3a4147"/>
+                <path d="M0 262H400" stroke="#ffb800" stroke-width="2" stroke-dasharray="14 12"/>
+                <rect x="52" y="78" width="296" height="168" fill="url(#brick)"/>
+                <rect x="52" y="70" width="296" height="10" fill="#4a2619"/>
+                <rect x="120" y="36" width="160" height="38" fill="#14171a"/>
+                <rect x="126" y="42" width="148" height="26" fill="url(#g-glass)"/>
+                <path d="M163 42v26M200 42v26M237 42v26" stroke="#14171a" stroke-width="3"/>
+                <g fill="#14171a">
+                  <path d="M70 140v-22a11 11 0 0 1 22 0v22z"/><path d="M110 140v-22a11 11 0 0 1 22 0v22z"/><path d="M150 140v-22a11 11 0 0 1 22 0v22z"/><path d="M190 140v-22a11 11 0 0 1 22 0v22z"/><path d="M230 140v-22a11 11 0 0 1 22 0v22z"/><path d="M270 140v-22a11 11 0 0 1 22 0v22z"/><path d="M310 140v-22a11 11 0 0 1 22 0v22z"/>
+                  <path d="M70 200v-22a11 11 0 0 1 22 0v22z"/><path d="M110 200v-22a11 11 0 0 1 22 0v22z"/><path d="M150 200v-22a11 11 0 0 1 22 0v22z"/><path d="M230 200v-22a11 11 0 0 1 22 0v22z"/><path d="M270 200v-22a11 11 0 0 1 22 0v22z"/><path d="M310 200v-22a11 11 0 0 1 22 0v22z"/>
+                </g>
+                <g fill="#ffc94d"><path d="M114 138v-18a7 7 0 0 1 14 0v18z"/><path d="M194 138v-18a7 7 0 0 1 14 0v18z"/><path d="M274 198v-18a7 7 0 0 1 14 0v18z"/></g>
+                <rect x="186" y="204" width="28" height="42" fill="#14171a"/>
+                <path d="M338 90v156M326 126h24M326 170h24M326 214h24" stroke="#14171a" stroke-width="3" fill="none"/>
+                <rect x="40" y="244" width="320" height="6" fill="#2a3036"/>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Harbor Street Lofts<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>Renovation</span><span>Riverton Waterfront, CO</span><span>2023</span></p>
+            </div>
+          </li>
+
+          <li class="project" data-category="commercial"
+              data-title="Northgate Medical Office" data-kind="Commercial build" data-location="Northgate Park, CO" data-year="2024"
+              data-summary="A single-storey, 14,000 sq ft outpatient clinic with a glazed curtain wall, covered drop-off and twelve exam rooms."
+              data-scope="Slab-on-grade and structural steel frame|Aluminium curtain wall and canopy|Medical gas, nurse-call and low-voltage systems|Infection-control construction protocols"
+              data-duration="9 months" data-budget-min="3600000" data-budget-max="4300000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="url(#g-day)"/>
+                <rect y="240" width="400" height="60" fill="#454c52"/>
+                <path d="M30 262H370M120 244v50M200 244v50M280 244v50" stroke="#e9e6e0" stroke-width="2" opacity=".7"/>
+                <rect x="40" y="130" width="320" height="110" fill="#d9d6d0"/>
+                <rect x="30" y="118" width="340" height="14" fill="#2a3036"/>
+                <rect x="60" y="148" width="190" height="82" fill="url(#g-glass)"/>
+                <path d="M92 148v82M124 148v82M156 148v82M188 148v82M220 148v82M60 190h190" stroke="#14171a" stroke-width="3"/>
+                <rect x="270" y="148" width="64" height="92" fill="#8f979d"/>
+                <rect x="284" y="170" width="36" height="70" fill="url(#g-glass)"/>
+                <path d="M302 170v70" stroke="#14171a" stroke-width="3"/>
+                <rect x="258" y="136" width="88" height="10" fill="#ffb800"/>
+                <rect x="256" y="156" width="6" height="84" fill="#2a3036"/>
+                <path d="M62 112h12M68 106v12" stroke="#14171a" stroke-width="5"/>
+                <g fill="#5f8a57"><circle cx="30" cy="236" r="12"/><circle cx="372" cy="238" r="14"/></g>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Northgate Medical Office<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>Commercial</span><span>Northgate Park, CO</span><span>2024</span></p>
+            </div>
+          </li>
+
+          <li class="project" data-category="residential renovation"
+              data-title="Cedar Hollow Farmhouse" data-kind="Whole-house renovation" data-location="Cedar Hollow, CO" data-year="2023"
+              data-summary="A 1950s farmhouse stripped to the studs, re-framed and extended with a wraparound porch while the family lived in a trailer on site."
+              data-scope="Full gut and structural re-frame|Standing-seam metal roof and new dormers|Wraparound porch with reclaimed timber|New kitchen, three baths and mudroom"
+              data-duration="8 months" data-budget-min="410000" data-budget-max="520000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="url(#g-morning)"/>
+                <path d="M0 220Q100 190 210 214T400 200V300H0z" fill="#9db58a"/>
+                <rect y="238" width="400" height="62" fill="#718f5f"/>
+                <rect x="94" y="140" width="212" height="98" fill="#f4f2ee"/>
+                <path d="M94 142 200 70 306 142z" fill="#f4f2ee"/>
+                <path d="M80 148 200 62 320 148" fill="none" stroke="#2f3a41" stroke-width="12" stroke-linejoin="round"/>
+                <path d="M150 124 175 100 200 124z" fill="#2f3a41"/>
+                <rect x="165" y="110" width="20" height="18" fill="#cfe3ee"/>
+                <rect x="132" y="158" width="38" height="50" fill="#cfe3ee"/><path d="M151 158v50M132 183h38" stroke="#f4f2ee" stroke-width="3"/>
+                <rect x="230" y="158" width="38" height="50" fill="#cfe3ee"/><path d="M249 158v50M230 183h38" stroke="#f4f2ee" stroke-width="3"/>
+                <rect x="186" y="170" width="28" height="68" fill="#c4501f"/>
+                <rect x="70" y="204" width="260" height="8" fill="#2f3a41"/>
+                <g fill="#8c6a43"><rect x="74" y="212" width="6" height="26"/><rect x="118" y="212" width="6" height="26"/><rect x="276" y="212" width="6" height="26"/><rect x="320" y="212" width="6" height="26"/></g>
+                <rect x="70" y="236" width="260" height="6" fill="#8c6a43"/>
+                <g fill="#5a7a48"><circle cx="40" cy="206" r="26"/><circle cx="366" cy="212" r="22"/></g>
+                <g fill="#6b4a2e"><rect x="38" y="228" width="5" height="14"/><rect x="364" y="230" width="5" height="12"/></g>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Cedar Hollow Farmhouse<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>Renovation</span><span>Cedar Hollow, CO</span><span>2023</span></p>
+            </div>
+          </li>
+
+          <li class="project" data-category="commercial renovation"
+              data-title="Foundry Row Retail" data-kind="Retail fit-out" data-location="Foundry Row, Riverton" data-year="2025"
+              data-summary="A flagship homewares shop inside a former iron foundry, with a restored brick facade, double-height glazing and a mezzanine showroom."
+              data-scope="Facade restoration and new shopfront glazing|Mezzanine structure and stair|Lighting, HVAC and point-of-sale cabling|Handed over eight days before the opening"
+              data-duration="14 weeks" data-budget-min="520000" data-budget-max="640000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="#2a3036"/>
+                <rect width="400" height="300" fill="url(#g-dusk)" opacity=".5"/>
+                <rect x="30" y="40" width="340" height="206" fill="url(#brick)"/>
+                <rect x="30" y="34" width="340" height="10" fill="#14171a"/>
+                <rect x="104" y="52" width="192" height="34" fill="#14171a"/>
+                <text x="200" y="76" fill="#ffb800" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="26" text-anchor="middle" letter-spacing="3">FOUNDRY ROW</text>
+                <rect x="52" y="100" width="296" height="120" fill="#14171a"/>
+                <rect x="58" y="106" width="284" height="108" fill="#ffd27a"/>
+                <path d="M58 150H342M129 106v108M200 106v108M271 106v108" stroke="#14171a" stroke-width="4"/>
+                <g fill="#c4501f"><rect x="76" y="124" width="36" height="22"/><rect x="146" y="162" width="36" height="42"/><rect x="218" y="124" width="36" height="22"/></g>
+                <g fill="#14171a"><rect x="288" y="164" width="38" height="40" opacity=".55"/><circle cx="170" cy="130" r="9" opacity=".5"/></g>
+                <path d="M46 98h308l-8 14H54z" fill="url(#hazard)"/>
+                <rect y="246" width="400" height="54" fill="#1a1e21"/>
+                <path d="M0 270H400" stroke="#4a5258" stroke-width="2" stroke-dasharray="10 10"/>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Foundry Row Retail<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>Commercial</span><span>Foundry Row, Riverton</span><span>2025</span></p>
+            </div>
+          </li>
+
+          <li class="project" data-category="residential"
+              data-title="Larkspur Court Townhomes" data-kind="Multi-unit build" data-location="Larkspur Court, CO" data-year="2022"
+              data-summary="Three attached three-storey townhomes with stepped rooflines, private roof decks and a shared fire-rated party wall."
+              data-scope="Shared foundation and party-wall engineering|Three independent mechanical systems|Roof decks with membrane waterproofing|Individual utility metering and landscaping"
+              data-duration="13 months" data-budget-min="1450000" data-budget-max="1750000">
+            <div class="media project__media">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <rect width="400" height="300" fill="url(#g-sunset)"/>
+                <circle cx="318" cy="168" r="30" fill="#ffd27a" opacity=".85"/>
+                <rect y="246" width="400" height="54" fill="#1c2024"/>
+                <path d="M0 262H400" stroke="#ffb800" stroke-width="2" stroke-dasharray="16 12" opacity=".6"/>
+                <rect x="40" y="96" width="104" height="150" fill="#38424a"/>
+                <rect x="144" y="124" width="104" height="122" fill="#c9b18a"/>
+                <rect x="248" y="80" width="112" height="166" fill="#8a4630"/>
+                <g fill="#14171a"><rect x="36" y="90" width="112" height="8"/><rect x="140" y="118" width="112" height="8"/><rect x="244" y="74" width="120" height="8"/></g>
+                <g fill="#ffd27a">
+                  <rect x="54" y="116" width="28" height="34"/><rect x="102" y="116" width="28" height="34"/><rect x="54" y="170" width="28" height="34"/>
+                  <rect x="158" y="144" width="28" height="34"/><rect x="206" y="144" width="28" height="34"/>
+                  <rect x="262" y="100" width="28" height="34"/><rect x="318" y="100" width="28" height="34"/><rect x="318" y="154" width="28" height="34"/>
+                </g>
+                <g fill="#14171a"><rect x="102" y="190" width="28" height="56"/><rect x="158" y="190" width="28" height="56"/><rect x="262" y="190" width="28" height="56"/></g>
+                <path d="M96 246v-8h40v8M152 246v-8h40v8M256 246v-8h40v8" stroke="#8b9096" stroke-width="3" fill="none"/>
+                <path d="M40 96h104M248 80h112" stroke="#ffb800" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="project__title-block">
+              <h3 class="project__name"><button class="project__btn" type="button" data-open-project>Larkspur Court Townhomes<span class="sr-only">, view project details</span></button></h3>
+              <p class="project__meta"><span>New build</span><span>Larkspur Court, CO</span><span>2022</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Project detail modal (native <dialog>: focus trap, Esc and focus return are built in) -->
+      <dialog class="dialog theme-dark" id="project-dialog" aria-labelledby="dlg-title" data-dialog>
+        <div class="dialog__inner">
+          <button class="dialog__close" type="button" data-dialog-close aria-label="Close project details">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+          <div class="dialog__media media" data-dlg-media aria-hidden="true"></div>
+          <div class="dialog__body">
+            <p class="dialog__kind" data-dlg-kind></p>
+            <h3 class="dialog__title" id="dlg-title" data-dlg-title></h3>
+            <p class="dialog__summary" data-dlg-summary></p>
+            <dl class="spec">
+              <div><dt>Location</dt><dd data-dlg-location></dd></div>
+              <div><dt>Completed</dt><dd data-dlg-year></dd></div>
+              <div><dt>Duration</dt><dd data-dlg-duration></dd></div>
+              <div><dt>Budget range</dt><dd data-dlg-budget></dd></div>
+            </dl>
+            <h4 class="dialog__sub">Scope of work</h4>
+            <ul class="dialog__scope" data-dlg-scope></ul>
+            <a class="btn btn--amber" href="#estimate" data-dialog-close>Price a similar project <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ============ BEFORE / AFTER ============ -->
+    <section id="transformation" class="section theme-light2 edge" data-nav="projects" aria-labelledby="ba-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Before and after</p>
+          <h2 id="ba-title" class="h2">Bare frame to front door.</h2>
+          <p class="sec-head__lede">Same lot, same footprint, eleven months apart. Drag the handle, or focus it and use the arrow keys.</p>
+        </header>
+
+        <figure class="ba-figure reveal">
+          <div class="ba" data-ba style="--pos:50%">
+            <!-- Replace either scene with a real before/after photo pair (see README) -->
+            <div class="ba__scene ba__scene--before media">
+              <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Before: the bare timber frame of a two-storey house on a muddy site, with scaffolding and stacked lumber, under an overcast sky">
+                <rect width="800" height="480" fill="url(#g-overcast)"/>
+                <g fill="#7d878c"><ellipse cx="80" cy="340" rx="100" ry="64"/><ellipse cx="720" cy="330" rx="120" ry="72"/></g>
+                <rect y="388" width="800" height="92" fill="#6b5d4d"/>
+                <path d="M0 388Q200 374 400 386T800 382V400H0z" fill="#7a6b58"/>
+                <ellipse cx="300" cy="438" rx="70" ry="9" fill="#9aa3a9" opacity=".6"/><ellipse cx="560" cy="452" rx="50" ry="7" fill="#9aa3a9" opacity=".55"/>
+                <!-- OSB sheathing on part of the frame -->
+                <rect x="200" y="290" width="150" height="98" fill="#c9a36a" opacity=".9"/>
+                <rect x="200" y="190" width="100" height="100" fill="#c9a36a" opacity=".9"/>
+                <path d="M275 290v98M200 339h150M250 190v100M200 240h100" stroke="#a98348" stroke-width="2"/>
+                <!-- studs, plates, trusses -->
+                <path d="M200 388V190M225 388V190M250 388V190M275 388V190M300 388V190M325 388V190M350 388V190M375 388V190M400 388V190M425 388V190M450 388V190M475 388V190M500 388V190M525 388V190M550 388V190M575 388V190M600 388V190" stroke="#d2a96a" stroke-width="4" fill="none"/>
+                <path d="M196 388H604M196 290H604M196 190H604" stroke="#d2a96a" stroke-width="7" fill="none"/>
+                <path d="M190 190 400 86 610 190M400 86V190M295 138V190M505 138V190M400 86 295 190M400 86 505 190M295 138 190 190M505 138 610 190" stroke="#d2a96a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+                <!-- scaffolding -->
+                <g stroke="#3f464c" stroke-width="4" fill="none"><path d="M150 388V150M212 388V150M588 388V150M650 388V150"/><path d="M150 300H212M150 200H212M588 300H650M588 200H650" stroke-width="7"/><path d="M150 388 212 300 150 300 212 200 150 200M650 388 588 300 650 300 588 200 650 200" stroke-width="2.5"/></g>
+                <!-- lumber stack, dumpster, ladder -->
+                <g><rect x="40" y="356" width="124" height="32" fill="#d2a96a"/><path d="M40 366h124M40 376h124" stroke="#a98348" stroke-width="2"/><rect x="48" y="338" width="108" height="18" fill="#c4994f"/></g>
+                <path d="M652 354h108l-12 34H664z" fill="#c4501f"/><path d="M652 354h108" stroke="#8c3410" stroke-width="5"/>
+                <path d="M388 388l-26-120M410 388l-26-120M394 360h-26M386 330h-26M378 300h-26" stroke="#8f979d" stroke-width="3" fill="none"/>
+              </svg>
+            </div>
+            <div class="ba__scene ba__scene--after media">
+              <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="After: the finished home with charcoal and cream siding, a rust-red front door, lit windows, a landscaped lawn and a stone path, at golden hour">
+                <rect width="800" height="480" fill="url(#g-morning)"/>
+                <g fill="#9db58a"><ellipse cx="80" cy="340" rx="100" ry="64"/><ellipse cx="720" cy="330" rx="120" ry="72"/></g>
+                <rect y="388" width="800" height="92" fill="#6f9a5c"/>
+                <path d="M0 388Q200 376 400 386T800 382V396H0z" fill="#85ad70"/>
+                <!-- house body -->
+                <rect x="200" y="290" width="400" height="98" fill="url(#siding)"/>
+                <rect x="200" y="190" width="400" height="100" fill="#2f3a41"/>
+                <path d="M240 190v100M290 190v100M340 190v100M390 190v100M440 190v100M490 190v100M540 190v100M590 190v100" stroke="#252e34" stroke-width="3"/>
+                <path d="M200 190 400 94 600 190z" fill="#d8d2c5"/>
+                <path d="M182 196 400 84 618 196" stroke="#262b2f" stroke-width="16" stroke-linejoin="round" fill="none"/>
+                <circle cx="400" cy="152" r="16" fill="#ffd27a"/><path d="M400 136v32M384 152h32" stroke="#2f3a41" stroke-width="3"/>
+                <!-- windows -->
+                <g fill="#ffcf5a" stroke="#14171a" stroke-width="4"><rect x="238" y="212" width="72" height="56"/><rect x="364" y="212" width="72" height="56"/><rect x="490" y="212" width="72" height="56"/><rect x="232" y="312" width="84" height="56"/><rect x="484" y="312" width="84" height="56"/></g>
+                <path d="M274 212v56M400 212v56M526 212v56M274 312v56M526 312v56" stroke="#14171a" stroke-width="3"/>
+                <!-- porch, door -->
+                <rect x="346" y="298" width="108" height="9" fill="#262b2f"/>
+                <g fill="#262b2f"><rect x="350" y="307" width="6" height="81"/><rect x="444" y="307" width="6" height="81"/></g>
+                <rect x="372" y="318" width="56" height="70" fill="#c4501f"/><circle cx="420" cy="354" r="3" fill="#ffd27a"/>
+                <rect x="340" y="388" width="120" height="8" fill="#cfc8b9"/>
+                <path d="M356 396h88l60 84H296z" fill="#cfc8b9"/><path d="M340 420h120M322 450h156" stroke="#b5ad9c" stroke-width="2"/>
+                <!-- landscaping -->
+                <g fill="#4c7a3f"><ellipse cx="222" cy="384" rx="30" ry="18"/><ellipse cx="290" cy="388" rx="26" ry="14"/><ellipse cx="520" cy="388" rx="26" ry="14"/><ellipse cx="582" cy="384" rx="30" ry="18"/></g>
+                <rect x="696" y="300" width="9" height="90" fill="#6b4a2e"/><circle cx="700" cy="270" r="54" fill="#4c7a3f"/><circle cx="672" cy="296" r="32" fill="#5a8a4a"/>
+                <path d="M110 388v-62" stroke="#14171a" stroke-width="5"/><circle cx="110" cy="320" r="9" fill="#ffd27a"/>
+              </svg>
+            </div>
+
+            <input class="ba__range" type="range" min="0" max="100" value="50" step="1" data-ba-range aria-label="Before and after comparison: move the divider to reveal the finished home">
+            <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+            <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+            <div class="ba__handle" aria-hidden="true">
+              <span class="ba__grip"><svg class="ico" viewBox="0 0 24 24"><use href="#i-swap"/></svg></span>
+            </div>
+          </div>
+          <figcaption>
+            <ul class="ba-facts">
+              <li><strong>Maple Ridge Residence</strong>3,100 sq ft new build</li>
+              <li><strong>Framing topped out</strong>Week 14</li>
+              <li><strong>Move-in</strong>Month 11, on the date we quoted</li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section id="process" class="section theme-light grid-bg edge" aria-labelledby="process-title">
+      <div class="wrap process">
+        <header class="sec-head process__head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>How a job runs</p>
+          <h2 id="process-title" class="h2">Five steps, no surprises.</h2>
+          <p class="sec-head__lede">You always know what happens next, who is doing it and how long it takes. The line fills in as you scroll.</p>
+          <a class="btn btn--dark" href="#estimate">Start with a free estimate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </header>
+
+        <ol class="timeline" data-timeline>
+          <li class="tl-step">
+            <span class="tl-step__num" aria-hidden="true">01</span>
+            <div class="tl-step__body">
+              <h3 class="h3">Consult</h3>
+              <p>We walk the site with you, listen to the brief, check access and utilities, and talk through budget. No charge and no obligation.</p>
+              <p class="tl-step__meta">Free visit, 60 to 90 minutes</p>
+            </div>
+          </li>
+          <li class="tl-step">
+            <span class="tl-step__num" aria-hidden="true">02</span>
+            <div class="tl-step__body">
+              <h3 class="h3">Design and quote</h3>
+              <p>Our estimator and your architect (or ours) turn the brief into drawings, a material schedule and a fixed-price quote with every allowance spelled out.</p>
+              <p class="tl-step__meta">Fixed quote in 10 business days</p>
+            </div>
+          </li>
+          <li class="tl-step">
+            <span class="tl-step__num" aria-hidden="true">03</span>
+            <div class="tl-step__body">
+              <h3 class="h3">Permits</h3>
+              <p>We file zoning, building and trade permits, answer the plan reviewer's comments and book every inspection, so approvals never become your homework.</p>
+              <p class="tl-step__meta">Usually 2 to 6 weeks</p>
+            </div>
+          </li>
+          <li class="tl-step">
+            <span class="tl-step__num" aria-hidden="true">04</span>
+            <div class="tl-step__body">
+              <h3 class="h3">Build</h3>
+              <p>One site lead, one weekly meeting, and a photo update every Friday. The site is swept daily and the schedule is posted where you can see it.</p>
+              <p class="tl-step__meta">Duration set in your contract</p>
+            </div>
+          </li>
+          <li class="tl-step">
+            <span class="tl-step__num" aria-hidden="true">05</span>
+            <div class="tl-step__body">
+              <h3 class="h3">Handover</h3>
+              <p>A punch-list walkthrough with you, as-built drawings, product manuals and the signed 10-year structural warranty. We come back at 11 months to check on everything.</p>
+              <p class="tl-step__meta">Keys, binder and warranty on day one</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE ESTIMATOR ============ -->
+    <section id="estimate" class="section theme-graphite grid-bg" aria-labelledby="estimate-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Quote estimator</p>
+          <h2 id="estimate-title" class="h2">Get a ballpark in 60 seconds.</h2>
+          <p class="sec-head__lede">Answer four quick questions and watch the range update. Add your details at the end and an estimator will confirm it with a site visit.</p>
+        </header>
+
+        <!-- FRONT-END ONLY: on submit, replace the success state with a POST to your endpoint (see script.js, "initEstimator") -->
+        <form class="est reveal" id="estimator" novalidate aria-labelledby="estimate-title" data-est>
+          <div class="est__top">
+            <p class="est__count" aria-live="polite">Step <span data-est-stepnum>1</span> of 5: <span data-est-steptitle>Project type</span></p>
+            <div class="est__bar" aria-hidden="true"><span data-est-bar></span></div>
+          </div>
+
+          <div class="est__grid">
+            <div class="est__main">
+              <!-- Step 1 -->
+              <fieldset class="est__step" data-step="1" data-title="Project type">
+                <legend tabindex="-1">What are we building?</legend>
+                <div class="opts opts--types">
+                  <label class="opt"><input type="radio" name="type" value="new"><span class="opt__box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-new"/></svg><strong>New home</strong><small>From slab to keys</small></span></label>
+                  <label class="opt"><input type="radio" name="type" value="reno" checked><span class="opt__box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-reno"/></svg><strong>Renovation or addition</strong><small>Gut, extend or update</small></span></label>
+                  <label class="opt"><input type="radio" name="type" value="kitbath"><span class="opt__box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-kitchen"/></svg><strong>Kitchen and bath</strong><small>Cabinets, tile, plumbing</small></span></label>
+                  <label class="opt"><input type="radio" name="type" value="commercial"><span class="opt__box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-commercial"/></svg><strong>Commercial fit-out</strong><small>Office, clinic or retail</small></span></label>
+                  <label class="opt"><input type="radio" name="type" value="roofing"><span class="opt__box"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-roof"/></svg><strong>Roofing</strong><small>Re-roof or repair</small></span></label>
+                </div>
+              </fieldset>
+
+              <!-- Step 2: min/max/step/value are set per project type in script.js -->
+              <fieldset class="est__step" data-step="2" data-title="Project size">
+                <legend tabindex="-1">How big is it?</legend>
+                <div class="size">
+                  <label class="size__label" for="est-size">Approximate size <output class="size__out" for="est-size" data-est-sizeout>900 sq ft</output></label>
+                  <input class="range" type="range" id="est-size" name="size" min="200" max="4000" step="25" value="900" data-est-size>
+                  <div class="size__scale" aria-hidden="true"><span data-est-min>200 sq ft</span><span data-est-max>4,000 sq ft</span></div>
+                  <p class="size__hint" data-est-sizehint></p>
+                </div>
+              </fieldset>
+
+              <!-- Step 3 -->
+              <fieldset class="est__step" data-step="3" data-title="Finish level">
+                <legend tabindex="-1">What finish level?</legend>
+                <div class="opts opts--rows">
+                  <label class="opt"><input type="radio" name="finish" value="essential"><span class="opt__box"><strong>Essential</strong><small>Durable, builder-grade fixtures and finishes</small></span></label>
+                  <label class="opt"><input type="radio" name="finish" value="signature" checked><span class="opt__box"><strong>Signature</strong><small>Mid-range materials with custom details</small></span></label>
+                  <label class="opt"><input type="radio" name="finish" value="premium"><span class="opt__box"><strong>Premium</strong><small>Designer-grade materials and bespoke millwork</small></span></label>
+                </div>
+              </fieldset>
+
+              <!-- Step 4 -->
+              <fieldset class="est__step" data-step="4" data-title="Timeline">
+                <legend tabindex="-1">When do you want to start?</legend>
+                <div class="opts opts--rows">
+                  <label class="opt"><input type="radio" name="timeline" value="flexible"><span class="opt__box"><strong>Flexible</strong><small>We slot you in when a crew opens up (about 4% lower)</small></span></label>
+                  <label class="opt"><input type="radio" name="timeline" value="standard" checked><span class="opt__box"><strong>Standard</strong><small>Start in 6 to 8 weeks</small></span></label>
+                  <label class="opt"><input type="radio" name="timeline" value="fast"><span class="opt__box"><strong>Fast-track</strong><small>Start in 2 to 3 weeks with an added crew (about 12% higher)</small></span></label>
+                </div>
+              </fieldset>
+
+              <!-- Step 5 -->
+              <fieldset class="est__step" data-step="5" data-title="Your details">
+                <legend tabindex="-1">Where should we send it?</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="est-name">Full name</label>
+                    <input id="est-name" name="name" type="text" autocomplete="name" required aria-describedby="est-name-err">
+                    <p class="field__error" id="est-name-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="est-email">Email</label>
+                    <input id="est-email" name="email" type="email" autocomplete="email" required aria-describedby="est-email-err">
+                    <p class="field__error" id="est-email-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="est-phone">Phone</label>
+                    <input id="est-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="est-phone-err">
+                    <p class="field__error" id="est-phone-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="est-zip">Project ZIP code</label>
+                    <input id="est-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" aria-describedby="est-zip-err">
+                    <p class="field__error" id="est-zip-err" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="est__nav">
+                <button class="btn btn--ghost" type="button" data-est-back>Back</button>
+                <button class="btn btn--amber" type="button" data-est-next><span data-est-nextlabel>Next</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <button class="btn btn--amber" type="submit" data-est-submit>Send my estimate request</button>
+              </div>
+            </div>
+
+            <aside class="est__panel" aria-label="Live ballpark estimate">
+              <p class="est__panel-title">Your ballpark range</p>
+              <p class="est__range" aria-hidden="true"><span data-est-low>$0</span><span class="est__to">to</span><span data-est-high>$0</span></p>
+              <p class="sr-only" role="status" data-est-sr></p>
+              <dl class="est__recap">
+                <div><dt>Project</dt><dd data-recap="type"></dd></div>
+                <div><dt>Size</dt><dd data-recap="size"></dd></div>
+                <div><dt>Finish</dt><dd data-recap="finish"></dd></div>
+                <div><dt>Start</dt><dd data-recap="timeline"></dd></div>
+              </dl>
+              <p class="est__note">A ballpark based on our recent local jobs. Your fixed-price quote follows the site visit.</p>
+            </aside>
+          </div>
+        </form>
+
+        <div class="est__done" data-est-done hidden tabindex="-1">
+          <svg class="est__done-icon ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3 class="h3">Request received, <span data-est-donename>friend</span>.</h3>
+          <p>Your ballpark of <strong data-est-donerange></strong> is on its way to <span data-est-doneemail></span>. An estimator will call within one business day to book your free site visit.</p>
+          <button class="btn btn--ghost" type="button" data-est-reset>Start a new estimate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS AND SAFETY ============ -->
+    <section id="safety" class="section section--tight theme-light2" data-nav="estimate" aria-labelledby="safety-title">
+      <div class="hazard-bar" aria-hidden="true"></div>
+      <div class="wrap safety">
+        <header class="sec-head sec-head--row reveal">
+          <h2 id="safety-title" class="h2 h2--sm">Safe sites. Paperwork in order.</h2>
+          <p class="sec-head__lede">Every Ironbound site opens with a toolbox talk and closes with a clean-up. These are the credentials behind it.</p>
+        </header>
+        <ul class="certs" data-stagger="3">
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-badge"/></svg><h3>State licensed GC</h3><p>License GC-0048213, renewed every cycle without a violation.</p></li>
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shield"/></svg><h3>Bonded and insured</h3><p><span data-cur>$</span>5M general liability plus full workers' compensation.</p></li>
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-helmet"/></svg><h3>OSHA 30 supervisors</h3><p>Every site lead holds the 30-hour construction card.</p></li>
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-leaf"/></svg><h3>Lead-safe certified</h3><p>EPA lead-safe renovation firm for homes built before 1978.</p></li>
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-warranty"/></svg><h3>10-year warranty</h3><p>Written cover on structure, envelope and waterproofing.</p></li>
+          <li class="cert reveal"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pm"/></svg><h3>Written safety plan</h3><p>Site-specific plan, daily sign-in and weekly safety audits.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section id="reviews" class="section theme-dark edge" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Client reviews</p>
+          <h2 id="reviews-title" class="h2">Said on the day we handed over the keys.</h2>
+        </header>
+
+        <div class="carousel reveal" data-carousel role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="carousel__viewport">
+            <ul class="carousel__track" data-carousel-track aria-live="off">
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <figure>
+                  <blockquote><p>Ironbound quoted us a number and hit it. Eleven months, one change order we asked for, and the only surprise was how tidy the site stayed.</p></blockquote>
+                  <figcaption>
+                    <span class="avatar media" aria-hidden="true">DW</span>
+                    <span class="slide__who"><strong>Dana and Marcus Whitfield</strong>Maple Ridge Residence, new build</span>
+                    <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <figure>
+                  <blockquote><p>They turned an abandoned foundry into our flagship shop eight days early. The superintendent returned every call within the hour, even on Sundays.</p></blockquote>
+                  <figcaption>
+                    <span class="avatar media" aria-hidden="true">PR</span>
+                    <span class="slide__who"><strong>Priya Raman</strong>Owner, Foundry Row Retail</span>
+                    <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <figure>
+                  <blockquote><p>We lived on site through the whole farmhouse rebuild and never once felt unsafe or in the dark. Friday photo updates meant we always knew what was next.</p></blockquote>
+                  <figcaption>
+                    <span class="avatar media" aria-hidden="true">TO</span>
+                    <span class="slide__who"><strong>Tom Okafor</strong>Cedar Hollow Farmhouse, renovation</span>
+                    <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <figure>
+                  <blockquote><p>Three clinics fitted out with Ironbound, with the same crew lead each time. Every inspection passed on the first visit, and that never happens.</p></blockquote>
+                  <figcaption>
+                    <span class="avatar media" aria-hidden="true">HP</span>
+                    <span class="slide__who"><strong>Dr. Helen Park</strong>Northgate Medical Office</span>
+                    <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+
+          <div class="carousel__controls">
+            <button class="icon-btn" type="button" data-carousel-prev aria-label="Previous testimonial"><svg class="ico ico--flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <div class="carousel__dots" data-carousel-dots></div>
+            <button class="icon-btn" type="button" data-carousel-next aria-label="Next testimonial"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button class="icon-btn" type="button" data-carousel-toggle aria-label="Pause automatic rotation"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section theme-light grid-bg" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <header class="sec-head faq__head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Straight answers</p>
+          <h2 id="faq-title" class="h2">Questions we hear before every job.</h2>
+          <p class="sec-head__lede">Not here? Call <a class="link" href="tel:+15550104187">(555) 010-4187</a> and ask for an estimator.</p>
+        </header>
+
+        <div class="accordion reveal" data-accordion>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b1" aria-expanded="false" aria-controls="faq-p1"><span>How much will my project cost?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><div><p>Kitchens and baths usually run <span data-cur>$</span>340 per square foot, whole-house renovations about <span data-cur>$</span>155, and new homes from <span data-cur>$</span>235. Use the estimator above for a range in a minute, then book a free site visit for a fixed-price quote.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-p2"><span>Is the price fixed once I sign?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><div><p>Yes. Our contracts are fixed price with named allowances for items you choose later, such as tile or fixtures. If you stay inside an allowance, the price does not move.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-p3"><span>How long do permits take?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><div><p>Most residential permits clear in 2 to 6 weeks, depending on the municipality and the plan reviewer's queue. We file everything, track every comment and tell you the date when we know it.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4"><span>Can we stay in the house during a renovation?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div><p>Often, yes. Kitchens, baths and single-floor work can be phased with dust barriers and a temporary kitchen. For whole-house gut renovations we recommend moving out, and we plan the schedule around your lease or sale dates.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b5" aria-expanded="false" aria-controls="faq-p5"><span>What does the 10-year warranty cover?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p5" role="region" aria-labelledby="faq-b5"><div><p>Structure, roof and wall envelope, and waterproofing, in writing and transferable to the next owner. Manufacturer warranties cover appliances and fixtures, and we handle those claims for you for the first year.</p></div></div>
+          </div>
+          <div class="acc">
+            <h3 class="acc__h"><button class="acc__btn" type="button" id="faq-b6" aria-expanded="false" aria-controls="faq-p6"><span>Do you work with our architect?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+            <div class="acc__panel" id="faq-p6" role="region" aria-labelledby="faq-b6"><div><p>Happily. We bid from your drawings, give early feedback on cost and buildability, and stay in the loop through construction. If you do not have an architect yet, we work with several local firms.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section theme-light2 edge" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="sec-tag"><span class="dimline" aria-hidden="true"></span>Contact</p>
+          <h2 id="contact-title" class="h2">Tell us what you are planning.</h2>
+          <p class="sec-head__lede">Send the details and an estimator will reply within one business day. Prefer to talk? Call the office.</p>
+        </header>
+
+        <div class="contact">
+          <!-- FRONT-END ONLY: replace the success handler in script.js ("initContactForm") with a fetch() to your form endpoint -->
+          <form class="card contact__form reveal" id="contact-form" novalidate aria-labelledby="contact-title" data-contact-form>
+            <div class="fields">
+              <div class="field">
+                <label for="c-name">Full name</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">
+                <p class="field__error" id="c-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err">
+                <p class="field__error" id="c-email-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="c-phone">Phone <span class="opt-note">(optional)</span></label>
+                <input id="c-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="c-type">Project type</label>
+                <select id="c-type" name="type" required aria-describedby="c-type-err">
+                  <option value="">Choose one</option>
+                  <option>New build</option>
+                  <option>Renovation or addition</option>
+                  <option>Kitchen or bathroom</option>
+                  <option>Commercial fit-out</option>
+                  <option>Roofing</option>
+                  <option>Project management</option>
+                </select>
+                <p class="field__error" id="c-type-err" aria-live="polite"></p>
+              </div>
+              <div class="field field--full">
+                <label for="c-msg">About the project</label>
+                <textarea id="c-msg" name="message" rows="5" required aria-describedby="c-msg-err"></textarea>
+                <p class="field__error" id="c-msg-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <button class="btn btn--dark btn--lg" type="submit">Send message <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="form-success" data-form-success hidden tabindex="-1">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+              <h3 class="h3">Message sent.</h3>
+              <p>Thanks, <span data-success-name></span>. An estimator will reply within one business day.</p>
+            </div>
+          </form>
+
+          <div class="contact__side">
+            <address class="card card--dark info reveal">
+              <h3 class="info__title">Ironbound Builders</h3>
+              <p class="info__row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>2140 Foundry Street<br>Riverton, CO 80000</span></p>
+              <p class="info__row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+15550104187">(555) 010-4187</a></p>
+              <p class="info__row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hello@ironbound.example">hello@ironbound.example</a></p>
+              <table class="hours">
+                <caption class="hours__cap"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>Office hours</caption>
+                <tbody>
+                  <tr><th scope="row">Monday to Friday</th><td>7:00 am to 5:30 pm</td></tr>
+                  <tr><th scope="row">Saturday</th><td>8:00 am to 1:00 pm</td></tr>
+                  <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+                  <tr><th scope="row">Storm damage</th><td>24-hour emergency line</td></tr>
+                </tbody>
+              </table>
+            </address>
+
+            <!-- Stylized map: swap for an embedded map or a screenshot (see README) -->
+            <div class="map media reveal">
+              <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylized map showing the Ironbound office at Foundry Street and 2nd Avenue, one block from the river and Route 9">
+                <rect width="480" height="300" fill="#14171a"/>
+                <path d="M0 40H480M0 80H480M0 120H480M0 160H480M0 200H480M0 240H480M0 280H480M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300M400 0V300M440 0V300" stroke="#ffffff" stroke-opacity=".05"/>
+                <path d="M-10 250C90 220 150 270 250 240S400 200 490 232V310H-10z" fill="#1c3040"/>
+                <path d="M-10 250C90 220 150 270 250 240S400 200 490 232" stroke="#3b6a86" stroke-width="2" fill="none"/>
+                <rect x="296" y="30" width="110" height="70" fill="#1d2e25"/>
+                <g fill="#242b31"><rect x="20" y="30" width="80" height="50"/><rect x="120" y="30" width="80" height="50"/><rect x="20" y="110" width="80" height="60"/><rect x="120" y="110" width="80" height="60"/><rect x="226" y="110" width="50" height="60"/><rect x="226" y="30" width="50" height="50"/><rect x="296" y="120" width="60" height="50"/><rect x="376" y="120" width="80" height="50"/><rect x="420" y="30" width="40" height="70"/></g>
+                <g stroke="#3a4249" stroke-width="16" fill="none"><path d="M0 95H480"/><path d="M110 0V300"/><path d="M286 0V300"/></g>
+                <path d="M0 95H480M110 0V225M286 0V210" stroke="#ffb800" stroke-width="1.5" stroke-dasharray="8 8" opacity=".6"/>
+                <path d="M0 182C120 170 300 190 480 170" stroke="#4a535b" stroke-width="22" fill="none"/>
+                <path d="M0 182C120 170 300 190 480 170" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 9" fill="none"/>
+                <g fill="#b4b9be" font-family="Barlow, sans-serif" font-size="11" font-weight="600">
+                  <text x="14" y="92">Foundry St</text>
+                  <text x="294" y="26">2nd Ave</text>
+                  <text x="392" y="168">Route 9</text>
+                  <text x="334" y="270" fill="#6fa3c0">Riverton River</text>
+                  <text x="304" y="68" fill="#7fb08a">Mill Park</text>
+                </g>
+                <!-- pin -->
+                <g transform="translate(110 95)">
+                  <circle class="pin-pulse" r="14" fill="#ffb800" opacity=".35"/>
+                  <path d="M0 0c-6-8-12-12-12-20a12 12 0 0 1 24 0c0 8-6 12-12 20z" fill="#ffb800"/>
+                  <circle cy="-20" r="4.5" fill="#14171a"/>
+                </g>
+                <!-- compass + scale -->
+                <g transform="translate(446 262)" fill="none" stroke="#b4b9be" stroke-width="1.5"><circle r="16"/><path d="M0 -12 4 4H-4z" fill="#ffb800" stroke="none"/><text y="-20" fill="#b4b9be" stroke="none" font-family="Barlow, sans-serif" font-size="10" font-weight="600" text-anchor="middle">N</text></g>
+                <g transform="translate(20 278)" stroke="#b4b9be" stroke-width="2"><path d="M0 0H80M0 -4V4M80 -4V4M40 -3V3"/><text x="40" y="-8" fill="#b4b9be" stroke="none" font-family="Barlow, sans-serif" font-size="10" text-anchor="middle">500 ft</text></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer theme-dark">
+    <div class="hazard-bar" aria-hidden="true"></div>
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Ironbound Builders, back to top">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" fill="#ffb800"/><path d="M9 9h22v6h-8v10h8v6H9v-6h8V15H9z" fill="#14171a"/></svg>
+          <span class="brand__name">Ironbound<small>Builders</small></span>
+        </a>
+        <p>Custom homes, renovations and commercial fit-outs across the Riverton tri-county area since 2002.</p>
+      </div>
+      <nav class="footer__col" aria-label="Services">
+        <h2 class="footer__h">Services</h2>
+        <ul>
+          <li><a href="#services">New builds</a></li>
+          <li><a href="#services">Renovations</a></li>
+          <li><a href="#services">Kitchens and baths</a></li>
+          <li><a href="#services">Commercial fit-out</a></li>
+          <li><a href="#services">Roofing</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Company">
+        <h2 class="footer__h">Company</h2>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h2 class="footer__h">Visit or call</h2>
+        <p>2140 Foundry Street<br>Riverton, CO 80000</p>
+        <p><a href="tel:+15550104187">(555) 010-4187</a><br><a href="mailto:hello@ironbound.example">hello@ironbound.example</a></p>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <p>&copy; <span data-year>2026</span> Ironbound Builders. State license GC-0048213. Fully bonded and insured.</p>
+      <a class="footer__top" href="#top">Back to top <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+    <p class="footer__word" aria-hidden="true">Ironbound</p>
+  </footer>
+
+  <!-- Sticky mobile quote bar -->
+  <div class="quickbar" data-quickbar>
+    <a class="btn btn--amber" href="#estimate">Get a quote</a>
+    <a class="btn btn--ghost" href="tel:+15550104187" aria-label="Call Ironbound Builders at (555) 010-4187"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  </div>
+
+  <!-- DEMO-ONLY: remove for client sites -->
+  <a class="demo-chip" href="../../projects.html#web">&larr; Back to portfolio</a>
+  <!-- /DEMO-ONLY -->
+
+  <script src="script.js" defer></script>
+</body>
+</html>
