@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearbrook Family Clinic | Family doctors, dentists and care for every age</title>
+  <meta name="description" content="Clearbrook Family Clinic brings general care, dental, pediatrics, women's health, lab work and vaccinations under one roof. Book online in under two minutes.">
+  <meta name="theme-color" content="#0e7c7e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clearbrook Family Clinic | Care that listens first">
+  <meta property="og:description" content="Family doctors, dentists and specialists in one friendly clinic. Book your visit online.">
+  <meta property="og:site_name" content="Clearbrook Family Clinic">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline SVG favicon (swap for a real brand mark) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230e7c7e'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23ff8f78'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Plus Jakarta Sans (UI/body) + Fraunces (display). Only external resource. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+
+  <!-- Gate hidden-until-reveal styles: if JS fails, content stays visible -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured data: update name, address, phone, hours and URL for each client -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Clearbrook Family Clinic",
+    "description": "Family clinic offering general care, dental, pediatrics, women's health, diagnostics and vaccinations.",
+    "url": "https://clearbrook-clinic.example/",
+    "telephone": "+1-555-010-2468",
+    "email": "hello@clearbrook-clinic.example",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "214 Willow Lane",
+      "addressLocality": "Brookfield",
+      "addressRegion": "CA",
+      "postalCode": "90210",
+      "addressCountry": "US"
+    },
+    "medicalSpecialty": ["Dentistry", "Pediatric", "Gynecologic"],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+    ]
+  }
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ SVG SPRITE: icons, avatars, logo glyphs (decorative, referenced with <use>) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="av-clip"><circle cx="60" cy="60" r="60"/></clipPath>
+      <!-- Shared avatar body. Colors come from --skin, --coat, --scrub, --tone set on the <svg class="avatar"> -->
+      <g id="av-body">
+        <rect x="52" y="66" width="16" height="22" rx="7" style="fill:var(--skin)"/>
+        <path d="M14 122c0-27 20-40 46-40s46 13 46 40z" style="fill:var(--coat)"/>
+        <path d="M47 83 60 104 73 83z" style="fill:var(--scrub)"/>
+        <path d="M45 86c-3 13 2 22 15 22s18-9 15-22" fill="none" stroke="#10303a" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="75" cy="104" r="4.5" fill="#ff8f78"/>
+        <circle cx="40.500" cy="52" r="4" style="fill:var(--skin)"/>
+        <circle cx="79.500" cy="52" r="4" style="fill:var(--skin)"/>
+        <ellipse cx="60" cy="50" rx="20" ry="23" style="fill:var(--skin)"/>
+      </g>
+    </defs>
+
+    <!-- Avatar styles: curly, short, long, bun -->
+    <symbol id="av-curly" viewBox="0 0 120 120"><g clip-path="url(#av-clip)">
+      <circle cx="60" cy="60" r="60" style="fill:var(--tone)"/>
+      <g style="fill:var(--hair)"><circle cx="41" cy="40" r="12"/><circle cx="50" cy="28" r="13"/><circle cx="62" cy="24" r="13"/><circle cx="74" cy="28" r="13"/><circle cx="80" cy="41" r="12"/><circle cx="39" cy="54" r="8"/><circle cx="81" cy="54" r="8"/></g>
+      <use href="#av-body"/>
+    </g></symbol>
+    <symbol id="av-short" viewBox="0 0 120 120"><g clip-path="url(#av-clip)">
+      <circle cx="60" cy="60" r="60" style="fill:var(--tone)"/>
+      <use href="#av-body"/>
+      <path d="M39 51c-3-19 8-31 22-31s25 10 21 31c-3-9-8-13-14-14-8 4-18 6-29 14z" style="fill:var(--hair)"/>
+    </g></symbol>
+    <symbol id="av-long" viewBox="0 0 120 120"><g clip-path="url(#av-clip)">
+      <circle cx="60" cy="60" r="60" style="fill:var(--tone)"/>
+      <path d="M36 54c-3-22 9-35 25-35s28 13 24 35c-1 12 2 24 7 34-9 3-17 1-22-4H47c-5 5-13 7-22 4 5-10 8-22 6-34z" style="fill:var(--hair)"/>
+      <use href="#av-body"/>
+      <path d="M40 48c0-14 9-24 21-24s21 10 20 24c-7-3-12-8-15-14-5 8-14 12-26 14z" style="fill:var(--hair)"/>
+    </g></symbol>
+    <symbol id="av-bun" viewBox="0 0 120 120"><g clip-path="url(#av-clip)">
+      <circle cx="60" cy="60" r="60" style="fill:var(--tone)"/>
+      <circle cx="60" cy="17" r="10" style="fill:var(--hair)"/>
+      <use href="#av-body"/>
+      <path d="M40 50c-2-17 8-27 21-27s23 10 20 27c-4-8-9-12-20-12S45 43 40 50z" style="fill:var(--hair)"/>
+    </g></symbol>
+
+    <!-- UI icons: 24px grid, stroke inherits currentColor -->
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3.500"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.500 18.500c1.200-2.500 3.200-3.500 5.500-3.500s4.300 1 5.500 3.500"/></symbol>
+    <symbol id="i-stetho" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M5 3h2M13 3h2M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.500 3.500C5 3.500 3.500 5.500 3.500 8c0 2.200 1 3.600 1.500 5.300C5.700 15.700 6 20.500 7.500 20.500c1.500 0 1.500-4.500 4.500-4.500s3 4.500 4.500 4.500c1.500 0 1.800-4.800 2.500-7.200C19.500 11.600 20.500 10.200 20.500 8c0-2.500-1.500-4.500-4-4.500-1.700 0-2.800 1-4.500 1S9.200 3.500 7.500 3.500z"/></symbol>
+    <symbol id="i-teddy" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7"/><circle cx="6" cy="6.500" r="2.500"/><circle cx="18" cy="6.500" r="2.500"/><ellipse cx="12" cy="15.500" rx="2.600" ry="2"/><path d="M9.500 11.500h.01M14.500 11.500h.01"/></symbol>
+    <symbol id="i-venus" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.500 9.500A2 2 0 0 0 6.200 21.500h11.600a2 2 0 0 0 1.700-3L14 9V3M7.500 15h9"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l3-3M19 9 8.700 19.300c-1 1-2.500 1-3.400 0l-.6-.6c-1-1-1-2.500 0-3.400L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V6l7-3zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 20l1-4.500A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9zM7.500 7.500h.01"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.500 20h19L12 3zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-3.500 3-5.500 6.500-5.500s6 2 6.500 5.500"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14.500c2.500 0 4 1.500 4.500 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 3 2.700 5.600 6.100.8-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6L3.200 9.400l6.100-.8L12 3z"/></symbol>
+
+    <!-- Insurer wordmark glyphs (abstract, fictional) -->
+    <symbol id="g-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+    <symbol id="g-tri" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 22 20H2z"/></symbol>
+    <symbol id="g-hex" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 8.700 5v10L12 22l-8.700-5V7z"/><circle cx="12" cy="12" r="3.500" fill="#fff"/></symbol>
+    <symbol id="g-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" d="M2 9c3-4 5-4 8 0s5 4 8 0M2 17c3-4 5-4 8 0s5 4 8 0"/></symbol>
+    <symbol id="g-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 9 10 4 20 4c0 10-5 16-16 16z"/></symbol>
+  </svg>
+
+  <!-- DEMO-ONLY: remove for client sites -->
+  <a class="demo-chip" href="../../projects.html#web">
+    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg>
+    Back to portfolio
+  </a>
+  <!-- /DEMO-ONLY -->
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__bar">
+      <a class="brand" href="#top" aria-label="Clearbrook Family Clinic, back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="13" fill="var(--teal)"/>
+          <path d="M20 10v20M10 20h20" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/>
+          <circle cx="31" cy="9" r="3.500" fill="var(--coral)"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Clearbrook</span>
+          <span class="brand__sub">Family Clinic</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#doctors">Doctors</a></li>
+          <li><a href="#journey">What to expect</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav__actions">
+          <a class="nav__phone" href="tel:+15550102468">
+            <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+            (555) 010-2468
+          </a>
+          <a class="btn btn--primary" href="#book">Book appointment</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="status reveal" id="statusBadge" style="--d:0ms">
+            <span class="status__dot" aria-hidden="true"></span>
+            <span class="status__main" id="statusMain">Open Monday to Friday</span>
+            <span class="status__sub" id="statusSub">8 AM to 6 PM</span>
+          </p>
+          <h1 id="hero-title" class="reveal" style="--d:90ms">Care that listens first, for every age in your family.</h1>
+          <p class="lead reveal" style="--d:180ms">Family doctors, dentists and specialists in one calm, friendly clinic. Book in two minutes, see someone this week, and leave with a plan you actually understand.</p>
+          <div class="hero__cta reveal" style="--d:270ms">
+            <a class="btn btn--primary btn--lg" href="#book">
+              Book appointment
+              <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="tel:+15550102468">
+              <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
+              Call (555) 010-2468
+            </a>
+          </div>
+          <ul class="hero__proof reveal" style="--d:360ms">
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>New patients welcome</li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Same-week visits</li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Most insurance accepted</li>
+          </ul>
+        </div>
+
+        <div class="hero__art reveal" id="heroArt" style="--d:200ms">
+          <!-- IMAGE SLOT: replace the SVG inside .media with <img src="images/hero.jpg" alt="..."> (see README) -->
+          <div class="media hero__media">
+            <svg class="hero-art" viewBox="0 0 560 600" role="img" aria-label="Illustration of a friendly doctor and a child sharing a high five, surrounded by a heart, a plus sign and leaves">
+              <defs>
+                <linearGradient id="hgAqua" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f1ed"/><stop offset="1" stop-color="#a9dcd5"/></linearGradient>
+                <linearGradient id="hgPeach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3d8"/><stop offset="1" stop-color="#ffbfaa"/></linearGradient>
+                <pattern id="hgDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2.500" cy="2.500" r="2.200" fill="#0e7c7e" opacity=".3"/></pattern>
+              </defs>
+              <path class="blob-a" d="M118 142C150 44 298 10 410 62c108 50 152 168 120 288-32 118-130 212-262 220C140 578 38 480 30 350 24 270 90 222 118 142Z" fill="url(#hgAqua)"/>
+              <rect x="388" y="440" width="140" height="104" rx="26" fill="url(#hgDots)"/>
+              <path d="M52 438c-12-52 40-92 102-82 62 10 72 72 42 112-30 40-134 42-144-30z" fill="url(#hgPeach)"/>
+              <ellipse cx="290" cy="548" rx="210" ry="22" fill="#0e7c7e" opacity=".14"/>
+
+              <!-- sprigs -->
+              <g fill="none" stroke="#0e7c7e" stroke-width="5" stroke-linecap="round">
+                <path d="M92 540c-6-50 4-92 30-128"/><path d="M96 480c-24-4-36-22-38-38 22 0 36 14 38 38zM108 440c20-8 28-26 26-40-20 4-30 20-26 40z" fill="#0e7c7e" stroke="none" opacity=".8"/>
+              </g>
+
+              <!-- doctor -->
+              <g>
+                <g fill="#251c2c"><circle cx="190" cy="234" r="17"/><circle cx="213" cy="222" r="19"/><circle cx="240" cy="225" r="18"/><circle cx="256" cy="246" r="14"/><circle cx="176" cy="254" r="12"/></g>
+                <rect x="204" y="296" width="22" height="40" rx="11" fill="#9a6444"/>
+                <path d="M128 546V402c0-52 36-82 87-82s87 30 87 82v144z" fill="#fff"/>
+                <path d="M188 328 215 396 242 328z" fill="#0e7c7e"/>
+                <path d="M172 346c-6 30-4 46 8 60M258 346c6 30 4 46-8 60" fill="none" stroke="#cfe4e1" stroke-width="3" stroke-linecap="round"/>
+                <path d="M190 332c-10 50 4 82 25 82s35-32 25-82" fill="none" stroke="#10303a" stroke-width="4.500" stroke-linecap="round"/>
+                <circle cx="215" cy="418" r="9" fill="#ff8f78"/>
+                <circle cx="177" cy="266" r="6" fill="#9a6444"/><circle cx="253" cy="266" r="6" fill="#9a6444"/>
+                <ellipse cx="215" cy="264" rx="38" ry="43" fill="#9a6444"/>
+                <path d="M200 285q15 12 30 0" fill="none" stroke="#6e402a" stroke-width="4" stroke-linecap="round"/>
+                <path d="M286 372 340 326" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+                <circle cx="346" cy="320" r="14" fill="#9a6444"/>
+              </g>
+
+              <!-- child -->
+              <g>
+                <g fill="#3a2418"><circle cx="384" cy="350" r="15"/><circle cx="416" cy="350" r="15"/><circle cx="400" cy="342" r="16"/></g>
+                <rect x="391" y="394" width="18" height="24" rx="9" fill="#e9b88f"/>
+                <path d="M346 546V456c0-30 24-48 54-48s54 18 54 48v90z" fill="#ff8f78"/>
+                <path d="M372 430h56" stroke="#ffd2c6" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="400" cy="376" r="31" fill="#e9b88f"/>
+                <path d="M388 388q12 9 24 0" fill="none" stroke="#a46c48" stroke-width="3.500" stroke-linecap="round"/>
+                <path d="M374 446 346 338" stroke="#ff8f78" stroke-width="24" stroke-linecap="round"/>
+                <circle cx="344" cy="330" r="12" fill="#e9b88f"/>
+              </g>
+
+              <!-- decor: plus, heart, sparkle -->
+              <g transform="translate(112 120) rotate(-12)"><rect x="-8" y="-30" width="16" height="60" rx="8" fill="#0e7c7e"/><rect x="-30" y="-8" width="60" height="16" rx="8" fill="#0e7c7e"/></g>
+              <g transform="translate(446 150) rotate(10) scale(1.6)"><path d="M0 14C-22-2-24-24-9-24-3-24 0-20 0-15 0-20 3-24 9-24 24-24 22-2 0 14Z" fill="#ff8f78"/></g>
+              <g fill="#fff"><path d="M470 300l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M70 300l3.500 9 9 3.500-9 3.500-3.500 9-3.500-9-9-3.500 9-3.500z"/></g>
+              <circle cx="420" cy="86" r="9" fill="#ffd36b"/>
+              <circle cx="505" cy="228" r="6" fill="#0e7c7e" opacity=".5"/>
+            </svg>
+          </div>
+
+          <!-- Floating info cards -->
+          <div class="float-card fc-slot">
+            <span class="fc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span>
+            <span class="fc-text">
+              <span class="fc-label">Next available</span>
+              <strong id="nextSlot">This week</strong>
+              <span class="fc-sub" id="nextDoc">With one of our doctors</span>
+            </span>
+          </div>
+          <div class="float-card fc-rating">
+            <span class="stars" role="img" aria-label="Rated 4.9 out of 5">
+              <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+            </span>
+            <strong>4.9 patient rating</strong>
+            <span class="fc-sub">From 2,300 reviews</span>
+          </div>
+          <div class="float-card fc-team">
+            <span class="avatar-stack" aria-hidden="true">
+              <svg class="avatar avatar--xs" viewBox="0 0 120 120" style="--skin:#8a5a3c;--hair:#231b2a;--coat:#fff;--scrub:#0e7c7e;--tone:#cdeee9"><use href="#av-curly"/></svg>
+              <svg class="avatar avatar--xs" viewBox="0 0 120 120" style="--skin:#e8b894;--hair:#5a2e22;--coat:#fff;--scrub:#0e7c7e;--tone:#fde7c9"><use href="#av-long"/></svg>
+              <svg class="avatar avatar--xs" viewBox="0 0 120 120" style="--skin:#f1cba8;--hair:#c9a15b;--coat:#fff;--scrub:#0e7c7e;--tone:#dcebf5"><use href="#av-short"/></svg>
+            </span>
+            <span class="fc-text"><strong>24 care team members</strong><span class="fc-sub">Under one roof</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK ACTIONS ============ -->
+    <nav class="quick" aria-label="Quick actions">
+      <ul class="container quick__list">
+        <li class="reveal"><a class="qa" href="#book" data-book-reset>
+          <span class="qa__ico qa__ico--coral"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span>
+          <span class="qa__text"><strong>Book online</strong><span>Pick a time in 2 minutes</span></span>
+        </a></li>
+        <li class="reveal"><a class="qa" href="tel:+15550102468">
+          <span class="qa__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+          <span class="qa__text"><strong>Call us</strong><span>(555) 010-2468</span></span>
+        </a></li>
+        <li class="reveal"><a class="qa" href="#doctors">
+          <span class="qa__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span>
+          <span class="qa__text"><strong>Find a doctor</strong><span>By specialty or language</span></span>
+        </a></li>
+        <li class="reveal"><!-- Replace href with your patient portal URL -->
+          <a class="qa" href="https://portal.clearbrook-clinic.example" target="_blank" rel="noopener">
+          <span class="qa__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
+          <span class="qa__text"><strong>Patient portal</strong><span>Results and messages<span class="sr-only"> (opens in a new tab)</span></span></span>
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="services-title">Everything your family needs, under one roof</h2>
+          <p>Choose a service to see what we help with, how long a visit takes and what it costs if you are paying yourself.</p>
+        </header>
+
+        <div class="services">
+          <div class="svc-tabs reveal" role="tablist" aria-label="Clinic services" aria-orientation="vertical" id="svcTabs">
+            <button class="svc-tab" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" tabindex="0" data-key="general" data-duration="30" data-price="85" data-blurb="Check-ups, ongoing conditions and everyday concerns">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-stetho"/></svg></span><span class="svc-name">General Care</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-dental" aria-controls="panel-dental" aria-selected="false" tabindex="-1" data-key="dental" data-duration="45" data-price="95" data-blurb="Cleanings, check-ups and fillings for all ages">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tooth"/></svg></span><span class="svc-name">Dental</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-pediatrics" aria-controls="panel-pediatrics" aria-selected="false" tabindex="-1" data-key="pediatrics" data-duration="30" data-price="80" data-blurb="Newborn to teen visits, growth checks and school forms">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-teddy"/></svg></span><span class="svc-name">Pediatrics</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-womens" aria-controls="panel-womens" aria-selected="false" tabindex="-1" data-key="womens" data-duration="40" data-price="110" data-blurb="Well-woman exams, family planning and menopause support">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-venus"/></svg></span><span class="svc-name">Women's Health</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-diagnostics" aria-controls="panel-diagnostics" aria-selected="false" tabindex="-1" data-key="diagnostics" data-duration="20" data-price="45" data-blurb="On-site blood draws, screenings and ECG">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg></span><span class="svc-name">Diagnostics &amp; Lab</span>
+            </button>
+            <button class="svc-tab" role="tab" id="tab-vaccines" aria-controls="panel-vaccines" aria-selected="false" tabindex="-1" data-key="vaccines" data-duration="15" data-price="35" data-blurb="Routine, seasonal and travel immunizations">
+              <span class="svc-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-syringe"/></svg></span><span class="svc-name">Vaccinations</span>
+            </button>
+          </div>
+
+          <div class="svc-panels reveal" style="--d:120ms">
+            <!-- General Care -->
+            <article class="svc-panel" role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M60 90C80 20 200 0 290 40c80 36 110 120 80 190-30 70-120 90-200 70C90 280 30 230 40 160c4-26 12-46 20-70z"/>
+                  <circle class="f-peach" cx="330" cy="70" r="34"/>
+                  <rect class="f-white" x="120" y="52" width="168" height="214" rx="22" transform="rotate(-5 204 159)"/>
+                  <rect class="f-teal" x="172" y="38" width="64" height="34" rx="14" transform="rotate(-5 204 55)"/>
+                  <g class="s-line" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-5 204 159)"><path d="M148 118h110M148 150h84M148 182h100"/></g>
+                  <g transform="rotate(-5 204 159)"><circle class="f-coral" cx="258" cy="226" r="22"/><path d="m249 226 7 7 12-14" fill="none" stroke="#14283c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                  <path d="M40 240c10-60 60-70 90-40" fill="none" stroke="#0e7c7e" stroke-width="9" stroke-linecap="round"/><circle class="f-coral" cx="132" cy="206" r="13"/>
+                  <path d="M270 296h30l10-22 14 40 12-26h34" fill="none" stroke="#0e7c7e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>General Care</h3>
+                <p>One doctor who gets to know you, from the annual check-up to the cough that will not quit. We take time to listen, explain and plan together.</p>
+                <ul class="ticks">
+                  <li>Annual check-ups and health reviews</li>
+                  <li>Colds, infections and minor injuries</li>
+                  <li>Support with long-term conditions</li>
+                  <li>Referrals and care coordination</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 30 minutes</dd></div>
+                  <div><dt>Self-pay from</dt><dd><span data-money="85">$85</span></dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="general">Book General Care</a>
+              </div>
+            </article>
+
+            <!-- Dental -->
+            <article class="svc-panel" role="tabpanel" id="panel-dental" aria-labelledby="tab-dental" tabindex="0" hidden>
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M50 110C70 30 190 0 280 36c88 36 120 120 86 196-34 76-130 94-210 70C80 280 26 220 38 156c3-18 7-32 12-46z"/>
+                  <circle class="f-peach" cx="70" cy="70" r="30"/>
+                  <path class="f-white" d="M138 58c-44 0-72 32-72 78 0 40 18 66 28 100 12 40 14 66 34 66 24 0 24-70 72-70s48 70 72 70c20 0 22-26 34-66 10-34 28-60 28-100 0-46-28-78-72-78-30 0-48 18-62 18s-32-18-62-18z" transform="translate(-2 -10)"/>
+                  <path d="M138 100c-18 4-30 18-32 38" fill="none" stroke="#0e7c7e" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+                  <g class="f-teal"><path d="M312 74l7 19 19 7-19 7-7 19-7-19-19-7 19-7z"/></g>
+                  <g class="f-coral"><path d="M96 226l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/></g>
+                  <g transform="rotate(32 300 240)"><rect class="f-teal" x="244" y="230" width="116" height="22" rx="11"/><rect class="f-white" x="244" y="206" width="48" height="30" rx="10"/><g stroke="#0e7c7e" stroke-width="4" stroke-linecap="round"><path d="M254 206v-12M266 206v-12M278 206v-12"/></g></g>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>Dental</h3>
+                <p>Gentle, unhurried dental care for the whole family, with first visits for little ones that are all about feeling comfortable in the chair.</p>
+                <ul class="ticks">
+                  <li>Check-ups, cleaning and gum care</li>
+                  <li>Fillings and everyday repairs</li>
+                  <li>Children's first dental visits</li>
+                  <li>Advice on whitening and straight teeth</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 45 minutes</dd></div>
+                  <div><dt>Self-pay from</dt><dd><span data-money="95">$95</span></dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="dental">Book Dental</a>
+              </div>
+            </article>
+
+            <!-- Pediatrics -->
+            <article class="svc-panel" role="tabpanel" id="panel-pediatrics" aria-labelledby="tab-pediatrics" tabindex="0" hidden>
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M44 130C60 40 190 0 286 40c84 36 112 124 78 194-34 70-126 88-206 66C84 280 26 226 36 172c2-14 4-28 8-42z"/>
+                  <g><circle class="f-coral" cx="130" cy="78" r="30"/><circle class="f-sun" cx="206" cy="58" r="26"/><circle class="f-teal" cx="276" cy="86" r="28"/>
+                  <g stroke="#14283c" stroke-width="3" opacity=".35" fill="none"><path d="M138 106c20 40 40 70 64 100M206 84c0 40 0 80 6 122M270 114c-18 36-40 64-62 92"/></g></g>
+                  <circle class="f-peach" cx="208" cy="240" r="68"/>
+                  <circle class="f-coral" cx="146" cy="186" r="28"/><circle class="f-coral" cx="270" cy="186" r="28"/>
+                  <circle class="f-white" cx="208" cy="236" r="26" opacity=".85"/>
+                  <ellipse class="f-ink" cx="208" cy="226" rx="9" ry="6"/>
+                  <g class="f-ink"><circle cx="184" cy="214" r="6"/><circle cx="232" cy="214" r="6"/></g>
+                  <path d="M196 244q12 10 24 0" fill="none" stroke="#14283c" stroke-width="4" stroke-linecap="round"/>
+                  <rect class="f-sun" x="296" y="252" width="52" height="52" rx="10" transform="rotate(10 322 278)"/><rect class="f-teal" x="60" y="260" width="46" height="46" rx="10" transform="rotate(-12 83 283)"/>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>Pediatrics</h3>
+                <p>From newborn weigh-ins to teen check-ups, our pediatric team makes visits relaxed for kids and clear for parents.</p>
+                <ul class="ticks">
+                  <li>Growth and development check-ups</li>
+                  <li>Childhood illnesses and minor injuries</li>
+                  <li>School, camp and sports forms</li>
+                  <li>Feeding, sleep and behavior guidance</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 30 minutes</dd></div>
+                  <div><dt>Self-pay from</dt><dd><span data-money="80">$80</span></dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="pediatrics">Book Pediatrics</a>
+              </div>
+            </article>
+
+            <!-- Women's Health -->
+            <article class="svc-panel" role="tabpanel" id="panel-womens" aria-labelledby="tab-womens" tabindex="0" hidden>
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M56 100C80 24 196 4 286 44c82 36 112 120 78 192-34 72-128 88-208 64C84 278 30 224 40 164c3-24 8-44 16-64z"/>
+                  <g transform="translate(200 150)">
+                    <g class="f-coral" opacity=".95"><ellipse cx="0" cy="-62" rx="30" ry="46"/><ellipse cx="0" cy="62" rx="30" ry="46"/><ellipse cx="-62" cy="0" rx="46" ry="30"/><ellipse cx="62" cy="0" rx="46" ry="30"/></g>
+                    <g class="f-peach"><ellipse cx="44" cy="-44" rx="26" ry="40" transform="rotate(45 44 -44)"/><ellipse cx="-44" cy="44" rx="26" ry="40" transform="rotate(45 -44 44)"/><ellipse cx="-44" cy="-44" rx="26" ry="40" transform="rotate(-45 -44 -44)"/><ellipse cx="44" cy="44" rx="26" ry="40" transform="rotate(-45 44 44)"/></g>
+                    <circle class="f-sun" r="32"/>
+                  </g>
+                  <rect class="f-white" x="288" y="206" width="84" height="84" rx="20"/><rect class="f-teal" x="288" y="206" width="84" height="26" rx="12"/><path d="M308 258h44M308 274h28" stroke="#0e7c7e" stroke-width="6" stroke-linecap="round"/>
+                  <path class="f-teal" d="M72 250c-18-16-16-36 0-36 6 0 10 4 10 9 0-5 4-9 10-9 16 0 18 20 0 36l-10 10z"/>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>Women's Health</h3>
+                <p>Respectful, private care at every stage, from first appointments to pregnancy planning and the years beyond.</p>
+                <ul class="ticks">
+                  <li>Well-woman exams and screening</li>
+                  <li>Contraception and family planning advice</li>
+                  <li>Pregnancy planning and prenatal care</li>
+                  <li>Support through menopause</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 40 minutes</dd></div>
+                  <div><dt>Self-pay from</dt><dd><span data-money="110">$110</span></dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="womens">Book Women's Health</a>
+              </div>
+            </article>
+
+            <!-- Diagnostics -->
+            <article class="svc-panel" role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-diagnostics" tabindex="0" hidden>
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M48 118C70 36 194 6 288 44c84 34 112 122 78 194-34 72-130 88-210 64C82 280 28 226 38 166c2-18 6-34 10-48z"/>
+                  <rect class="f-white" x="70" y="206" width="260" height="30" rx="15"/>
+                  <g>
+                    <rect class="f-white" x="104" y="70" width="38" height="150" rx="19"/><rect class="f-coral" x="104" y="140" width="38" height="80" rx="19"/>
+                    <rect class="f-white" x="170" y="50" width="38" height="170" rx="19"/><rect class="f-teal" x="170" y="120" width="38" height="100" rx="19"/>
+                    <rect class="f-white" x="236" y="84" width="38" height="136" rx="19"/><rect class="f-sun" x="236" y="160" width="38" height="60" rx="19"/>
+                    <g class="f-deep"><rect x="98" y="62" width="50" height="14" rx="7"/><rect x="164" y="42" width="50" height="14" rx="7"/><rect x="230" y="76" width="50" height="14" rx="7"/></g>
+                  </g>
+                  <path class="f-coral" d="M320 54c20 28 30 44 30 60a30 30 0 0 1-60 0c0-16 10-32 30-60z"/>
+                  <path d="M60 280l50-34 40 20 60-50 50 24 70-56" fill="none" stroke="#0e7c7e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>Diagnostics &amp; Lab</h3>
+                <p>Simple, on-site tests so you do not have to travel across town. Your clinician explains the results and shares them securely in the patient portal.</p>
+                <ul class="ticks">
+                  <li>Blood draws and routine screening</li>
+                  <li>Resting ECG</li>
+                  <li>Urine and rapid point-of-care tests</li>
+                  <li>Results explained by your own clinician</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 20 minutes</dd></div>
+                  <div><dt>Self-pay from</dt><dd><span data-money="45">$45</span></dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="diagnostics">Book Diagnostics</a>
+              </div>
+            </article>
+
+            <!-- Vaccinations -->
+            <article class="svc-panel" role="tabpanel" id="panel-vaccines" aria-labelledby="tab-vaccines" tabindex="0" hidden>
+              <div class="svc-art media" aria-hidden="true">
+                <svg viewBox="0 0 400 320" focusable="false">
+                  <path class="f-aqua" d="M52 112C74 34 196 6 288 42c84 34 112 122 80 194-32 72-128 90-208 66C84 282 28 226 38 166c3-20 8-38 14-54z"/>
+                  <path class="f-white" d="M150 60 236 90v70c0 60-34 100-86 126-52-26-86-66-86-126V90z" transform="translate(-4 -10)"/>
+                  <path d="m112 162 28 28 52-58" fill="none" stroke="#0e7c7e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="rotate(-38 290 160)">
+                    <rect class="f-white" x="226" y="140" width="118" height="40" rx="12"/><rect class="f-teal" x="254" y="146" width="54" height="28" rx="8"/>
+                    <rect class="f-ink" x="344" y="156" width="46" height="8" rx="4"/><rect class="f-ink" x="214" y="132" width="12" height="56" rx="5"/><rect class="f-ink" x="198" y="154" width="18" height="12" rx="5"/>
+                  </g>
+                  <g transform="rotate(-20 290 270)"><rect class="f-peach" x="240" y="248" width="104" height="44" rx="22"/><circle class="f-coral" cx="292" cy="270" r="12"/></g>
+                  <circle class="f-sun" cx="86" cy="270" r="22"/>
+                </svg>
+              </div>
+              <div class="svc-body">
+                <h3>Vaccinations</h3>
+                <p>Quick, quiet appointments for routine, seasonal and travel immunizations. We keep your records tidy and share them whenever you need.</p>
+                <ul class="ticks">
+                  <li>Routine childhood and adult schedules</li>
+                  <li>Seasonal flu appointments</li>
+                  <li>Travel health consultations</li>
+                  <li>Records and paperwork for school or work</li>
+                </ul>
+                <dl class="svc-meta">
+                  <div><dt>Visit length</dt><dd>About 15 minutes</dd></div>
+                  <div><dt>Visit fee</dt><dd><span data-money="35">$35</span> plus vaccine</dd></div>
+                </dl>
+                <a class="btn btn--primary" href="#book" data-book-service="vaccines">Book Vaccinations</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="section section--deep" id="why" aria-labelledby="why-title">
+      <div class="why__blob why__blob--a" aria-hidden="true"></div>
+      <div class="why__blob why__blob--b" aria-hidden="true"></div>
+      <div class="container why">
+        <div class="why__intro">
+          <h2 id="why-title" class="reveal">Medicine works better when you feel heard</h2>
+          <p class="reveal">We built Clearbrook around longer visits, honest explanations and one team that knows your family. It is a simple idea that changes how a check-up feels.</p>
+          <ul class="stats" aria-label="Clinic at a glance">
+            <li class="stat reveal"><span class="stat__num"><span data-count="15">15</span><span>+</span></span><span class="stat__label">Years caring for Brookfield</span></li>
+            <li class="stat reveal"><span class="stat__num"><span data-count="2300" data-sep="true">2,300</span><span>+</span></span><span class="stat__label">Five-star patient reviews</span></li>
+            <li class="stat reveal"><span class="stat__num"><span data-count="4.9" data-decimals="1">4.9</span></span><span class="stat__label">Average rating out of 5</span></li>
+            <li class="stat reveal"><span class="stat__num"><span data-count="7">7</span></span><span class="stat__label">Languages spoken by our team</span></li>
+          </ul>
+        </div>
+
+        <ul class="why__list">
+          <li class="why-item reveal">
+            <span class="why-item__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></span>
+            <div><h3>Time to talk</h3><p>Our visits are built to run long enough for questions, so you never leave with half an answer.</p></div>
+          </li>
+          <li class="why-item reveal">
+            <span class="why-item__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>
+            <div><h3>One team, every age</h3><p>Doctors, dentists and nurses share notes, so parents, kids and grandparents are all looked after in one place.</p></div>
+          </li>
+          <li class="why-item reveal">
+            <span class="why-item__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tag"/></svg></span>
+            <div><h3>Clear, upfront pricing</h3><p>Self-pay fees are listed before you book. If you have insurance, we help you understand what is covered.</p></div>
+          </li>
+          <li class="why-item reveal">
+            <span class="why-item__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>
+            <div><h3>Easy to reach</h3><p>Book online any time, message your care team through the portal and get a real person on the phone.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ DOCTORS ============ -->
+    <section class="section" id="doctors" aria-labelledby="doctors-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="doctors-title">Meet the people behind the clinic</h2>
+          <p>Filter by specialty, then flip a card to read a short bio or book straight with that doctor.</p>
+        </header>
+
+        <div class="chips reveal" role="group" aria-label="Filter doctors by specialty" id="docFilters">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All doctors</button>
+          <button class="chip" type="button" data-filter="general" aria-pressed="false">General Care</button>
+          <button class="chip" type="button" data-filter="dental" aria-pressed="false">Dental</button>
+          <button class="chip" type="button" data-filter="pediatrics" aria-pressed="false">Pediatrics</button>
+          <button class="chip" type="button" data-filter="womens" aria-pressed="false">Women's Health</button>
+          <button class="chip" type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button>
+          <button class="chip" type="button" data-filter="vaccines" aria-pressed="false">Vaccinations</button>
+        </div>
+        <p class="sr-only" id="docCount" aria-live="polite"></p>
+
+        <!-- IMAGE SLOT: each .doc__avatar.media holds an SVG avatar. Swap for <img> portraits (see README) -->
+        <div class="doc-grid" id="docGrid">
+
+          <article class="doc reveal" data-id="okafor" data-name="Dr. Amara Okafor" data-services="general vaccines" data-days="1,2,4,5">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Amara Okafor" style="--skin:#8a5a3c;--hair:#231b2a;--coat:#fff;--scrub:#0e7c7e;--tone:#cdeee9"><use href="#av-curly"/></svg></div>
+                <h3>Dr. Amara Okafor</h3>
+                <p class="doc__role">Family medicine</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, French</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Monday, Tuesday, Thursday and Friday"><span class="on">M</span><span class="on">T</span><span>W</span><span class="on">T</span><span class="on">F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-okafor">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-okafor">
+                <h3>Dr. Amara Okafor</h3>
+                <p>Amara has practiced family medicine for 14 years and loves long-term relationships with patients. She is known for explaining things plainly and for always asking what matters most to you.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="okafor">Book with Dr. Okafor</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc reveal" data-id="reyes" data-name="Dr. Daniel Reyes" data-services="general diagnostics" data-days="1,2,3,5">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Daniel Reyes" style="--skin:#d9a07a;--hair:#3a2a22;--coat:#fff;--scrub:#0e7c7e;--tone:#ffe1d6"><use href="#av-short"/></svg></div>
+                <h3>Dr. Daniel Reyes</h3>
+                <p class="doc__role">Family medicine and diagnostics</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, Spanish</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Monday, Tuesday, Wednesday and Friday"><span class="on">M</span><span class="on">T</span><span class="on">W</span><span>T</span><span class="on">F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-reyes">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-reyes">
+                <h3>Dr. Daniel Reyes</h3>
+                <p>Daniel leads our on-site lab and ECG service. He enjoys helping patients make sense of their test results and building simple, realistic plans for everyday health.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="reyes">Book with Dr. Reyes</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc reveal" data-id="raman" data-name="Dr. Priya Raman" data-services="dental" data-days="2,3,4,5">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Priya Raman" style="--skin:#b47a54;--hair:#1e1a24;--coat:#fff;--scrub:#0e7c7e;--tone:#dff0e6"><use href="#av-bun"/></svg></div>
+                <h3>Dr. Priya Raman</h3>
+                <p class="doc__role">Dentist</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, Tamil, Hindi</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Tuesday, Wednesday, Thursday and Friday"><span>M</span><span class="on">T</span><span class="on">W</span><span class="on">T</span><span class="on">F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-raman">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-raman">
+                <h3>Dr. Priya Raman</h3>
+                <p>Priya has a calm chairside manner that puts nervous patients at ease. She enjoys preventive dentistry and explaining each step before she begins.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="raman">Book with Dr. Raman</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc reveal" data-id="lindqvist" data-name="Dr. Jonas Lindqvist" data-services="dental" data-days="1,3,5">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Jonas Lindqvist" style="--skin:#f1cba8;--hair:#c9a15b;--coat:#fff;--scrub:#0e7c7e;--tone:#dcebf5"><use href="#av-short"/></svg></div>
+                <h3>Dr. Jonas Lindqvist</h3>
+                <p class="doc__role">Dentist and hygiene lead</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, Swedish</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Monday, Wednesday and Friday"><span class="on">M</span><span>T</span><span class="on">W</span><span>T</span><span class="on">F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-lindqvist">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-lindqvist">
+                <h3>Dr. Jonas Lindqvist</h3>
+                <p>Jonas oversees our hygiene team and family dental program. He is happiest helping children feel brave at their first visit and adults feel good about their smiles.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="lindqvist">Book with Dr. Lindqvist</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc reveal" data-id="marchetti" data-name="Dr. Elise Marchetti" data-services="pediatrics vaccines" data-days="1,2,3,4">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Elise Marchetti" style="--skin:#e8b894;--hair:#5a2e22;--coat:#fff;--scrub:#0e7c7e;--tone:#fde7c9"><use href="#av-long"/></svg></div>
+                <h3>Dr. Elise Marchetti</h3>
+                <p class="doc__role">Pediatrician</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, Italian</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Monday, Tuesday, Wednesday and Thursday"><span class="on">M</span><span class="on">T</span><span class="on">W</span><span class="on">T</span><span>F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-marchetti">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-marchetti">
+                <h3>Dr. Elise Marchetti</h3>
+                <p>Elise cares for babies, children and teens, and keeps a drawer of stickers for the bravest patients. She enjoys supporting new parents with practical, judgment-free advice.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="marchetti">Book with Dr. Marchetti</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="doc reveal" data-id="chen" data-name="Dr. Naomi Chen" data-services="womens diagnostics" data-days="2,4,5">
+            <div class="doc__inner">
+              <div class="doc__face doc__front">
+                <div class="doc__avatar media"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustrated portrait of Dr. Naomi Chen" style="--skin:#f0c9a4;--hair:#17151c;--coat:#fff;--scrub:#0e7c7e;--tone:#e3f1ef"><use href="#av-long"/></svg></div>
+                <h3>Dr. Naomi Chen</h3>
+                <p class="doc__role">Women's health</p>
+                <ul class="doc__meta">
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>English, Mandarin, Cantonese</li>
+                  <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>
+                    <span class="days" role="img" aria-label="Works Tuesday, Thursday and Friday"><span>M</span><span class="on">T</span><span>W</span><span class="on">T</span><span class="on">F</span></span></li>
+                </ul>
+                <button class="btn btn--soft doc__flip" type="button" aria-expanded="false" aria-controls="bio-chen">Read bio</button>
+              </div>
+              <div class="doc__face doc__back" id="bio-chen">
+                <h3>Dr. Naomi Chen</h3>
+                <p>Naomi provides private, respectful care at every life stage. Patients say she is easy to talk to and never rushes a conversation, however sensitive the topic.</p>
+                <div class="doc__actions">
+                  <a class="btn btn--primary" href="#book" data-book-doctor="chen">Book with Dr. Chen</a>
+                  <button class="btn btn--ghost doc__unflip" type="button">Back</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK AN APPOINTMENT (signature feature) ============ -->
+    <section class="section section--book" id="book" aria-labelledby="book-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="book-title">Book your visit in five easy steps</h2>
+          <p>Pick a service, choose a doctor and grab a time that suits you. You can go back at any point and nothing is lost.</p>
+        </header>
+
+        <div class="booking reveal" id="booking">
+          <div class="booking__main">
+            <!-- Stepper -->
+            <ol class="stepper" id="stepper" aria-label="Booking progress">
+              <li><button type="button" class="step" data-step="1"><span class="step__n" aria-hidden="true">1</span><span class="step__label">Service</span></button></li>
+              <li><button type="button" class="step" data-step="2"><span class="step__n" aria-hidden="true">2</span><span class="step__label">Doctor</span></button></li>
+              <li><button type="button" class="step" data-step="3"><span class="step__n" aria-hidden="true">3</span><span class="step__label">Date and time</span></button></li>
+              <li><button type="button" class="step" data-step="4"><span class="step__n" aria-hidden="true">4</span><span class="step__label">Your details</span></button></li>
+              <li><button type="button" class="step" data-step="5"><span class="step__n" aria-hidden="true">5</span><span class="step__label">Confirmed</span></button></li>
+            </ol>
+            <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+            <noscript><p class="notice">Online booking needs JavaScript. Please call <a href="tel:+15550102468">(555) 010-2468</a> to book.</p></noscript>
+
+            <form id="bookingForm" novalidate>
+              <!-- Step 1 -->
+              <div class="bk-panel" data-panel="1" role="group" aria-labelledby="bk-h1">
+                <h3 id="bk-h1" tabindex="-1">What do you need help with?</h3>
+                <div class="opt-grid" id="svcOptions" role="radiogroup" aria-labelledby="bk-h1"></div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="bk-panel" data-panel="2" role="group" aria-labelledby="bk-h2" hidden>
+                <h3 id="bk-h2" tabindex="-1">Who would you like to see?</h3>
+                <div class="opt-grid opt-grid--doc" id="docOptions" role="radiogroup" aria-labelledby="bk-h2"></div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="bk-panel" data-panel="3" role="group" aria-labelledby="bk-h3" hidden>
+                <h3 id="bk-h3" tabindex="-1">Choose a day and time</h3>
+                <div class="datetime">
+                  <div class="cal">
+                    <p class="cal__range" id="calRange"></p>
+                    <div class="cal__week" aria-hidden="true">
+                      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="is-weekend">Sat</span><span class="is-weekend">Sun</span>
+                    </div>
+                    <div class="cal__grid" id="calGrid" role="group" aria-label="Available days for the next 14 days"></div>
+                    <p class="cal__legend">Online booking is open Monday to Friday. Saturday visits are walk-in only.</p>
+                  </div>
+                  <div class="slots">
+                    <p class="slots__title" id="slotTitle">Pick a day to see times</p>
+                    <div class="slots__list" id="slotList" role="group" aria-labelledby="slotTitle"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="bk-panel" data-panel="4" role="group" aria-labelledby="bk-h4" hidden>
+                <h3 id="bk-h4" tabindex="-1">A few details about you</h3>
+                <div class="fields">
+                  <div class="field">
+                    <label for="pName">Full name</label>
+                    <input id="pName" name="name" type="text" autocomplete="name" required aria-describedby="pName-err">
+                    <p class="field__err" id="pName-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="pEmail">Email</label>
+                    <input id="pEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="pEmail-err">
+                    <p class="field__err" id="pEmail-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="pPhone">Mobile phone</label>
+                    <input id="pPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="pPhone-err">
+                    <p class="field__err" id="pPhone-err" aria-live="polite"></p>
+                  </div>
+                  <fieldset class="field field--radios">
+                    <legend>Have you visited us before?</legend>
+                    <label class="pill-radio"><input type="radio" name="patientType" value="New patient" checked><span>I'm a new patient</span></label>
+                    <label class="pill-radio"><input type="radio" name="patientType" value="Existing patient"><span>I'm an existing patient</span></label>
+                  </fieldset>
+                  <div class="field field--wide">
+                    <label for="pReason">Reason for visit <span class="optional">(optional)</span></label>
+                    <textarea id="pReason" name="reason" rows="3" placeholder="A short note helps us prepare. Please don't include urgent symptoms."></textarea>
+                  </div>
+                  <div class="field field--wide">
+                    <label class="check">
+                      <input id="pConsent" type="checkbox" name="consent" required aria-describedby="pConsent-err">
+                      <span>I agree to be contacted about this appointment by phone, text or email.</span>
+                    </label>
+                    <p class="field__err" id="pConsent-err" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 5 -->
+              <div class="bk-panel bk-panel--done" data-panel="5" role="group" aria-labelledby="bk-h5" hidden>
+                <div class="done__badge" aria-hidden="true">
+                  <svg viewBox="0 0 72 72" focusable="false"><circle class="done__ring" cx="36" cy="36" r="32" fill="none" stroke-width="5"/><path class="done__tick" d="m22 37 10 10 18-21" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h3 id="bk-h5" tabindex="-1">You're booked in</h3>
+                <p class="done__lead">A confirmation will be sent to <strong id="cfEmail">your email</strong>. Please arrive 10 minutes early for check-in.</p>
+                <p class="done__ref">Booking reference <strong id="cfRef">CBC-000000</strong></p>
+                <dl class="summary summary--done" id="cfSummary">
+                  <div><dt>Service</dt><dd id="cfService"></dd></div>
+                  <div><dt>Doctor</dt><dd id="cfDoctor"></dd></div>
+                  <div><dt>Date</dt><dd id="cfDate"></dd></div>
+                  <div><dt>Time</dt><dd id="cfTime"></dd></div>
+                  <div><dt>Where</dt><dd>214 Willow Lane, Brookfield</dd></div>
+                </dl>
+                <div class="done__actions">
+                  <a class="btn btn--primary" id="icsLink" href="#book" download="appointment.ics">
+                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
+                    Add to calendar
+                  </a>
+                  <button class="btn btn--ghost" type="button" id="bkReset">Book another visit</button>
+                </div>
+              </div>
+
+              <div class="bk-controls" id="bkControls">
+                <button class="btn btn--ghost" type="button" id="bkBack">
+                  <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg>
+                  Back
+                </button>
+                <p class="bk-hint" id="bkHint" aria-live="polite"></p>
+                <button class="btn btn--primary" type="submit" id="bkNext">Continue</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="booking__summary" aria-label="Your visit so far">
+            <h3>Your visit</h3>
+            <dl class="summary">
+              <div><dt>Service</dt><dd id="sumService">Not chosen yet</dd></div>
+              <div><dt>Doctor</dt><dd id="sumDoctor">Not chosen yet</dd></div>
+              <div><dt>Date</dt><dd id="sumDate">Not chosen yet</dd></div>
+              <div><dt>Time</dt><dd id="sumTime">Not chosen yet</dd></div>
+            </dl>
+            <p class="summary__price"><span>Self-pay from</span><strong id="sumPrice">&ndash;</strong></p>
+            <p class="summary__note">Have insurance? Bring your card to check-in and we will take care of the rest.</p>
+            <a class="summary__call" href="tel:+15550102468"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Prefer to talk? (555) 010-2468</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PATIENT JOURNEY ============ -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="journey-title">What to expect, from booking to follow-up</h2>
+          <p>No surprises. Here is how a typical visit with us unfolds.</p>
+        </header>
+
+        <ol class="journey" id="journeyList">
+          <li class="j-step">
+            <span class="j-dot" aria-hidden="true">1</span>
+            <h3>Book in minutes</h3>
+            <p>Choose a service, a doctor and a time online or by phone. You will get a reminder before your visit.</p>
+          </li>
+          <li class="j-step">
+            <span class="j-dot" aria-hidden="true">2</span>
+            <h3>Arrive and settle in</h3>
+            <p>Check in at the front desk or from your phone. Our waiting area is calm, bright and kid-friendly.</p>
+          </li>
+          <li class="j-step">
+            <span class="j-dot" aria-hidden="true">3</span>
+            <h3>Talk it through</h3>
+            <p>Your clinician listens first, examines what is needed and explains each option in plain language.</p>
+          </li>
+          <li class="j-step">
+            <span class="j-dot" aria-hidden="true">4</span>
+            <h3>Follow-up that follows through</h3>
+            <p>Your summary, results and next steps appear in the patient portal, and your care team is a message away.</p>
+          </li>
+          <li class="j-line" aria-hidden="true"><span class="j-fill"></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ INSURANCE MARQUEE ============ -->
+    <section class="insurance" id="insurance" aria-labelledby="ins-title">
+      <div class="container insurance__head reveal">
+        <h2 id="ins-title">Accepted insurance and health plans</h2>
+        <button class="marquee-pause" type="button" id="marqueePause">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+          <span>Pause</span>
+        </button>
+      </div>
+      <!-- Wordmarks are fictional. Replace with real partner logos (SVG/PNG) inside each <li> -->
+      <div class="marquee" id="marquee">
+        <div class="marquee__track" id="marqueeTrack">
+          <ul class="marquee__list">
+            <li class="mark mark--1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-ring"/></svg>Northbeam Health</li>
+            <li class="mark mark--2"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-tri"/></svg>Evergreen Mutual</li>
+            <li class="mark mark--3"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-hex"/></svg>Harbor &amp; Pine</li>
+            <li class="mark mark--4"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-wave"/></svg>Lumen Care Plan</li>
+            <li class="mark mark--1"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-leaf"/></svg>Bluebird Benefits</li>
+            <li class="mark mark--2"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-ring"/></svg>Summit Health Partners</li>
+            <li class="mark mark--3"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-tri"/></svg>Oakridge Assurance</li>
+            <li class="mark mark--4"><svg class="ico" aria-hidden="true" focusable="false"><use href="#g-wave"/></svg>Tidewater Medical</li>
+          </ul>
+        </div>
+      </div>
+      <p class="container insurance__note">Plans and coverage vary. Call us or check with your insurer to confirm your benefits before your visit.</p>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section section--tint" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="reviews-title">Kind words from our patients</h2>
+        </header>
+
+        <div class="carousel reveal" id="carousel" role="region" aria-roledescription="carousel" aria-label="Patient reviews">
+          <div class="carousel__viewport">
+            <ul class="carousel__track" id="carTrack">
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
+                <figure class="quote">
+                  <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 4-9 9h9v20zm27 0V20C27 8 33 1 45 0v7c-6 1-9 4-9 9h9v20z"/></svg>
+                  <blockquote><p>I moved here with two young kids and was dreading finding a doctor. Dr. Marchetti knelt down and talked to my daughter first. We have been coming ever since.</p></blockquote>
+                  <figcaption><span class="who__avatar" aria-hidden="true">RT</span><span><strong>Rachel T.</strong><span class="who__meta">Parent, pediatrics patient</span></span></figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+                <figure class="quote">
+                  <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 4-9 9h9v20zm27 0V20C27 8 33 1 45 0v7c-6 1-9 4-9 9h9v20z"/></svg>
+                  <blockquote><p>I have avoided dentists for years. The team at Clearbrook explained every step and let me set the pace. It was the first check-up I did not dread.</p></blockquote>
+                  <figcaption><span class="who__avatar" aria-hidden="true">MO</span><span><strong>Marcus O.</strong><span class="who__meta">Dental patient</span></span></figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+                <figure class="quote">
+                  <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 4-9 9h9v20zm27 0V20C27 8 33 1 45 0v7c-6 1-9 4-9 9h9v20z"/></svg>
+                  <blockquote><p>Booking online took about a minute and I was seen the same week. My results were in the portal with a note from the doctor before I even got home.</p></blockquote>
+                  <figcaption><span class="who__avatar" aria-hidden="true">LK</span><span><strong>Linh K.</strong><span class="who__meta">General care patient</span></span></figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+                <figure class="quote">
+                  <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 4-9 9h9v20zm27 0V20C27 8 33 1 45 0v7c-6 1-9 4-9 9h9v20z"/></svg>
+                  <blockquote><p>Dr. Chen never made me feel rushed, even when I had a long list of questions. I finally have a doctor I can speak to openly.</p></blockquote>
+                  <figcaption><span class="who__avatar" aria-hidden="true">AS</span><span><strong>Amelia S.</strong><span class="who__meta">Women's health patient</span></span></figcaption>
+                </figure>
+              </li>
+              <li class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+                <figure class="quote">
+                  <svg class="quote__mark" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 4-9 9h9v20zm27 0V20C27 8 33 1 45 0v7c-6 1-9 4-9 9h9v20z"/></svg>
+                  <blockquote><p>Our whole family sees the same clinic now: me, my husband, the kids and my mother. Everyone is greeted by name, and the staff speak her language.</p></blockquote>
+                  <figcaption><span class="who__avatar" aria-hidden="true">DV</span><span><strong>Daniela V.</strong><span class="who__meta">Family patient</span></span></figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+          <div class="carousel__controls">
+            <button class="icon-btn" type="button" id="carPrev" aria-label="Previous review" aria-controls="carTrack"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-l"/></svg></button>
+            <div class="carousel__dots" id="carDots"></div>
+            <button class="icon-btn" type="button" id="carNext" aria-label="Next review" aria-controls="carTrack"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-r"/></svg></button>
+            <button class="icon-btn carousel__pause" type="button" id="carPause" aria-label="Pause automatic rotation"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HEALTH TIPS ============ -->
+    <section class="section" id="tips" aria-labelledby="tips-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="tips-title">Simple health ideas from our team</h2>
+          <p>Short, practical reads. General information only, never a substitute for advice from your own clinician.</p>
+        </header>
+        <!-- Article links point back to this section. Replace each href with a real post URL. -->
+        <div class="tips">
+          <article class="tip reveal">
+            <div class="tip__art media" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <rect class="f-peach" width="400" height="220"/><circle class="f-sun" cx="290" cy="84" r="52"/>
+                <path class="f-coral" d="M0 170c60-40 120-40 190-10s130 30 210-20v80H0z"/><path class="f-teal" d="M0 190c70-30 130-20 200 0s130 20 200-10v40H0z"/>
+                <g stroke="#14283c" stroke-width="5" stroke-linecap="round" opacity=".3"><path d="M110 120v-34M96 102h28"/></g>
+              </svg>
+            </div>
+            <div class="tip__body">
+              <span class="tag">Seasonal</span>
+              <h3>Getting your family ready for flu season</h3>
+              <p>When to book flu vaccines, how to keep little ones comfortable and the everyday habits that help.</p>
+              <p class="tip__meta">4 min read</p>
+              <a class="link-arrow" href="#tips">Read article<span class="sr-only">: Getting your family ready for flu season</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="tip reveal">
+            <div class="tip__art media" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <rect class="f-aqua" width="400" height="220"/>
+                <circle class="f-white" cx="130" cy="110" r="64"/><circle class="f-coral" cx="256" cy="130" r="44"/><circle class="f-sun" cx="332" cy="70" r="26"/>
+                <path d="M112 100q18 16 36 0" fill="none" stroke="#14283c" stroke-width="5" stroke-linecap="round"/>
+                <path d="M242 140q14 12 28 0" fill="none" stroke="#14283c" stroke-width="5" stroke-linecap="round"/>
+                <g class="f-ink"><circle cx="110" cy="88" r="5"/><circle cx="150" cy="88" r="5"/><circle cx="244" cy="118" r="4"/><circle cx="268" cy="118" r="4"/></g>
+              </svg>
+            </div>
+            <div class="tip__body">
+              <span class="tag">Family</span>
+              <h3>Making the first dentist visit a happy one</h3>
+              <p>Five gentle ways to prepare your child for the chair, from storytime to choosing the right moment.</p>
+              <p class="tip__meta">5 min read</p>
+              <a class="link-arrow" href="#tips">Read article<span class="sr-only">: Making the first dentist visit a happy one</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="tip reveal">
+            <div class="tip__art media" aria-hidden="true">
+              <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <rect class="f-deep" width="400" height="220"/>
+                <circle class="f-sun" cx="300" cy="80" r="40"/><circle class="f-deep" cx="318" cy="70" r="36"/>
+                <g class="f-white" opacity=".85"><circle cx="60" cy="50" r="3"/><circle cx="130" cy="90" r="2.500"/><circle cx="200" cy="40" r="3.500"/><circle cx="90" cy="150" r="2.500"/><circle cx="230" cy="130" r="3"/></g>
+                <path class="f-teal" d="M0 180c60-30 130-34 200-10s140 18 200-12v62H0z"/>
+              </svg>
+            </div>
+            <div class="tip__body">
+              <span class="tag">Wellbeing</span>
+              <h3>Small habits for a calmer night's sleep</h3>
+              <p>A wind-down routine that fits real life, plus when it might be worth talking to your doctor.</p>
+              <p class="tip__meta">3 min read</p>
+              <a class="link-arrow" href="#tips">Read article<span class="sr-only">: Small habits for a calmer night's sleep</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head reveal">
+          <h2 id="faq-title">Questions we hear a lot</h2>
+          <p>Cannot find your answer? Call us on <a href="tel:+15550102468">(555) 010-2468</a> or send a message below.</p>
+        </header>
+        <div class="faq" id="faqList">
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span>Are you accepting new patients?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Yes. New patients of every age are welcome, and you can book your first visit online. Please arrive about 10 minutes early so we can set up your record.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span>Do I need insurance to book?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>No. We accept many insurance and health plans, and self-pay fees are listed up front for every service. If you are unsure about coverage, call us and we will check with you.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span>What should I bring to my first visit?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>A photo ID, your insurance card if you have one, and a list of any medicines you take. If you have records from a previous clinic, bring those too or ask them to send them to us.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Can I book for my child or a family member?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. Choose the service and doctor, then enter your own contact details so we can reach you. Let us know in the reason box who the visit is for. Children under 16 need a parent or guardian with them.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>How do I change or cancel an appointment?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Call us or send a message at least 24 hours ahead whenever you can, so we can offer your time to someone else. Rescheduling is always free.</p></div></div>
+          </div>
+          <div class="faq__item reveal">
+            <h3><button class="faq__q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span>How will I get my test results?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Your clinician will let you know when to expect them. Results are shared securely in the patient portal, and we will call you if anything needs a conversation.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="contact-title">Visit us or send a message</h2>
+          <p>We are a short walk from Brookfield Station, with free parking behind the building.</p>
+        </header>
+
+        <div class="emergency reveal" role="note">
+          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
+          <p><strong>In an emergency, call 911</strong> (or your local emergency number) or go to the nearest emergency department. Please do not use this form for urgent medical concerns.</p>
+        </div>
+
+        <div class="contact">
+          <div class="contact__info">
+            <!-- IMAGE SLOT: replace this map-like SVG with an embedded map or a real photo of the building -->
+            <div class="map media reveal">
+              <svg viewBox="0 0 480 300" role="img" aria-label="Stylized map showing the clinic on Willow Lane near Brookfield Station and a park" preserveAspectRatio="xMidYMid slice">
+                <rect class="f-aqua" width="480" height="300"/>
+                <path class="f-water" d="M-10 230c70-30 120 30 200 0s140-50 300-10v90H-10z"/>
+                <rect class="f-park" x="296" y="22" width="150" height="96" rx="28"/>
+                <g class="s-road" fill="none" stroke-linecap="round">
+                  <path d="M-10 90h500" stroke-width="22"/><path d="M130-10v320" stroke-width="22"/><path d="M330 130v180" stroke-width="16"/><path d="M-10 170 200 150 490 190" stroke-width="12"/>
+                </g>
+                <g class="s-lane" fill="none" stroke-width="2.500" stroke-dasharray="10 12" stroke-linecap="round"><path d="M-10 90h500"/><path d="M130-10v320"/></g>
+                <g class="f-block"><rect x="30" y="118" width="70" height="34" rx="8"/><rect x="160" y="118" width="130" height="24" rx="8"/><rect x="160" y="26" width="100" height="40" rx="10"/><rect x="30" y="20" width="70" height="46" rx="10"/><rect x="354" y="152" width="90" height="32" rx="8"/></g>
+                <g class="f-park-dot"><circle cx="330" cy="50" r="9"/><circle cx="362" cy="84" r="12"/><circle cx="416" cy="52" r="10"/></g>
+                <g transform="translate(212 68)"><circle class="pin-pulse" r="22"/><path class="f-coral" d="M0 34C-22 8-24-4-24-14a24 24 0 0 1 48 0c0 10-2 22-24 48z" transform="translate(0 -34)"/><path d="M0-30v16M-8-22h16" stroke="#14283c" stroke-width="5" stroke-linecap="round"/></g>
+                <g font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#14283c"><text x="150" y="84" transform="rotate(-90 150 84)">Willow Lane</text><text x="22" y="108">Main Street</text><text x="334" y="108">Brookfield Park</text></g>
+                <g transform="translate(382 250)"><rect class="f-teal" x="-14" y="-14" width="28" height="28" rx="9"/><path d="M-5 5V-5M5 5V-5M-8-2h16" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></g>
+                <text x="344" y="286" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="700" fill="#14283c">Brookfield Station</text>
+              </svg>
+            </div>
+
+            <ul class="contact__cards reveal">
+              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>214 Willow Lane<br>Brookfield, CA 90210</span></li>
+              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a href="tel:+15550102468">(555) 010-2468</a></li>
+              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><a href="mailto:hello@clearbrook-clinic.example">hello@clearbrook-clinic.example</a></li>
+            </ul>
+
+            <div class="hours reveal">
+              <h3>Opening hours</h3>
+              <!-- Hours drive the "Open now" badge, the booking calendar and the time slots. data-bookable="false" means walk-in only. -->
+              <table id="hoursTable">
+                <caption class="sr-only">Clinic opening hours by day</caption>
+                <thead class="sr-only"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+                <tbody>
+                  <tr data-day="1" data-open="08:00" data-close="18:00" data-bookable="true"><th scope="row">Monday</th><td>8 AM to 6 PM</td></tr>
+                  <tr data-day="2" data-open="08:00" data-close="18:00" data-bookable="true"><th scope="row">Tuesday</th><td>8 AM to 6 PM</td></tr>
+                  <tr data-day="3" data-open="08:00" data-close="18:00" data-bookable="true"><th scope="row">Wednesday</th><td>8 AM to 6 PM</td></tr>
+                  <tr data-day="4" data-open="08:00" data-close="18:00" data-bookable="true"><th scope="row">Thursday</th><td>8 AM to 6 PM</td></tr>
+                  <tr data-day="5" data-open="08:00" data-close="17:00" data-bookable="true"><th scope="row">Friday</th><td>8 AM to 5 PM</td></tr>
+                  <tr data-day="6" data-open="09:00" data-close="13:00" data-bookable="false"><th scope="row">Saturday</th><td>9 AM to 1 PM (walk-in)</td></tr>
+                  <tr data-day="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="contact__form reveal" style="--d:120ms">
+            <form id="contactForm" novalidate>
+              <h3>Send us a message</h3>
+              <p class="form-lead">For general questions, billing or records. We reply within one business day.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="cName">Full name</label>
+                  <input id="cName" name="name" type="text" autocomplete="name" required aria-describedby="cName-err">
+                  <p class="field__err" id="cName-err" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="cEmail">Email</label>
+                  <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cEmail-err">
+                  <p class="field__err" id="cEmail-err" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="cPhone">Phone <span class="optional">(optional)</span></label>
+                  <input id="cPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+                </div>
+                <div class="field">
+                  <label for="cTopic">Topic</label>
+                  <select id="cTopic" name="topic">
+                    <option>General question</option>
+                    <option>Billing and insurance</option>
+                    <option>Medical records and forms</option>
+                    <option>Feedback</option>
+                  </select>
+                </div>
+                <div class="field field--wide">
+                  <label for="cMessage">Message</label>
+                  <textarea id="cMessage" name="message" rows="5" required aria-describedby="cMessage-err"></textarea>
+                  <p class="field__err" id="cMessage-err" aria-live="polite"></p>
+                </div>
+              </div>
+              <button class="btn btn--primary btn--lg" type="submit">Send message</button>
+            </form>
+            <div class="form-success" id="contactSuccess" role="status" hidden tabindex="-1">
+              <div class="done__badge" aria-hidden="true">
+                <svg viewBox="0 0 72 72" focusable="false"><circle class="done__ring" cx="36" cy="36" r="32" fill="none" stroke-width="5"/><path class="done__tick" d="m22 37 10 10 18-21" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Message sent</h3>
+              <p>Thank you, <span id="contactName">friend</span>. A member of our team will reply within one business day.</p>
+              <button class="btn btn--ghost" type="button" id="contactReset">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--light" href="#top" aria-label="Clearbrook Family Clinic, back to top">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="13" fill="#fff"/><path d="M20 10v20M10 20h20" stroke="#0e7c7e" stroke-width="5.500" stroke-linecap="round"/><circle cx="31" cy="9" r="3.500" fill="#ff8f78"/></svg>
+          <span class="brand__text"><span class="brand__name">Clearbrook</span><span class="brand__sub">Family Clinic</span></span>
+        </a>
+        <p>Friendly, unhurried care for every age, right in the heart of Brookfield.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <address>214 Willow Lane<br>Brookfield, CA 90210</address>
+        <p>Mon to Thu 8 AM to 6 PM<br>Fri 8 AM to 5 PM<br>Sat 9 AM to 1 PM (walk-in)</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#doctors">Our doctors</a></li>
+          <li><a href="#book">Book online</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="tel:+15550102468">(555) 010-2468</a></li>
+          <li><a href="mailto:hello@clearbrook-clinic.example">hello@clearbrook-clinic.example</a></li>
+          <li><a href="https://portal.clearbrook-clinic.example" target="_blank" rel="noopener">Patient portal<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p>&copy; <span id="year">2026</span> Clearbrook Family Clinic. All rights reserved.</p>
+      <p class="footer__legal"><a href="#">Privacy</a><a href="#">Accessibility</a><a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile action bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <a class="btn btn--primary" href="#book">Book appointment</a>
+    <a class="btn btn--ghost btn--icon" href="tel:+15550102468" aria-label="Call the clinic"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

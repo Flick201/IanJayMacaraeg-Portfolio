@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oleander &amp; Oat | Hair, skin, body and grooming atelier in Asheville</title>
+  <meta name="description" content="Oleander &amp; Oat is a boutique hair salon, day spa and barbershop in Asheville, NC. Book a cut, colour, facial, massage or barber visit online in four quiet steps.">
+  <meta name="theme-color" content="#f6f0e8">
+
+  <!-- Open Graph. Add an og:image (1200x630) once you have a real photograph. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oleander &amp; Oat">
+  <meta property="og:title" content="Oleander &amp; Oat | A quiet room for looking after yourself">
+  <meta property="og:description" content="Boutique hair, colour, nails, facials, massage and barbering. Book your ritual online.">
+  <meta property="og:url" content="https://www.oleanderandoat.example/">
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234d5d4a'/%3E%3Cpath d='M32 47C19 41 17 26 32 13c15 13 13 28 0 34z' fill='%23f6f0e8'/%3E%3Cpath d='M32 47V26' stroke='%234d5d4a' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Cormorant Garamond (display) + Jost (text). Swap in :root of styles.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+
+  <!-- Gate hidden-until-reveal styles behind .js so nothing is stranded if scripts fail -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){var d=document.documentElement;if(!d.classList.contains('js-ready'))d.classList.remove('js')},3500);</script>
+  <noscript><style>.reveal,.hero__arch,.hero__circle,.hero__title .line>span{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}.t-slide{position:static!important;opacity:1!important;visibility:visible!important;margin-bottom:2rem}</style></noscript>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured data. Keep hours/address in sync with the Visit section. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["BeautySalon", "DaySpa"],
+    "name": "Oleander & Oat",
+    "description": "Boutique hair salon, day spa and barbershop offering cuts, colour, nails, facials, massage and grooming.",
+    "url": "https://www.oleanderandoat.example/",
+    "telephone": "+1-828-555-0142",
+    "email": "hello@oleanderandoat.example",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "48 Linden Row",
+      "addressLocality": "Asheville",
+      "addressRegion": "NC",
+      "postalCode": "28801",
+      "addressCountry": "US"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 35.5951, "longitude": -82.5515 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Friday"], "opens": "09:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        { "@type": "OfferCatalog", "name": "Hair and colour" },
+        { "@type": "OfferCatalog", "name": "Nails" },
+        { "@type": "OfferCatalog", "name": "Facials" },
+        { "@type": "OfferCatalog", "name": "Massage and body" },
+        { "@type": "OfferCatalog", "name": "Barber and grooming" }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- SVG sprite: shared leaf shape and UI icons (decorative, referenced with <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="leaf" d="M0 0C10-12 28-12 38 0 28 12 10 12 0 0Z"/>
+  </defs>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.6 21 18M8.5 16.4 21 6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-polish" viewBox="0 0 24 24"><rect x="7.5" y="11" width="9" height="10" rx="2.5"/><rect x="10.5" y="3" width="3" height="8" rx="1"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-15 15Z"/><path d="M5 19 14 10"/></symbol>
+  <symbol id="i-stones" viewBox="0 0 24 24"><ellipse cx="12" cy="17.5" rx="8" ry="3.2"/><ellipse cx="12" cy="12" rx="5.5" ry="2.6"/><ellipse cx="12" cy="7.5" rx="3" ry="1.8"/></symbol>
+  <symbol id="i-comb" viewBox="0 0 24 24"><path d="M3 6h18v5H3z"/><path d="M6 11v7M9.5 11v7M13 11v7M16.5 11v7M20 11v7"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.6 1.5C10.7 20 4 13.3 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15M20 4v5h-5M4 20v-5h5"/></symbol>
+  <symbol id="i-sprig" viewBox="0 0 24 24"><path d="M12 21V8M12 8C9 8 7 6 7 3c3 0 5 2 5 5ZM12 12c-3 0-5-2-5-5M12 12c3 0 5-2 5-5M12 16c-3 0-5-2-5-5M12 16c3 0 5-2 5-5"/></symbol>
+</svg>
+
+<!-- DEMO-ONLY: remove for client sites -->
+<a class="demo-chip" href="../../projects.html#web">&larr; Back to portfolio</a>
+<!-- /DEMO-ONLY -->
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="header">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="Oleander &amp; Oat, back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 30C12 26 11 16 20 8c9 8 8 18 0 22Z" fill="currentColor"/><path d="M20 30V17" stroke="var(--bg)" stroke-width="1.2" fill="none"/></svg>
+      <span class="brand__name">Oleander <em>&amp;</em> Oat</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+    <nav class="nav" id="siteNav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#services">Menu</a></li>
+        <li><a class="nav__link" href="#rituals">Rituals</a></li>
+        <li><a class="nav__link" href="#team">Team</a></li>
+        <li><a class="nav__link" href="#gallery">Gallery</a></li>
+        <li><a class="nav__link" href="#gifts">Gifts</a></li>
+        <li><a class="nav__link" href="#visit">Visit</a></li>
+      </ul>
+      <a class="btn btn--ink nav__cta" href="#booking">Book <span class="count-badge" data-basket-count hidden>0</span></a>
+      <p class="nav__foot">48 Linden Row, Asheville<br><a href="tel:+18285550142">(828) 555-0142</a></p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span>A quiet room</span></span>
+        <span class="line"><span><em>for looking</em></span></span>
+        <span class="line"><span><em>after</em> yourself.</span></span>
+      </h1>
+      <p class="hero__lede">Hair, skin, nails, body and barbering under one slow-lit roof in the heart of Asheville. Nothing rushed, nothing generic, and always a pot of tea.</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="#booking">Book your ritual</a>
+        <a class="btn btn--line" href="#services">Read the menu</a>
+      </div>
+      <p class="hero__status" id="heroStatus" role="status"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Checking hours&hellip;</span></p>
+    </div>
+
+    <div class="hero__art">
+      <!-- Swap: replace the <svg> inside each .media with an <img> (see README) -->
+      <div class="hero__arch media" data-parallax="0.06">
+        <svg class="media__art" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a sunlit arched window above a ceramic vase holding a flowering branch">
+          <defs>
+            <linearGradient id="ha-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8cfc6"/><stop offset=".6" stop-color="#f3e2d8"/><stop offset="1" stop-color="#f6f0e8"/></linearGradient>
+            <radialGradient id="ha-sun" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#e9b49b"/><stop offset="1" stop-color="#c9825f"/></radialGradient>
+            <linearGradient id="ha-vase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf7f1"/><stop offset=".6" stop-color="#efe5d8"/><stop offset="1" stop-color="#d9c9b4"/></linearGradient>
+          </defs>
+          <rect width="480" height="640" fill="url(#ha-sky)"/>
+          <circle cx="240" cy="262" r="172" fill="none" stroke="#b8745a" stroke-opacity=".25"/>
+          <circle cx="240" cy="262" r="140" fill="none" stroke="#b8745a" stroke-opacity=".18"/>
+          <circle cx="240" cy="262" r="108" fill="url(#ha-sun)" opacity=".92"/>
+          <path d="M0 430C90 388 170 404 250 424S400 404 480 372V640H0Z" fill="#c4cdb9"/>
+          <path d="M0 482C120 442 220 474 320 462S440 444 480 452V640H0Z" fill="#8a9a82"/>
+          <path d="M0 534C110 512 220 530 480 514V640H0Z" fill="#4d5d4a"/>
+          <rect y="566" width="480" height="74" fill="#d9c9b4"/>
+          <rect y="566" width="480" height="3" fill="#2b211d" opacity=".12"/>
+          <ellipse cx="240" cy="568" rx="58" ry="7" fill="#2b211d" opacity=".14"/>
+          <g fill="none" stroke="#4d5d4a" stroke-width="2.4" stroke-linecap="round">
+            <path d="M240 452C236 392 214 340 176 292"/>
+            <path d="M240 452C248 380 276 326 312 258"/>
+            <path d="M240 452C238 410 246 360 240 306"/>
+            <path d="M240 452C226 420 190 404 156 396"/>
+            <path d="M240 452C258 424 292 410 330 408"/>
+          </g>
+          <g fill="#4d5d4a">
+            <use href="#leaf" transform="translate(206 366) rotate(-125) scale(.9)"/>
+            <use href="#leaf" transform="translate(190 318) rotate(-135) scale(.85)"/>
+            <use href="#leaf" transform="translate(178 294) rotate(-100) scale(.8)"/>
+            <use href="#leaf" transform="translate(258 372) rotate(-55) scale(.9)"/>
+            <use href="#leaf" transform="translate(284 318) rotate(-60) scale(.85)"/>
+            <use href="#leaf" transform="translate(310 262) rotate(-80) scale(.8)"/>
+            <use href="#leaf" transform="translate(242 360) rotate(-95) scale(.8)"/>
+            <use href="#leaf" transform="translate(242 318) rotate(-85) scale(.7)"/>
+            <use href="#leaf" transform="translate(196 410) rotate(-170) scale(.8)"/>
+            <use href="#leaf" transform="translate(290 414) rotate(-10) scale(.8)"/>
+          </g>
+          <g fill="#f6f0e8" stroke="#b8745a" stroke-width="1.2">
+            <circle cx="176" cy="290" r="9"/><circle cx="312" cy="254" r="10"/><circle cx="240" cy="302" r="8"/><circle cx="156" cy="394" r="8"/><circle cx="332" cy="406" r="8"/>
+          </g>
+          <g fill="#b8745a"><circle cx="176" cy="290" r="3"/><circle cx="312" cy="254" r="3.4"/><circle cx="240" cy="302" r="2.8"/><circle cx="156" cy="394" r="2.8"/><circle cx="332" cy="406" r="2.8"/></g>
+          <path d="M214 454h52v10c24 14 30 58 14 102H200c-16-44-10-88 14-102Z" fill="url(#ha-vase)"/>
+          <path d="M214 454h52" stroke="#2b211d" stroke-opacity=".15"/>
+          <path d="M222 500c10 6 26 6 36 0" fill="none" stroke="#b8745a" stroke-opacity=".5" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <div class="hero__circle media" data-parallax="-0.04">
+        <svg class="media__art" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of three stacked spa stones with a leafy sprig">
+          <defs><linearGradient id="hc-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8745a"/><stop offset="1" stop-color="#8f523a"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#hc-bg)"/>
+          <circle cx="150" cy="48" r="26" fill="#e8cfc6" opacity=".3"/>
+          <ellipse cx="100" cy="158" rx="66" ry="9" fill="#2b211d" opacity=".25"/>
+          <ellipse cx="100" cy="140" rx="58" ry="24" fill="#4d5d4a"/>
+          <ellipse cx="100" cy="116" rx="44" ry="19" fill="#e8cfc6"/>
+          <ellipse cx="100" cy="97" rx="29" ry="14" fill="#f6f0e8"/>
+          <path d="M82 92c8-4 20-4 28-1" fill="none" stroke="#fff" stroke-opacity=".7" stroke-linecap="round"/>
+          <path d="M100 83C98 62 106 46 124 34" fill="none" stroke="#f6f0e8" stroke-width="2" stroke-linecap="round"/>
+          <g fill="#f6f0e8"><use href="#leaf" transform="translate(101 70) rotate(-150) scale(.55)"/><use href="#leaf" transform="translate(106 58) rotate(-30) scale(.55)"/><use href="#leaf" transform="translate(116 44) rotate(-155) scale(.5)"/><use href="#leaf" transform="translate(122 36) rotate(-30) scale(.45)"/></g>
+        </svg>
+      </div>
+
+      <a class="badge" href="#booking" aria-label="Book your ritual">
+        <svg class="badge__svg" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <circle cx="80" cy="80" r="78" fill="var(--sage-deep)"/>
+          <g class="badge__ring">
+            <path id="badgePath" d="M80 80m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0" fill="none"/>
+            <text><textPath href="#badgePath" textLength="346" lengthAdjust="spacing">BOOK YOUR RITUAL &#8226; BOOK YOUR RITUAL &#8226; </textPath></text>
+          </g>
+          <path d="M80 98C66 92 64 74 80 60c16 14 14 32 0 38Z" fill="var(--cream)"/>
+          <path d="M80 98V74" stroke="var(--sage-deep)" stroke-width="1.5" fill="none"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-label="Services at a glance">
+  <div class="marquee__track">
+    <ul class="marquee__group">
+      <li>Hair</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Colour</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Nails</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Facials</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Massage</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Body rituals</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Barbering</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Bridal</li><li class="marquee__sep" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+    </ul>
+    <ul class="marquee__group" aria-hidden="true">
+      <li>Hair</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Colour</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Nails</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Facials</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Massage</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Body rituals</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Barbering</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+      <li>Bridal</li><li class="marquee__sep"><svg viewBox="0 0 24 24"><use href="#i-sprig"/></svg></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__frame reveal">
+      <div class="media about__arch" data-parallax="0.05">
+        <svg class="media__art" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a treatment room: a linen-draped table, a stone basin and a tall potted plant beneath an arched window">
+          <defs>
+            <linearGradient id="ab-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e0d9"/><stop offset="1" stop-color="#e8cfc6"/></linearGradient>
+            <linearGradient id="ab-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6" stop-opacity=".9"/><stop offset="1" stop-color="#fff6e6" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="400" height="520" fill="url(#ab-wall)"/>
+          <path d="M110 330V190a90 90 0 0 1 180 0v140Z" fill="#f6f0e8"/>
+          <path d="M110 330V190a90 90 0 0 1 180 0v140Z" fill="none" stroke="#4d5d4a" stroke-opacity=".5" stroke-width="2"/>
+          <path d="M200 100v230M110 215h180" stroke="#4d5d4a" stroke-opacity=".35"/>
+          <path d="M130 330 90 520h220l-40-190Z" fill="url(#ab-light)"/>
+          <rect y="440" width="400" height="80" fill="#d9c9b4"/>
+          <rect x="60" y="388" width="200" height="22" rx="11" fill="#f6f0e8"/>
+          <rect x="70" y="408" width="8" height="38" fill="#8f523a"/><rect x="242" y="408" width="8" height="38" fill="#8f523a"/>
+          <path d="M60 399c40-12 80 6 120-4s60-6 80 0" fill="none" stroke="#e8cfc6" stroke-width="3"/>
+          <rect x="84" y="372" width="42" height="16" rx="8" fill="#e8cfc6"/>
+          <ellipse cx="318" cy="446" rx="34" ry="6" fill="#2b211d" opacity=".12"/>
+          <path d="M292 446c-6-30 0-52 26-60 26 8 32 30 26 60Z" fill="#b8745a"/>
+          <g fill="none" stroke="#4d5d4a" stroke-width="2.4" stroke-linecap="round"><path d="M318 388C316 340 306 300 290 262"/><path d="M318 388C324 340 336 310 352 280"/><path d="M318 388C318 350 320 320 318 288"/></g>
+          <g fill="#4d5d4a"><use href="#leaf" transform="translate(314 350) rotate(-140) scale(1)"/><use href="#leaf" transform="translate(302 308) rotate(-130) scale(.95)"/><use href="#leaf" transform="translate(292 266) rotate(-105) scale(.9)"/><use href="#leaf" transform="translate(322 350) rotate(-40) scale(1)"/><use href="#leaf" transform="translate(338 308) rotate(-50) scale(.95)"/><use href="#leaf" transform="translate(350 284) rotate(-75) scale(.9)"/><use href="#leaf" transform="translate(319 322) rotate(-100) scale(.8)"/></g>
+        </svg>
+      </div>
+      <svg class="about__sun" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="58" fill="none" stroke="var(--clay)" stroke-width="1"/><circle cx="60" cy="60" r="40" fill="var(--blush)"/></svg>
+    </div>
+
+    <div class="about__copy">
+      <h2 class="h2 reveal" id="about-title">We believe care should feel <em>unhurried.</em></h2>
+      <p class="lead reveal">Oleander &amp; Oat began in 2014 as two chairs, one basin and a stubborn idea: that a haircut can be a pause in the week rather than another appointment to survive.</p>
+      <p class="reveal">Today a team of seven shares a converted hat factory on Linden Row. We colour with plant-forward formulas, mix every facial by hand and keep the barber&rsquo;s chairs as sociable as the rest of the room. Every visit starts with a consultation, a warm drink and a conversation about what you actually want.</p>
+      <ul class="about__facts reveal">
+        <li><strong>Plant-forward</strong><span>Ammonia-free colour, vegan skincare lines, refillable bottles.</span></li>
+        <li><strong>Unrushed</strong><span>Every appointment includes 15 minutes of buffer for tea and talk.</span></li>
+        <li><strong>All welcome</strong><span>Hair, skin and grooming for every texture, age and gender.</span></li>
+      </ul>
+    </div>
+
+    <!-- Botanical line art: strokes draw on as you scroll (pathLength=1, driven by --draw) -->
+    <svg class="about__botanical draw" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="var(--sage-deep)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="stroke" pathLength="1" d="M20 200C160 190 260 150 340 110S520 40 640 70 820 150 880 130"/>
+        <path class="stroke" pathLength="1" d="M120 190C110 150 130 120 160 100M240 164C236 128 256 100 288 84M400 90c-8-34 6-60 34-74M520 50c6-30 26-46 52-50M650 72c-6 32 4 60 30 80M770 130c8 20 26 34 52 38"/>
+        <path class="stroke" pathLength="1" d="M160 100c-24-4-38-20-40-42 24 2 38 18 40 42ZM288 84c-24-4-38-20-40-42 24 2 38 18 40 42ZM434 16c20 2 34 16 38 36-22 0-36-14-38-36ZM572 0c18 6 28 20 28 38-20-4-30-18-28-38ZM680 152c-20 4-38-4-48-22 22-4 40 4 48 22ZM822 168c-16 10-34 8-48-6 18-10 36-8 48 6Z"/>
+        <path class="stroke" pathLength="1" d="M160 100c-4 16 4 36 20 50M288 84c0 20 12 34 30 44M434 16c0 20-6 36-22 48"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= SERVICES & PRICE MENU ================= -->
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="sec-head sec-head--center">
+      <h2 class="h2 reveal" id="services-title">The <em>menu,</em> in full</h2>
+      <p class="lead reveal">Choose what you need, tap Select, and everything gathers in your basket ready to book. Prices are final, never &ldquo;from&rdquo; unless marked.</p>
+    </header>
+
+    <div class="menu reveal">
+      <div class="menu__tabs" role="tablist" aria-label="Service categories" id="menuTabs">
+        <button class="tab" role="tab" id="tab-hair" aria-controls="panel-hair" aria-selected="true" data-cat="hair" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scissors"/></svg><span>Hair</span></button>
+        <button class="tab" role="tab" id="tab-colour" aria-controls="panel-colour" aria-selected="false" tabindex="-1" data-cat="colour" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg><span>Colour</span></button>
+        <button class="tab" role="tab" id="tab-nails" aria-controls="panel-nails" aria-selected="false" tabindex="-1" data-cat="nails" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-polish"/></svg><span>Nails</span></button>
+        <button class="tab" role="tab" id="tab-facials" aria-controls="panel-facials" aria-selected="false" tabindex="-1" data-cat="facials" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg><span>Facials</span></button>
+        <button class="tab" role="tab" id="tab-body" aria-controls="panel-body" aria-selected="false" tabindex="-1" data-cat="body" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stones"/></svg><span>Massage &amp; body</span></button>
+        <button class="tab" role="tab" id="tab-barber" aria-controls="panel-barber" aria-selected="false" tabindex="-1" data-cat="barber" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-comb"/></svg><span>Barber</span></button>
+      </div>
+
+      <div class="menu__panels">
+        <div class="tabpanel" role="tabpanel" id="panel-hair" aria-labelledby="tab-hair" tabindex="0">
+          <p class="tabpanel__intro">Every cut begins with a consultation and ends with a finish you can recreate at home.</p>
+          <ul class="menu-list" data-list="hair"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-colour" aria-labelledby="tab-colour" tabindex="0" hidden>
+          <p class="tabpanel__intro">Ammonia-free, plant-forward colour, mixed fresh. Patch tests offered for first-time clients.</p>
+          <ul class="menu-list" data-list="colour"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-nails" aria-labelledby="tab-nails" tabindex="0" hidden>
+          <p class="tabpanel__intro">Long-wear, low-odour polish and a warm paraffin finish on every hand and foot service.</p>
+          <ul class="menu-list" data-list="nails"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-facials" aria-labelledby="tab-facials" tabindex="0" hidden>
+          <p class="tabpanel__intro">Skin analysis first, then a treatment blended for what your skin is asking for today.</p>
+          <ul class="menu-list" data-list="facials"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-body" aria-labelledby="tab-body" tabindex="0" hidden>
+          <p class="tabpanel__intro">Heated tables, warm oils and a room kept at the temperature of a late-summer afternoon.</p>
+          <ul class="menu-list" data-list="body"></ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-barber" aria-labelledby="tab-barber" tabindex="0" hidden>
+          <p class="tabpanel__intro">Sharp lines, soft towels. Walk-ins welcome on weekdays when a chair is free.</p>
+          <ul class="menu-list" data-list="barber"></ul>
+        </div>
+      </div>
+      <noscript><p class="menu__noscript">The menu needs JavaScript to load. Call (828) 555-0142 for prices and bookings.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE RITUALS ================= -->
+<section class="section rituals" id="rituals" aria-labelledby="rituals-title">
+  <div class="container">
+    <header class="sec-head sec-head--split">
+      <div>
+        <h2 class="h2 reveal" id="rituals-title">Signature <em>rituals,</em> composed for you</h2>
+        <p class="lead reveal">Three considered journeys that bring several treatments into one unhurried visit. Pay monthly to spread the cost, or book once as a package.</p>
+      </div>
+      <div class="toggle reveal" role="group" aria-label="Pricing style" id="ritualToggle">
+        <button type="button" class="toggle__btn" data-mode="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" class="toggle__btn" data-mode="package" aria-pressed="false">Package</button>
+        <span class="toggle__thumb" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="ritual-grid">
+      <article class="ritual reveal" data-ritual="bridal">
+        <div class="ritual__art media">
+          <svg class="media__art" viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a bridal bouquet with a draped veil">
+            <defs><linearGradient id="rb-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e0d9"/><stop offset="1" stop-color="#e8cfc6"/></linearGradient></defs>
+            <rect width="320" height="300" fill="url(#rb-bg)"/>
+            <path d="M160 20c-60 10-100 70-90 280h180C260 90 220 30 160 20Z" fill="#fbf7f1" opacity=".75"/>
+            <path d="M160 20c-30 40-40 120-30 280M160 20c30 40 40 120 30 280" fill="none" stroke="#b8745a" stroke-opacity=".3"/>
+            <g fill="none" stroke="#4d5d4a" stroke-width="2" stroke-linecap="round"><path d="M160 270c-4-30-20-60-50-80M160 270c4-30 20-60 50-80M160 270V170"/></g>
+            <g fill="#4d5d4a"><use href="#leaf" transform="translate(130 230) rotate(-150) scale(.8)"/><use href="#leaf" transform="translate(190 230) rotate(-30) scale(.8)"/><use href="#leaf" transform="translate(160 200) rotate(-90) scale(.7)"/></g>
+            <g stroke="#b8745a" stroke-width="1"><circle cx="160" cy="160" r="26" fill="#f6f0e8"/><circle cx="116" cy="186" r="20" fill="#e8cfc6"/><circle cx="204" cy="186" r="20" fill="#f6f0e8"/><circle cx="160" cy="160" r="14" fill="#e8cfc6"/><circle cx="160" cy="160" r="6" fill="#b8745a"/><circle cx="116" cy="186" r="9" fill="#f6f0e8"/><circle cx="204" cy="186" r="9" fill="#e8cfc6"/></g>
+            <path d="M138 270h44l-6 22h-32Z" fill="#8f523a"/>
+          </svg>
+        </div>
+        <div class="ritual__body">
+          <h3 class="h3">The Bridal Ritual</h3>
+          <p>Hair and skin prepared together across three months, with a full trial and wedding-morning styling.</p>
+          <ul class="ritual__list">
+            <li>Hair and make-up trial</li><li>Three botanical facials</li><li>Wedding-morning updo</li><li>Take-home skin kit</li>
+          </ul>
+          <p class="ritual__price"><span class="ritual__amount" data-price></span> <span class="ritual__per" data-per></span></p>
+          <p class="ritual__note" data-note></p>
+          <button class="btn btn--ink ritual__btn" type="button" data-add-ritual="bridal">Reserve this ritual</button>
+        </div>
+      </article>
+
+      <article class="ritual ritual--featured reveal" data-ritual="couples">
+        <div class="ritual__art media">
+          <svg class="media__art" viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of two overlapping circles over a pair of towels and candles">
+            <defs><linearGradient id="rc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7c66"/><stop offset="1" stop-color="#3a4838"/></linearGradient></defs>
+            <rect width="320" height="300" fill="url(#rc-bg)"/>
+            <circle cx="132" cy="120" r="76" fill="none" stroke="#f6f0e8" stroke-opacity=".7"/>
+            <circle cx="188" cy="120" r="76" fill="none" stroke="#e8cfc6" stroke-opacity=".7"/>
+            <path d="M132 50a76 76 0 0 1 0 140 76 76 0 0 1 0-140Z" fill="#e8cfc6" opacity=".22"/>
+            <rect y="236" width="320" height="64" fill="#2b211d" opacity=".35"/>
+            <rect x="40" y="226" width="100" height="26" rx="13" fill="#f6f0e8"/><rect x="180" y="226" width="100" height="26" rx="13" fill="#e8cfc6"/>
+            <rect x="148" y="214" width="24" height="38" rx="3" fill="#fbf7f1"/>
+            <path d="M160 190c-7 9-7 16 0 20 7-4 7-11 0-20Z" fill="#e9b49b"/><path d="M160 198c-3 4-3 7 0 9 3-2 3-5 0-9Z" fill="#fff6e6"/>
+          </svg>
+        </div>
+        <div class="ritual__body">
+          <h3 class="h3">Couples Spa Day</h3>
+          <p>Side-by-side treatments in our double room, then a long lunch tray and an hour in the quiet lounge.</p>
+          <ul class="ritual__list">
+            <li>Two 75-minute massages</li><li>Express facial for two</li><li>Botanical lunch tray</li><li>Private lounge until close</li>
+          </ul>
+          <p class="ritual__price"><span class="ritual__amount" data-price></span> <span class="ritual__per" data-per></span></p>
+          <p class="ritual__note" data-note></p>
+          <button class="btn btn--cream ritual__btn" type="button" data-add-ritual="couples">Reserve this ritual</button>
+        </div>
+      </article>
+
+      <article class="ritual reveal" data-ritual="glow">
+        <div class="ritual__art media">
+          <svg class="media__art" viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the phases of the moon in a row above a small plant">
+            <defs><linearGradient id="rg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece3d5"/><stop offset="1" stop-color="#ddd0bd"/></linearGradient></defs>
+            <rect width="320" height="300" fill="url(#rg-bg)"/>
+            <g stroke="#8f523a" stroke-width="1.2"><circle cx="60" cy="110" r="26" fill="none"/><circle cx="120" cy="110" r="26" fill="none"/><circle cx="200" cy="110" r="26" fill="none"/><circle cx="260" cy="110" r="26" fill="none"/></g>
+            <path d="M60 84a26 26 0 0 1 0 52 18 26 0 0 0 0-52Z" fill="#b8745a"/>
+            <path d="M120 84a26 26 0 0 1 0 52 10 26 0 0 0 0-52Z" fill="#b8745a"/>
+            <circle cx="200" cy="110" r="26" fill="#b8745a"/>
+            <path d="M260 84a26 26 0 0 0 0 52 14 26 0 0 1 0-52Z" fill="#b8745a" opacity=".5"/>
+            <path d="M40 210h240" stroke="#8f523a" stroke-opacity=".4"/>
+            <path d="M130 270c-6-20 0-40 30-48 30 8 36 28 30 48Z" fill="#8a9a82"/>
+            <g fill="none" stroke="#4d5d4a" stroke-width="2" stroke-linecap="round"><path d="M160 224c0-14-8-26-20-34M160 224c0-14 8-26 20-34"/></g>
+            <g fill="#4d5d4a"><use href="#leaf" transform="translate(140 190) rotate(-145) scale(.6)"/><use href="#leaf" transform="translate(180 190) rotate(-35) scale(.6)"/></g>
+          </svg>
+        </div>
+        <div class="ritual__body">
+          <h3 class="h3">Monthly Glow</h3>
+          <p>A standing appointment that keeps hair, skin and hands looking as though you simply sleep well.</p>
+          <ul class="ritual__list">
+            <li>Signature botanical facial</li><li>Blowout and style</li><li>Gel manicure</li><li>Priority booking and 10% off retail</li>
+          </ul>
+          <p class="ritual__price"><span class="ritual__amount" data-price></span> <span class="ritual__per" data-per></span></p>
+          <p class="ritual__note" data-note></p>
+          <button class="btn btn--ink ritual__btn" type="button" data-add-ritual="glow">Reserve this ritual</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section team" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <header class="sec-head">
+      <h2 class="h2 reveal" id="team-title">The hands <em>behind</em> the chairs</h2>
+      <p class="lead reveal">Four specialists, each with a decade or more behind them. Choose someone by name when you book, or let us pair you with whoever suits your visit best.</p>
+    </header>
+
+    <ul class="team__grid">
+      <li class="stylist reveal" data-stylist="odette">
+        <div class="stylist__frame media">
+          <svg class="media__art" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Odette, a colourist with long wavy auburn hair">
+            <defs><linearGradient id="t1-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8cfc6"/><stop offset="1" stop-color="#f1e0d9"/></linearGradient></defs>
+            <rect width="300" height="380" fill="url(#t1-bg)"/><circle cx="150" cy="170" r="118" fill="#f6f0e8" opacity=".6"/>
+            <path d="M95 185C85 90 215 90 205 185c10 65 20 105 30 145-35-10-40-40-40-80H105c0 40-5 70-40 80 10-40 20-80 30-145Z" fill="#8f4a2e"/>
+            <path d="M20 380c10-70 70-95 130-95s120 25 130 95Z" fill="#4d5d4a"/>
+            <rect x="132" y="235" width="36" height="60" rx="14" fill="#e3b79c"/>
+            <ellipse cx="150" cy="190" rx="50" ry="62" fill="#efc7ab"/>
+            <path d="M99 176c4-58 98-62 104-4-28-22-76-24-104 4Z" fill="#a85a37"/>
+            <path d="M120 300l30 40 30-40" fill="none" stroke="#f6f0e8" stroke-width="2" stroke-opacity=".7"/>
+          </svg>
+          <button type="button" class="btn btn--line btn--sm stylist__book" data-book-with="odette">Book with Odette</button>
+        </div>
+        <div class="stylist__body">
+          <h3 class="h3">Odette Marchetti</h3>
+          <p class="stylist__role">Colour director</p>
+          <p class="stylist__spec">Lived-in balayage, gloss and colour correction. Eleven years and still sketches every plan on paper first.</p>
+        </div>
+      </li>
+      <li class="stylist reveal" data-stylist="jonah">
+        <div class="stylist__frame media">
+          <svg class="media__art" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Jonah, a barber with a short fade and trimmed beard">
+            <defs><linearGradient id="t2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6b1"/><stop offset="1" stop-color="#8a9a82"/></linearGradient></defs>
+            <rect width="300" height="380" fill="url(#t2-bg)"/><circle cx="150" cy="170" r="118" fill="#f6f0e8" opacity=".3"/>
+            <path d="M20 380c10-70 70-95 130-95s120 25 130 95Z" fill="#2b211d"/>
+            <rect x="132" y="235" width="36" height="60" rx="14" fill="#8a5a3f"/>
+            <ellipse cx="150" cy="190" rx="50" ry="62" fill="#a56b4b"/>
+            <path d="M101 175c-2-62 96-64 98 0-14-26-84-26-98 0Z" fill="#1f1714"/>
+            <path d="M100 196c4 56 96 56 100 0-8 28-92 28-100 0Z" fill="#1f1714"/>
+            <path d="M104 150c6-24 24-34 46-34" fill="none" stroke="#2b211d" stroke-opacity=".35" stroke-width="6"/>
+          </svg>
+          <button type="button" class="btn btn--line btn--sm stylist__book" data-book-with="jonah">Book with Jonah</button>
+        </div>
+        <div class="stylist__body">
+          <h3 class="h3">Jonah Reyes</h3>
+          <p class="stylist__role">Barber &amp; grooming</p>
+          <p class="stylist__spec">Skin fades, scissor work and hot towel shaves. Trained in Lisbon, brews the best espresso on the street.</p>
+        </div>
+      </li>
+      <li class="stylist reveal" data-stylist="mireille">
+        <div class="stylist__frame media">
+          <svg class="media__art" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Mireille, a facialist with her hair in a high bun">
+            <defs><linearGradient id="t3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece3d5"/><stop offset="1" stop-color="#ddd0bd"/></linearGradient></defs>
+            <rect width="300" height="380" fill="url(#t3-bg)"/><circle cx="150" cy="170" r="118" fill="#e8cfc6" opacity=".55"/>
+            <path d="M20 380c10-70 70-95 130-95s120 25 130 95Z" fill="#b8745a"/>
+            <rect x="132" y="235" width="36" height="60" rx="14" fill="#c98e6c"/>
+            <circle cx="150" cy="106" r="27" fill="#241914"/>
+            <ellipse cx="150" cy="190" rx="50" ry="62" fill="#d8a07c"/>
+            <path d="M99 182c-4-70 102-74 102 0-18-34-84-34-102 0Z" fill="#241914"/>
+            <circle cx="100" cy="206" r="4" fill="#f6f0e8"/><circle cx="200" cy="206" r="4" fill="#f6f0e8"/>
+          </svg>
+          <button type="button" class="btn btn--line btn--sm stylist__book" data-book-with="mireille">Book with Mireille</button>
+        </div>
+        <div class="stylist__body">
+          <h3 class="h3">Mireille Okafor</h3>
+          <p class="stylist__role">Facialist &amp; body therapist</p>
+          <p class="stylist__spec">Lymphatic sculpting, peels and hot stone work. Studied skin science before she ever touched a treatment table.</p>
+        </div>
+      </li>
+      <li class="stylist reveal" data-stylist="sana">
+        <div class="stylist__frame media">
+          <svg class="media__art" viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Sana, a nail artist with a sleek dark bob and gold earrings">
+            <defs><linearGradient id="t4-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b4a6"/><stop offset="1" stop-color="#b8745a"/></linearGradient></defs>
+            <rect width="300" height="380" fill="url(#t4-bg)"/><circle cx="150" cy="170" r="118" fill="#f6f0e8" opacity=".35"/>
+            <path d="M96 190C90 100 210 100 204 190l8 62c-27 12-37-15-37-35h-50c0 20-10 47-37 35Z" fill="#1a1210"/>
+            <path d="M20 380c10-70 70-95 130-95s120 25 130 95Z" fill="#f6f0e8"/>
+            <rect x="132" y="235" width="36" height="60" rx="14" fill="#f0d0b4"/>
+            <ellipse cx="150" cy="190" rx="50" ry="62" fill="#f6d9c0"/>
+            <path d="M98 176c2-56 104-58 104 0-34-22-70-22-104 0Z" fill="#1a1210"/>
+            <circle cx="98" cy="214" r="5" fill="#d9a85c"/><circle cx="202" cy="214" r="5" fill="#d9a85c"/>
+          </svg>
+          <button type="button" class="btn btn--line btn--sm stylist__book" data-book-with="sana">Book with Sana</button>
+        </div>
+        <div class="stylist__body">
+          <h3 class="h3">Sana Whitlock</h3>
+          <p class="stylist__role">Nails &amp; hands</p>
+          <p class="stylist__spec">Gel structure, hand-painted nail art and the most patient pedicures in the county.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BOOKING FLOW ================= -->
+<section class="section booking" id="booking" aria-labelledby="booking-title">
+  <div class="container">
+    <header class="sec-head sec-head--center sec-head--light">
+      <h2 class="h2 reveal" id="booking-title">Book your <em>ritual</em></h2>
+      <p class="lead reveal">Five gentle steps. Nothing is charged online, and you can change or cancel up to 24 hours before.</p>
+    </header>
+
+    <div class="booking__layout">
+      <div class="booking__main reveal">
+        <ol class="stepper" id="stepper" aria-label="Booking progress">
+          <li><button type="button" class="stepper__btn" data-step="1"><span class="stepper__num">1</span><span class="stepper__label">Services</span></button></li>
+          <li><button type="button" class="stepper__btn" data-step="2"><span class="stepper__num">2</span><span class="stepper__label">Stylist</span></button></li>
+          <li><button type="button" class="stepper__btn" data-step="3"><span class="stepper__num">3</span><span class="stepper__label">Date &amp; time</span></button></li>
+          <li><button type="button" class="stepper__btn" data-step="4"><span class="stepper__num">4</span><span class="stepper__label">Details</span></button></li>
+          <li><button type="button" class="stepper__btn" data-step="5"><span class="stepper__num">5</span><span class="stepper__label">Confirmed</span></button></li>
+        </ol>
+
+        <!-- Step 1 -->
+        <div class="step" data-step-panel="1">
+          <h3 class="step__title" tabindex="-1">Choose your services</h3>
+          <p class="step__hint">Pick from the menu above, or add treatments here. Your basket is always on the right.</p>
+          <ul class="basket-list basket-list--inline" data-basket-list></ul>
+          <p class="basket-empty" data-basket-empty>Your basket is empty. <a href="#services">Browse the menu</a> or add a treatment below.</p>
+          <div class="quick-add">
+            <label for="quickAdd">Add a treatment</label>
+            <div class="quick-add__row">
+              <select id="quickAdd"></select>
+              <button type="button" class="btn btn--ink" id="quickAddBtn">Add</button>
+            </div>
+          </div>
+          <p class="form-error" id="step1Error" role="alert" hidden></p>
+          <div class="step__nav"><span></span><button type="button" class="btn btn--ink" data-next>Continue</button></div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step-panel="2" hidden>
+          <h3 class="step__title" tabindex="-1">Choose your stylist</h3>
+          <p class="step__hint" id="stylistHint">Specialists are shown when they cover everything in your basket.</p>
+          <fieldset class="stylist-pick" id="stylistPick">
+            <legend class="sr-only">Stylist</legend>
+          </fieldset>
+          <div class="step__nav"><button type="button" class="btn btn--ghost" data-prev>Back</button><button type="button" class="btn btn--ink" data-next>Continue</button></div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step-panel="3" hidden>
+          <h3 class="step__title" tabindex="-1">Pick a date and time</h3>
+          <p class="step__hint" id="durationNote"></p>
+          <div class="daystrip-wrap">
+            <button type="button" class="strip-btn" id="stripPrev" aria-label="Scroll dates earlier"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+            <div class="daystrip" id="dayStrip" role="radiogroup" aria-label="Choose a date"></div>
+            <button type="button" class="strip-btn" id="stripNext" aria-label="Scroll dates later"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          </div>
+          <p class="slots__label" id="slotsLabel" aria-live="polite">Choose a date to see times.</p>
+          <div class="slots" id="slots" role="radiogroup" aria-labelledby="slotsLabel"></div>
+          <p class="form-error" id="step3Error" role="alert" hidden></p>
+          <div class="step__nav"><button type="button" class="btn btn--ghost" data-prev>Back</button><button type="button" class="btn btn--ink" data-next>Continue</button></div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" data-step-panel="4" hidden>
+          <h3 class="step__title" tabindex="-1">Your details</h3>
+          <p class="step__hint">We will send your confirmation here. No payment is taken online.</p>
+          <!-- Front-end only. To go live, POST the collected `booking` object (see script.js, submitBooking) to your endpoint or booking provider. -->
+          <form class="form" id="bookingForm" novalidate>
+            <div class="field">
+              <label for="bk-name">Full name</label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+              <p class="field__error" id="bk-name-err" hidden></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bk-email">Email</label>
+                <input id="bk-email" name="email" type="email" autocomplete="email" required aria-describedby="bk-email-err">
+                <p class="field__error" id="bk-email-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="bk-phone">Mobile</label>
+                <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="bk-phone-err">
+                <p class="field__error" id="bk-phone-err" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" placeholder="Allergies, inspiration, accessibility needs, a surprise for someone."></textarea>
+            </div>
+            <div class="field field--check">
+              <input id="bk-terms" name="terms" type="checkbox" required aria-describedby="bk-terms-err">
+              <label for="bk-terms">I understand appointments can be changed free of charge up to 24 hours before.</label>
+              <p class="field__error" id="bk-terms-err" hidden></p>
+            </div>
+            <div class="step__nav"><button type="button" class="btn btn--ghost" data-prev>Back</button><button type="submit" class="btn btn--ink">Confirm booking</button></div>
+          </form>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step step--done" data-step-panel="5" hidden>
+          <div class="done__mark" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <circle class="done__ring" cx="60" cy="60" r="52" pathLength="1"/>
+              <path class="done__tick" d="m38 62 16 16 29-34" pathLength="1"/>
+              <g class="done__sprigs"><path d="M12 40c-6-10-4-20 4-28 8 8 8 20-4 28Z"/><path d="M108 40c6-10 4-20-4-28-8 8-8 20 4 28Z"/></g>
+            </svg>
+          </div>
+          <h3 class="step__title" tabindex="-1" id="doneTitle">You are booked in</h3>
+          <p class="step__hint" id="doneText"></p>
+          <p class="done__ref">Reference <strong id="doneRef"></strong></p>
+          <dl class="summary" id="doneSummary"></dl>
+          <div class="step__nav step__nav--center">
+            <button type="button" class="btn btn--ink" id="icsBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>Add to calendar</button>
+            <button type="button" class="btn btn--ghost" id="restartBtn">Book another visit</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="basket reveal" aria-labelledby="basketTitle">
+        <h3 class="basket__title" id="basketTitle">Your basket</h3>
+        <ul class="basket-list" data-basket-list></ul>
+        <p class="basket-empty" data-basket-empty>Nothing yet. Tap Select on any treatment in the menu.</p>
+        <dl class="basket__totals">
+          <div><dt>Total time</dt><dd id="basketDur">0 min</dd></div>
+          <div class="basket__total"><dt>Total</dt><dd id="basketTotal"></dd></div>
+        </dl>
+        <dl class="basket__meta" id="basketMeta" hidden></dl>
+        <p class="basket__fine">Pay at the salon. Prices include service only; gratuity is never expected.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="section results" id="results" aria-labelledby="results-title">
+  <div class="container">
+    <header class="sec-head sec-head--center">
+      <h2 class="h2 reveal" id="results-title">Before, <em>after,</em> and everything between</h2>
+      <p class="lead reveal">Drag the handle, or use the arrow keys when it is focused, to see two recent transformations.</p>
+    </header>
+
+    <div class="results__grid">
+      <figure class="ba reveal" style="--pos:50">
+        <div class="ba__stage media">
+          <!-- BEFORE -->
+          <svg class="ba__layer ba__before media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Before: dull, brassy orange hair that falls flat to the shoulders">
+            <rect width="400" height="500" fill="#ddd0bd"/>
+            <path d="M0 500C20 440 90 420 140 410h120c50 10 120 30 140 90Z" fill="#8a9a82"/>
+            <path d="M110 130C110 60 290 60 290 130c10 100 20 200 40 300H70c20-100 30-200 40-300Z" fill="#a8602d"/>
+            <g fill="none" stroke="#7d4520" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M140 100c-10 100-10 200-20 320M180 90c-4 110-6 220-8 330M220 90c4 110 6 220 8 330M260 100c10 100 12 200 20 320"/></g>
+            <path d="M120 140c40-40 120-40 160 0" fill="none" stroke="#c98048" stroke-width="3" opacity=".6"/>
+          </svg>
+          <!-- AFTER -->
+          <svg class="ba__layer ba__after media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="After: soft honey balayage with luminous highlights and a glossy finish">
+            <defs>
+              <linearGradient id="ba1-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3326"/><stop offset=".35" stop-color="#7a5439"/><stop offset=".7" stop-color="#c79a62"/><stop offset="1" stop-color="#e6c48e"/></linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="#f1e0d9"/>
+            <path d="M0 500C20 440 90 420 140 410h120c50 10 120 30 140 90Z" fill="#4d5d4a"/>
+            <path d="M110 130C110 60 290 60 290 130c10 100 20 200 40 300H70c20-100 30-200 40-300Z" fill="url(#ba1-hair)"/>
+            <g fill="none" stroke-linecap="round"><path d="M140 100c-10 100-10 200-20 320M180 90c-4 110-6 220-8 330M220 90c4 110 6 220 8 330M260 100c10 100 12 200 20 320" stroke="#f6e3b8" stroke-width="3" opacity=".55"/><path d="M130 150c30-40 110-44 150 0" stroke="#fff6e0" stroke-width="5" opacity=".7"/></g>
+          </svg>
+          <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+          <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Comparison position for brass to honey balayage: before on the left, after on the right">
+        </div>
+        <figcaption><strong>Brass to honey balayage</strong><span>Odette &middot; 3 hr 15 min &middot; Balayage, gloss and finish</span></figcaption>
+      </figure>
+
+      <figure class="ba reveal" style="--pos:50">
+        <div class="ba__stage media">
+          <svg class="ba__layer ba__before media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Before: overgrown hair and a patchy, untrimmed beard">
+            <rect width="400" height="500" fill="#b9c6b1"/>
+            <path d="M40 500c10-80 80-110 160-110s150 30 160 110Z" fill="#2b211d"/>
+            <rect x="178" y="320" width="44" height="80" rx="16" fill="#8a5a3f"/>
+            <ellipse cx="200" cy="240" rx="82" ry="102" fill="#a56b4b"/>
+            <path d="M104 230C84 120 140 80 200 82s120 40 96 148c-10-40-30-70-96-72s-86 32-96 72Z" fill="#1f1714"/>
+            <path d="M120 150l-26-18 38 6zM280 150l26-18-38 6zM200 90l-6-30 18 28z" fill="#1f1714"/>
+            <path d="M120 262c6 70 40 108 80 108s74-38 80-108c-14 40-42 54-80 54s-66-14-80-54Z" fill="#1f1714" opacity=".92"/>
+            <path d="M112 300l-14 14 20-4zM288 300l14 14-20-4zM200 372l-8 16 16 0z" fill="#1f1714"/>
+          </svg>
+          <svg class="ba__layer ba__after media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="After: a clean skin fade with a sculpted, defined beard">
+            <defs>
+              <linearGradient id="ba2-fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a56b4b" stop-opacity="0"/><stop offset=".45" stop-color="#3a2a22" stop-opacity=".75"/><stop offset="1" stop-color="#1f1714"/></linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="#e8cfc6"/>
+            <path d="M40 500c10-80 80-110 160-110s150 30 160 110Z" fill="#2b211d"/>
+            <rect x="178" y="320" width="44" height="80" rx="16" fill="#8a5a3f"/>
+            <ellipse cx="200" cy="240" rx="82" ry="102" fill="#a56b4b"/>
+            <path d="M120 232C112 150 150 108 200 108s88 42 80 124c-6-28-24-54-80-54s-74 26-80 54Z" fill="url(#ba2-fade)"/>
+            <path d="M126 262c10 60 40 92 74 92s64-32 74-92c-12 30-40 44-74 44s-62-14-74-44Z" fill="#1f1714"/>
+            <path d="M150 336c14 8 36 8 50 8s36 0 50-8" fill="none" stroke="#a56b4b" stroke-width="2" opacity=".6"/>
+          </svg>
+          <div class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+          <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+          <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Comparison position for overgrown to skin fade: before on the left, after on the right">
+        </div>
+        <figcaption><strong>Overgrown to skin fade</strong><span>Jonah &middot; 1 hr 10 min &middot; The full works</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <header class="sec-head">
+      <h2 class="h2 reveal" id="gallery-title">Small moments <em>from the room</em></h2>
+      <p class="lead reveal">A few details from a typical week on Linden Row. Select any frame to see it larger.</p>
+    </header>
+
+    <ul class="masonry" id="galleryGrid">
+      <li class="reveal"><button class="g-item" type="button" data-caption="Botanical facial oils, blended in house" style="--ratio:3/4">
+        <svg class="media__art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three amber glass oil bottles beside a leafy sprig">
+          <rect width="300" height="400" fill="#e8cfc6"/><circle cx="220" cy="90" r="60" fill="#f1e0d9"/>
+          <rect y="320" width="300" height="80" fill="#d9c9b4"/>
+          <rect x="60" y="190" width="56" height="130" rx="10" fill="#8f523a"/><rect x="74" y="160" width="28" height="30" rx="4" fill="#2b211d"/>
+          <rect x="130" y="150" width="64" height="170" rx="12" fill="#b8745a"/><rect x="146" y="116" width="32" height="34" rx="4" fill="#2b211d"/>
+          <rect x="208" y="210" width="48" height="110" rx="10" fill="#6b7c66"/><rect x="220" y="186" width="24" height="24" rx="4" fill="#2b211d"/>
+          <rect x="140" y="200" width="44" height="60" rx="3" fill="#f6f0e8" opacity=".85"/><path d="M148 232h28M148 242h20" stroke="#8f523a" stroke-width="2"/>
+          <g fill="#4d5d4a"><use href="#leaf" transform="translate(40 330) rotate(-30) scale(.9)"/><use href="#leaf" transform="translate(262 336) rotate(-150) scale(.8)"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="Warmed basalt stones and fresh linen" style="--ratio:1/1">
+        <svg class="media__art" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A stack of dark spa stones on folded linen towels">
+          <rect width="300" height="300" fill="#8a9a82"/><rect y="220" width="300" height="80" fill="#4d5d4a"/>
+          <rect x="50" y="196" width="200" height="30" rx="6" fill="#f6f0e8"/><rect x="62" y="168" width="176" height="30" rx="6" fill="#ece3d5"/>
+          <ellipse cx="150" cy="150" rx="54" ry="16" fill="#2b211d"/><ellipse cx="150" cy="128" rx="38" ry="12" fill="#3d302a"/><ellipse cx="150" cy="110" rx="24" ry="9" fill="#2b211d"/>
+          <path d="M120 126c14-4 34-4 48 0" stroke="#fff" stroke-opacity=".25" fill="none" stroke-linecap="round"/>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="Honey balayage, finished with a gloss" style="--ratio:4/3">
+        <svg class="media__art" viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Flowing strands of hair shading from dark brown to honey blonde">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3326"/><stop offset=".5" stop-color="#a8774a"/><stop offset="1" stop-color="#ecc994"/></linearGradient></defs>
+          <rect width="300" height="225" fill="#f1e0d9"/>
+          <g fill="none" stroke="url(#g3)" stroke-width="5" stroke-linecap="round" opacity=".95"><path d="M-10 40c60-30 100 30 160 0s100-20 160 10"/><path d="M-10 70c60-30 100 30 160 0s100-20 160 10"/><path d="M-10 100c60-30 100 30 160 0s100-20 160 10"/><path d="M-10 130c60-30 100 30 160 0s100-20 160 10"/><path d="M-10 160c60-30 100 30 160 0s100-20 160 10"/><path d="M-10 190c60-30 100 30 160 0s100-20 160 10"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="The gel colour wall, updated each season" style="--ratio:3/4">
+        <svg class="media__art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A grid of rounded nail swatches in rose, clay, sage, cream and cocoa tones">
+          <rect width="300" height="400" fill="#ece3d5"/>
+          <g>
+            <rect x="34" y="36" width="52" height="84" rx="26" fill="#e8cfc6"/><rect x="124" y="36" width="52" height="84" rx="26" fill="#b8745a"/><rect x="214" y="36" width="52" height="84" rx="26" fill="#8a9a82"/>
+            <rect x="34" y="150" width="52" height="84" rx="26" fill="#4d5d4a"/><rect x="124" y="150" width="52" height="84" rx="26" fill="#f6f0e8"/><rect x="214" y="150" width="52" height="84" rx="26" fill="#2b211d"/>
+            <rect x="34" y="264" width="52" height="84" rx="26" fill="#c98e6c"/><rect x="124" y="264" width="52" height="84" rx="26" fill="#d9c9b4"/><rect x="214" y="264" width="52" height="84" rx="26" fill="#8f523a"/>
+          </g>
+          <g fill="#fff" opacity=".35"><rect x="44" y="46" width="8" height="40" rx="4"/><rect x="134" y="46" width="8" height="40" rx="4"/><rect x="224" y="46" width="8" height="40" rx="4"/><rect x="44" y="160" width="8" height="40" rx="4"/><rect x="134" y="160" width="8" height="40" rx="4"/><rect x="224" y="160" width="8" height="40" rx="4"/><rect x="44" y="274" width="8" height="40" rx="4"/><rect x="134" y="274" width="8" height="40" rx="4"/><rect x="224" y="274" width="8" height="40" rx="4"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="A straight razor, brush and comb at Jonah's station" style="--ratio:1/1">
+        <svg class="media__art" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A straight razor, shaving brush and comb laid on a dark surface">
+          <rect width="300" height="300" fill="#2b211d"/><circle cx="150" cy="150" r="110" fill="#3d302a"/>
+          <path d="M60 210 190 110l14 18L84 232Z" fill="#d9c9b4"/><path d="M190 110l36-26 16 22-28 22Z" fill="#8f523a"/><path d="M60 210 190 110" stroke="#fff" stroke-opacity=".5"/>
+          <rect x="190" y="190" width="14" height="60" rx="5" fill="#8f523a" transform="rotate(30 197 220)"/><ellipse cx="226" cy="178" rx="26" ry="32" fill="#f6f0e8" transform="rotate(30 226 178)"/>
+          <rect x="70" y="84" width="110" height="22" rx="4" fill="#b8745a" transform="rotate(-18 125 95)"/><g stroke="#2b211d" stroke-width="2"><path d="M82 100v8M92 97v8M102 94v8M112 91v8M122 88v8M132 85v8M142 82v8M152 79v8" transform="translate(0 6)"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="Treatment room two, lit for late afternoon" style="--ratio:3/4">
+        <svg class="media__art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dim treatment room with an arched window and three lit candles">
+          <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#2b211d"/></linearGradient><radialGradient id="g6g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9b49b" stop-opacity=".6"/><stop offset="1" stop-color="#e9b49b" stop-opacity="0"/></radialGradient></defs>
+          <rect width="300" height="400" fill="url(#g6)"/>
+          <path d="M80 250V150a70 70 0 0 1 140 0v100Z" fill="#e8cfc6" opacity=".9"/><path d="M150 80v170M80 150h140" stroke="#3a2a22" stroke-width="3"/>
+          <circle cx="150" cy="320" r="90" fill="url(#g6g)"/>
+          <rect y="330" width="300" height="70" fill="#1f1714"/>
+          <g fill="#f6f0e8"><rect x="90" y="300" width="22" height="34" rx="2"/><rect x="140" y="286" width="22" height="48" rx="2"/><rect x="190" y="306" width="22" height="28" rx="2"/></g>
+          <g fill="#e9b49b"><path d="M101 280c-6 8-6 14 0 18 6-4 6-10 0-18Z"/><path d="M151 266c-6 8-6 14 0 18 6-4 6-10 0-18Z"/><path d="M201 286c-6 8-6 14 0 18 6-4 6-10 0-18Z"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="The entrance mirror, hung beside the tea station" style="--ratio:4/3">
+        <svg class="media__art" viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A tall arched mirror reflecting a pale sun, beside a potted plant">
+          <rect width="300" height="225" fill="#ddd0bd"/><rect y="180" width="300" height="45" fill="#c9b79e"/>
+          <path d="M90 190V80a60 60 0 0 1 120 0v110Z" fill="#f6f0e8" stroke="#8f523a" stroke-width="5"/>
+          <circle cx="150" cy="90" r="30" fill="#e8cfc6"/><path d="M104 190c20-40 52-44 92-60v60Z" fill="#8a9a82" opacity=".5"/>
+          <path d="M240 190c-6-20 0-34 20-40 20 6 24 20 20 40Z" fill="#b8745a"/><g fill="#4d5d4a"><use href="#leaf" transform="translate(260 150) rotate(-120) scale(.8)"/><use href="#leaf" transform="translate(262 150) rotate(-60) scale(.8)"/><use href="#leaf" transform="translate(261 148) rotate(-90) scale(.7)"/></g>
+        </svg></button></li>
+      <li class="reveal"><button class="g-item" type="button" data-caption="Rose clay mask, mixed to order" style="--ratio:1/1">
+        <svg class="media__art" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A ceramic bowl of rose clay mask with a wooden spoon and scattered petals">
+          <rect width="300" height="300" fill="#e8cfc6"/><circle cx="150" cy="150" r="130" fill="#f1e0d9"/>
+          <ellipse cx="150" cy="170" rx="86" ry="52" fill="#f6f0e8"/><ellipse cx="150" cy="160" rx="72" ry="38" fill="#c98e6c"/>
+          <path d="M96 160c20-20 40 14 64-6s44 6 52-4" fill="none" stroke="#e6b8a0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="196" y="70" width="10" height="96" rx="5" fill="#8f523a" transform="rotate(32 201 118)"/><ellipse cx="228" cy="64" rx="18" ry="12" fill="#a86a4c" transform="rotate(32 228 64)"/>
+          <g fill="#b8745a" opacity=".85"><use href="#leaf" transform="translate(50 230) rotate(-20) scale(.5)"/><use href="#leaf" transform="translate(232 232) rotate(140) scale(.45)"/><use href="#leaf" transform="translate(70 80) rotate(40) scale(.4)"/></g>
+        </svg></button></li>
+    </ul>
+  </div>
+
+  <!-- Lightbox: native dialog gives us modal behaviour; arrows/Esc/focus trap are handled in script.js -->
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <div class="lightbox__inner">
+      <button class="lightbox__btn lightbox__close" type="button" id="lbClose" aria-label="Close image viewer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button class="lightbox__btn lightbox__prev" type="button" id="lbPrev" aria-label="Previous image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+      <div class="lightbox__stage media" id="lbStage"></div>
+      <button class="lightbox__btn lightbox__next" type="button" id="lbNext" aria-label="Next image"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+      <p class="lightbox__cap" id="lbCap" aria-live="polite"></p>
+    </div>
+  </dialog>
+</section>
+
+<!-- ================= GIFT CARDS ================= -->
+<section class="section gifts" id="gifts" aria-labelledby="gifts-title">
+  <div class="container gifts__grid">
+    <div class="gifts__copy">
+      <h2 class="h2 reveal" id="gifts-title">Give someone <em>an hour</em> that is entirely theirs</h2>
+      <p class="lead reveal">Choose an amount, write a note and watch the card come together. Gift cards arrive by email within minutes, or in a linen envelope by post.</p>
+
+      <!-- Front-end only. To go live, send the form values (script.js, submitGift) to your payment or gift-card provider. -->
+      <form class="form gifts__form reveal" id="giftForm" novalidate>
+        <fieldset class="chips">
+          <legend>Amount</legend>
+          <div class="chips__row" id="giftAmounts" role="radiogroup" aria-label="Gift card amount"></div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="gf-to">Recipient&rsquo;s name</label>
+            <input id="gf-to" type="text" maxlength="28" autocomplete="off" placeholder="Margot" required aria-describedby="gf-to-err">
+            <p class="field__error" id="gf-to-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="gf-from">From</label>
+            <input id="gf-from" type="text" maxlength="28" autocomplete="given-name" placeholder="Theo" required aria-describedby="gf-from-err">
+            <p class="field__error" id="gf-from-err" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="gf-msg">Your message <span class="optional" id="gf-count">0 / 140</span></label>
+          <textarea id="gf-msg" rows="3" maxlength="140" placeholder="For the long week you just had. Go slow."></textarea>
+        </div>
+        <div class="field">
+          <label for="gf-email">Send to (email)</label>
+          <input id="gf-email" type="email" autocomplete="email" placeholder="margot@example.com" required aria-describedby="gf-email-err">
+          <p class="field__error" id="gf-email-err" hidden></p>
+        </div>
+        <button class="btn btn--ink" type="submit">Buy gift card</button>
+        <p class="form-success" id="giftSuccess" role="status" hidden></p>
+      </form>
+    </div>
+
+    <div class="gifts__preview reveal">
+      <div class="gcard" id="giftCard" data-side="front">
+        <div class="gcard__inner">
+          <div class="gcard__face gcard__front">
+            <svg class="gcard__art" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs><linearGradient id="gc-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6b56"/><stop offset="1" stop-color="#3a4838"/></linearGradient></defs>
+              <rect width="400" height="250" fill="url(#gc-bg)"/>
+              <circle cx="330" cy="40" r="110" fill="none" stroke="#e8cfc6" stroke-opacity=".25"/><circle cx="330" cy="40" r="80" fill="none" stroke="#e8cfc6" stroke-opacity=".25"/><circle cx="330" cy="40" r="50" fill="#e8cfc6" fill-opacity=".14"/>
+              <g fill="none" stroke="#e8cfc6" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path d="M-10 250C60 200 100 150 140 110M20 250C80 210 120 170 150 150"/></g>
+              <g fill="#e8cfc6" fill-opacity=".35"><use href="#leaf" transform="translate(60 205) rotate(-50) scale(1)"/><use href="#leaf" transform="translate(100 168) rotate(-60) scale(.9)"/><use href="#leaf" transform="translate(132 128) rotate(-70) scale(.8)"/><use href="#leaf" transform="translate(50 224) rotate(-10) scale(.8)"/></g>
+            </svg>
+            <p class="gcard__brand">Oleander <em>&amp;</em> Oat</p>
+            <p class="gcard__kind">Gift card</p>
+            <p class="gcard__amount" id="gcAmount"></p>
+            <p class="gcard__for">For <span id="gcTo">Margot</span></p>
+          </div>
+          <div class="gcard__face gcard__back">
+            <p class="gcard__msg" id="gcMsg">For the long week you just had. Go slow.</p>
+            <p class="gcard__from">With love, <span id="gcFrom">Theo</span></p>
+            <p class="gcard__code">OO&ndash;GIFT&ndash;2740</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn--line btn--sm gifts__flip" type="button" id="giftFlip" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flip"/></svg><span>Flip card</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container reviews__inner">
+    <h2 class="h2 sr-only" id="reviews-title">What clients say</h2>
+    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Client reviews">
+      <svg class="reviews__mark" viewBox="0 0 80 60" aria-hidden="true" focusable="false"><path d="M0 60V34C0 14 12 2 32 0v10C22 12 18 18 18 26h14v34H0Zm48 0V34c0-20 12-32 32-34v10c-10 2-14 8-14 16h14v34H48Z" fill="currentColor"/></svg>
+      <div class="carousel__viewport" id="carouselViewport" aria-live="off">
+        <figure class="t-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
+          <blockquote><p>I walked in with six years of box-dye regret and walked out with hair I actually want to touch. Odette drew the whole plan on paper before she mixed anything.</p></blockquote>
+          <figcaption><strong>Imogen R.</strong> Balayage client since 2021</figcaption>
+        </figure>
+        <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
+          <blockquote><p>The quietest hour of my month. Mireille works like she has all the time in the world, and the room smells like warm cedar.</p></blockquote>
+          <figcaption><strong>Daniel K.</strong> Monthly Glow member</figcaption>
+        </figure>
+        <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+          <blockquote><p>We booked the Couples Spa Day for our anniversary and did not check a phone once. The lunch tray alone deserves its own review.</p></blockquote>
+          <figcaption><strong>Priya &amp; Marcus</strong> Couples Spa Day</figcaption>
+        </figure>
+        <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
+          <blockquote><p>Best fade in the city and Jonah remembers how my dad likes his towel. I now schedule my trims before I schedule anything else.</p></blockquote>
+          <figcaption><strong>Tomas A.</strong> Barber client</figcaption>
+        </figure>
+        <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
+          <blockquote><p>My bridal party got ready here and every single one of us cried at the mirror. Calm, kind and impossibly well organised.</p></blockquote>
+          <figcaption><strong>Hannah W.</strong> Bridal Ritual</figcaption>
+        </figure>
+      </div>
+      <div class="carousel__controls">
+        <button type="button" class="ctrl" id="tPrev" aria-label="Previous review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+        <button type="button" class="ctrl" id="tToggle" aria-label="Pause automatic rotation" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <button type="button" class="ctrl" id="tNext" aria-label="Next review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        <div class="dots" id="tDots" role="group" aria-label="Choose a review"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section class="section visit" id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <header class="sec-head">
+      <h2 class="h2 reveal" id="visit-title">Come <em>find us</em></h2>
+      <p class="lead reveal">Two minutes from the river, behind the green door with the brass handle. Street parking is free after 5 pm and on Sundays.</p>
+    </header>
+
+    <div class="visit__grid">
+      <div class="visit__info reveal">
+        <p class="visit__status" role="status"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Checking hours&hellip;</span></p>
+        <table class="hours" id="hoursTable">
+          <caption class="sr-only">Opening hours</caption>
+          <tbody>
+            <tr data-day="1" data-open="" data-close=""><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-day="2" data-open="09:00" data-close="19:00"><th scope="row">Tuesday</th><td>9 am &ndash; 7 pm</td></tr>
+            <tr data-day="3" data-open="09:00" data-close="19:00"><th scope="row">Wednesday</th><td>9 am &ndash; 7 pm</td></tr>
+            <tr data-day="4" data-open="09:00" data-close="20:00"><th scope="row">Thursday</th><td>9 am &ndash; 8 pm</td></tr>
+            <tr data-day="5" data-open="09:00" data-close="19:00"><th scope="row">Friday</th><td>9 am &ndash; 7 pm</td></tr>
+            <tr data-day="6" data-open="09:00" data-close="17:00"><th scope="row">Saturday</th><td>9 am &ndash; 5 pm</td></tr>
+            <tr data-day="0" data-open="10:00" data-close="16:00"><th scope="row">Sunday</th><td>10 am &ndash; 4 pm</td></tr>
+          </tbody>
+        </table>
+        <address class="contact">
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>48 Linden Row<br>Asheville, NC 28801</span></p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+18285550142">(828) 555-0142</a></p>
+          <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hello@oleanderandoat.example">hello@oleanderandoat.example</a></p>
+        </address>
+        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=48+Linden+Row+Asheville+NC" target="_blank" rel="noopener">Get directions</a>
+      </div>
+
+      <div class="visit__map reveal">
+        <div class="media map">
+          <svg class="media__art" viewBox="0 0 560 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised map showing Oleander and Oat on Linden Row, one block from the river and the park">
+            <rect width="560" height="520" fill="#ece3d5"/>
+            <path d="M-10 420C90 380 150 330 260 340s200 60 320 10V540H-10Z" fill="#b9c6b1" opacity=".85"/>
+            <path d="M-10 436C90 396 150 346 260 356s200 60 320 10" fill="none" stroke="#f6f0e8" stroke-width="3" opacity=".8"/>
+            <rect x="330" y="40" width="190" height="130" rx="64" fill="#cbd6c0"/>
+            <g fill="#8a9a82"><circle cx="370" cy="90" r="10"/><circle cx="404" cy="110" r="12"/><circle cx="450" cy="80" r="10"/><circle cx="480" cy="116" r="9"/><circle cx="430" cy="140" r="8"/></g>
+            <g stroke="#f6f0e8" stroke-width="16" stroke-linecap="round" fill="none"><path d="M0 200H560"/><path d="M0 300H400"/><path d="M110 0V330"/><path d="M280 0V330"/><path d="M450 200V330"/></g>
+            <g stroke="#ddd0bd" stroke-width="3" fill="none" stroke-dasharray="6 8"><path d="M0 200H560"/><path d="M280 0V330"/></g>
+            <g fill="#ddd0bd"><rect x="136" y="224" width="120" height="52" rx="6"/><rect x="306" y="224" width="120" height="52" rx="6"/><rect x="136" y="40" width="120" height="130" rx="6"/><rect x="20" y="224" width="70" height="52" rx="6"/><rect x="20" y="40" width="70" height="130" rx="6"/></g>
+            <g fill="#e8cfc6"><rect x="306" y="224" width="120" height="52" rx="6"/></g>
+            <g font-family="Jost, sans-serif" font-size="12" fill="#5c4d46" letter-spacing="1.5"><text x="150" y="194">LINDEN ROW</text><text x="350" y="380" opacity=".9" fill="#4d5d4a">FRENCH BROAD</text><text x="356" y="190" fill="#4d5d4a">GARDEN PARK</text></g>
+            <g class="map__pin" transform="translate(366 250)">
+              <circle class="map__pulse" r="14" fill="#b8745a" opacity=".35"/>
+              <path d="M0 6C-22-14-26-34-26-44a26 26 0 0 1 52 0C26-34 22-14 0 6Z" transform="translate(0 -4)" fill="#4d5d4a"/>
+              <path d="M0-24C-8-28-9-38 0-46c9 8 8 18 0 22Z" fill="#f6f0e8"/>
+            </g>
+            <g transform="translate(60 460)" fill="none" stroke="#4d5d4a" stroke-width="1.2"><circle r="22"/><path d="M0-14 5 0 0 14-5 0Z" fill="#4d5d4a"/><text x="-4" y="-28" font-family="Jost, sans-serif" font-size="11" fill="#4d5d4a" stroke="none">N</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq" id="faq">
+      <h3 class="h3 faq__title reveal">Good to know</h3>
+      <div class="faq__list reveal">
+        <div class="faq__item">
+          <h4 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span>What is your cancellation policy?</span><span class="faq__icon" aria-hidden="true"></span></button></h4>
+          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Change or cancel free of charge up to 24 hours before your appointment, online or by phone. Later changes may carry a 50% fee, and no-shows are charged in full. Illness and emergencies are always handled kindly.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h4 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>What should I expect on my first visit?</span><span class="faq__icon" aria-hidden="true"></span></button></h4>
+          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Arrive ten minutes early for a warm drink and a short consultation form. Your stylist will talk through what you want, what is realistic and how long it will take, and agree the price before starting. Bring photos if you have them.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h4 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>Which products do you use and sell?</span><span class="faq__icon" aria-hidden="true"></span></button></h4>
+          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>We use ammonia-free colour and vegan, cruelty-free skincare from small independent makers. Everything we use is available at the front desk, and our refill station lets you top up shampoo and body oil in your own bottle.</p></div></div>
+        </div>
+        <div class="faq__item">
+          <h4 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>Is the salon accessible?</span><span class="faq__icon" aria-hidden="true"></span></button></h4>
+          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. The entrance is step-free, treatment room one is on the ground floor and we have an accessible restroom. Let us know in your booking notes about anything that would make your visit easier.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="section news" aria-labelledby="news-title">
+  <div class="container news__inner">
+    <div>
+      <h2 class="h2 reveal" id="news-title">Slow letters, <em>twice a month</em></h2>
+      <p class="lead reveal">Seasonal rituals, new treatments and first access to Sunday appointments. No noise.</p>
+    </div>
+    <!-- Front-end only. To go live, POST the email address to your mailing-list provider. -->
+    <form class="news__form reveal" id="newsForm" novalidate>
+      <label for="news-email">Email address</label>
+      <div class="news__row">
+        <input id="news-email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="news-msg">
+        <button class="btn btn--ink" type="submit">Subscribe</button>
+      </div>
+      <p class="news__msg" id="news-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Oleander &amp; Oat, back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M20 30C12 26 11 16 20 8c9 8 8 18 0 22Z" fill="currentColor"/><path d="M20 30V17" stroke="var(--ink)" stroke-width="1.2" fill="none"/></svg>
+        <span class="brand__name">Oleander <em>&amp;</em> Oat</span>
+      </a>
+      <p>A quiet room for looking after yourself. Hair, skin, nails, body and barbering in Asheville since 2014.</p>
+    </div>
+    <nav class="footer__col" aria-label="Footer">
+      <h2>Explore</h2>
+      <ul><li><a href="#services">Menu</a></li><li><a href="#rituals">Rituals</a></li><li><a href="#team">Team</a></li><li><a href="#booking">Book online</a></li><li><a href="#gifts">Gift cards</a></li></ul>
+    </nav>
+    <div class="footer__col">
+      <h2>Visit</h2>
+      <p>48 Linden Row<br>Asheville, NC 28801<br><a href="tel:+18285550142">(828) 555-0142</a></p>
+      <p>Tue&ndash;Fri 9&ndash;7 (Thu to 8)<br>Sat 9&ndash;5 &middot; Sun 10&ndash;4</p>
+    </div>
+    <div class="footer__col">
+      <h2>Follow</h2>
+      <a class="social" href="#" aria-label="Oleander and Oat on Instagram"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg></a>
+    </div>
+  </div>
+  <div class="container footer__legal">
+    <p>&copy; <span id="year">2026</span> Oleander &amp; Oat. All rights reserved.</p>
+    <p><a href="#">Privacy</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Accessibility</a></p>
+  </div>
+</footer>
+
+<!-- Mobile sticky booking bar -->
+<div class="dock" id="dock">
+  <a class="dock__btn" href="#booking">
+    <span>Book now</span>
+    <span class="dock__meta"><span class="count-badge" data-basket-count>0</span><span class="dock__total" data-basket-total></span></span>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="glow" id="cursorGlow" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
