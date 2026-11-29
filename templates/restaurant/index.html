@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashgrove | Wood-Fire Kitchen &amp; Bar in Millbrook</title>
+  <meta name="description" content="Ashgrove is a thirty-seat wood-fire kitchen on Cooper's Lane. Live oak, apple and hickory, a seasonal menu, a seven-course chef's tasting and two private rooms. Reserve a table online.">
+  <meta name="theme-color" content="#12100e">
+
+  <!-- Open Graph basics (add og:image with a real 1200x630 photo for client sites) -->
+  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:title" content="Ashgrove | Wood-Fire Kitchen &amp; Bar">
+  <meta property="og:description" content="Cooked over live oak, served by candlelight. Seasonal wood-fire cooking on Cooper's Lane, Millbrook.">
+  <meta property="og:site_name" content="Ashgrove">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312100e'/%3E%3Cpath d='M32 9c3 10 17 15 17 31a17 17 0 0 1-34 0c0-6 3-10 6-13 .5 4 2.500 7 6 8.500-1.500-11 0-17 5-26.500Z' fill='%23c9a45c'/%3E%3Cpath d='M32 33c1.500 5 7 7 7 13a7 7 0 0 1-14 0c0-4 2-6 4-8 0 2 1 3 2.500 3.500-.5-3.500 0-5.500.5-8.500Z' fill='%2312100e'/%3E%3C/svg%3E">
+
+  <!-- Fonts: display serif (Cormorant Garamond) + letterspaced sans (Jost). Swap here and in --f-display / --f-ui -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Gate hidden-until-reveal styles behind JS so nothing is stranded invisible if scripts fail -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Restaurant structured data. Keep in sync with CONFIG in script.js -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Ashgrove",
+    "description": "Wood-fire kitchen and bar serving seasonal, live-oak cooked dishes, a seven-course chef's tasting and private dining.",
+    "servesCuisine": ["Modern wood-fire", "Contemporary American"],
+    "priceRange": "$$$",
+    "telephone": "+1-555-014-2209",
+    "email": "hello@ashgrove.example",
+    "url": "https://ashgrove.example/",
+    "acceptsReservations": "True",
+    "hasMenu": "https://ashgrove.example/#menu",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "48 Cooper's Lane",
+      "addressLocality": "Millbrook",
+      "addressRegion": "NY",
+      "postalCode": "12999",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "17:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "17:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "16:30", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "16:00", "closes": "21:00" }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- DEMO-ONLY: remove for client sites -->
+  <a class="demo-chip" href="../../projects.html#web" data-layer-bg>&larr; Back to portfolio</a>
+  <!-- /DEMO-ONLY -->
+
+  <!-- Atmosphere: film grain + vignette (pure CSS/SVG, no images) -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SVG SPRITE: icons, plated-dish illustrations, ambience scenes.
+       Every image slot on the page <use>s one of these symbols.
+       ========================================================= -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2017"/><stop offset="1" stop-color="#130d09"/></linearGradient>
+      <pattern id="p-wood" width="160" height="44" patternUnits="userSpaceOnUse"><path d="M0 8c30-6 50 6 80 0s50-6 80 0M0 24c30 6 50-6 80 0s50 6 80 0M0 38c30-5 50 5 80 0s50-5 80 0" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.2"/></pattern>
+      <radialGradient id="g-plate" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#4d433b"/><stop offset=".6" stop-color="#2b2521"/><stop offset="1" stop-color="#15110f"/></radialGradient>
+      <radialGradient id="g-vig" cx=".5" cy=".5" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+      <radialGradient id="g-ember" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".85"/><stop offset=".45" stop-color="#e8692a" stop-opacity=".35"/><stop offset="1" stop-color="#e8692a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd28a" stop-opacity=".9"/><stop offset=".35" stop-color="#f0a04a" stop-opacity=".3"/><stop offset="1" stop-color="#f0a04a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9c2a17"/><stop offset=".4" stop-color="#e8692a"/><stop offset=".78" stop-color="#f7b74f"/><stop offset="1" stop-color="#fff0c0"/></linearGradient>
+      <linearGradient id="g-marrow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c675"/><stop offset="1" stop-color="#c58733"/></linearGradient>
+      <linearGradient id="g-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1410"/><stop offset="1" stop-color="#0a0706"/></linearGradient>
+      <linearGradient id="g-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd28a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd28a" stop-opacity="0"/></linearGradient>
+      <filter id="f-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="f-blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="f-blur-l" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+
+      <!-- Reusable pieces -->
+      <g id="tbl"><rect width="400" height="400" fill="url(#g-wood)"/><rect width="400" height="400" fill="url(#p-wood)"/><rect width="400" height="400" fill="url(#g-vig)"/></g>
+      <g id="plate">
+        <ellipse cx="6" cy="12" rx="164" ry="160" fill="#000" opacity=".55" filter="url(#f-blur)"/>
+        <circle r="160" fill="url(#g-plate)"/>
+        <circle r="160" fill="none" stroke="#c9a45c" stroke-opacity=".55" stroke-width="1.5"/>
+        <circle r="148" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
+        <circle r="108" fill="#000" fill-opacity=".18"/>
+        <circle r="108" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+        <path d="M-122-72A142 142 0 0 1-30-138" stroke="#fff" stroke-opacity=".13" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <path id="flame-shape" d="M0 0C-38-6-52-44-34-84C-26-104-8-118-2-150C16-120 22-104 30-84C48-46 38-6 0 0Z"/>
+      <g id="slice"><ellipse rx="44" ry="28" fill="#6a3516"/><ellipse rx="41" ry="25" fill="#e8d3a2"/><ellipse rx="37" ry="21" fill="#8a2c33"/><ellipse rx="26" ry="13" fill="#b4474a"/><ellipse cx="-8" cy="-6" rx="12" ry="4" fill="#e08a86" opacity=".5"/></g>
+      <g id="seat">
+        <rect x="-22" y="-62" width="44" height="26" rx="8" fill="#2a1d15" stroke="#c9a45c" stroke-opacity=".25"/>
+        <circle r="20" fill="#3a302a" stroke="#c9a45c" stroke-opacity=".5"/><circle r="12" fill="#1b1613"/>
+        <circle cx="30" cy="-6" r="5" fill="#6e1620" stroke="#f3ead8" stroke-opacity=".5"/>
+      </g>
+    </defs>
+
+    <!-- ICONS (24px grid, stroke inherits from .icon) -->
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.500c1 4.500 6 6.500 6 12a6 6 0 0 1-12 0c0-2.200 1-3.800 2.200-5 .2 1.600 1 2.600 2 3.200-.6-4.200.2-6.500 1.800-10.200Z"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.500S4 15.300 4 9.600A4.600 4.600 0 0 1 12 6.500a4.600 4.600 0 0 1 8 3.100c0 5.700-8 10.900-8 10.900Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.800" cy="7.200" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.500 21v-7.500H17l.5-3h-3V8.600c0-.9.400-1.600 1.700-1.600H17.600V4.300A18 18 0 0 0 15.200 4C13 4 11.500 5.300 11.500 7.800v2.700H9v3h2.500V21"/></symbol>
+
+    <!-- DISH ILLUSTRATIONS (400x400, overhead plating on dark oak) -->
+    <symbol id="dish-marrow" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <use href="#plate" transform="translate(200 200) scale(.93)"/>
+      <g transform="translate(130 268) rotate(-14)"><rect x="-60" y="-35" width="120" height="70" rx="17" fill="#7e4c20"/><rect x="-54" y="-30" width="108" height="60" rx="14" fill="#d29a4c"/><path d="M-42-10q21-13 42-4t42-6" fill="none" stroke="#a96a2c" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="-36" cy="14" r="3" fill="#4a2a10"/><circle cx="26" cy="-12" r="2.400" fill="#4a2a10"/><circle cx="42" cy="12" r="3.200" fill="#4a2a10"/></g>
+      <g transform="translate(272 288) rotate(12)"><rect x="-56" y="-33" width="112" height="66" rx="16" fill="#7e4c20"/><rect x="-50" y="-28" width="100" height="56" rx="13" fill="#c98d40"/><circle cx="-24" cy="10" r="3" fill="#4a2a10"/><circle cx="30" cy="-8" r="2.600" fill="#4a2a10"/></g>
+      <g transform="translate(196 152) rotate(-16)"><ellipse rx="100" ry="31" fill="#e8dbbf"/><ellipse rx="100" ry="31" fill="none" stroke="#a89774" stroke-width="2"/><ellipse rx="87" ry="20" fill="url(#g-marrow)"/><ellipse cx="-16" cy="-7" rx="54" ry="5" fill="#fff3cf" opacity=".55"/></g>
+      <g transform="translate(206 218) rotate(-8)"><ellipse rx="92" ry="29" fill="#e2d4b6"/><ellipse rx="92" ry="29" fill="none" stroke="#a89774" stroke-width="2"/><ellipse rx="80" ry="18" fill="url(#g-marrow)"/><ellipse cx="-12" cy="-6" rx="48" ry="4.500" fill="#fff3cf" opacity=".5"/></g>
+      <g fill="#7fa14f"><ellipse cx="150" cy="145" rx="10" ry="4" transform="rotate(30 150 145)"/><ellipse cx="172" cy="138" rx="9" ry="3.600" transform="rotate(-20 172 138)"/><ellipse cx="206" cy="146" rx="10" ry="4" transform="rotate(50 206 146)"/><ellipse cx="236" cy="140" rx="9" ry="3.800" transform="rotate(-40 236 140)"/><ellipse cx="190" cy="212" rx="10" ry="4" transform="rotate(10 190 212)"/><ellipse cx="224" cy="222" rx="9" ry="3.600" transform="rotate(-30 224 222)"/><ellipse cx="160" cy="224" rx="9" ry="3.600" transform="rotate(60 160 224)"/></g>
+      <g fill="#a3c66a"><ellipse cx="164" cy="151" rx="6" ry="2.600" transform="rotate(-50 164 151)"/><ellipse cx="220" cy="150" rx="6" ry="2.600" transform="rotate(25 220 150)"/><ellipse cx="204" cy="226" rx="6" ry="2.600" transform="rotate(-10 204 226)"/></g>
+      <g fill="#fff8e6" opacity=".9"><circle cx="146" cy="170" r="1.800"/><circle cx="188" cy="168" r="1.600"/><circle cx="240" cy="166" r="1.800"/><circle cx="170" cy="234" r="1.600"/><circle cx="226" cy="236" r="1.800"/><circle cx="120" cy="250" r="1.600"/><circle cx="292" cy="270" r="1.800"/></g>
+    </symbol>
+
+    <symbol id="dish-cauli" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <use href="#plate" transform="translate(200 200) scale(.93)"/>
+      <path d="M72 238C100 168 190 130 270 150S350 232 322 276C270 318 150 330 96 290C80 278 70 258 72 238Z" fill="#e9dcc0" opacity=".92"/>
+      <path d="M92 246C130 190 200 170 262 186" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 296C150 330 270 322 322 270" fill="none" stroke="#6d8d3f" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+      <circle cx="200" cy="198" r="70" fill="#b9843f"/>
+      <g fill="#e6c48a" stroke="#a8702f" stroke-width="2"><circle cx="160" cy="180" r="24"/><circle cx="200" cy="158" r="26"/><circle cx="242" cy="178" r="24"/><circle cx="150" cy="222" r="22"/><circle cx="198" cy="206" r="28"/><circle cx="248" cy="222" r="22"/><circle cx="176" cy="244" r="20"/><circle cx="224" cy="248" r="20"/></g>
+      <g fill="#4a2b12" opacity=".85"><circle cx="150" cy="170" r="5"/><circle cx="190" cy="148" r="6"/><circle cx="236" cy="168" r="5"/><circle cx="140" cy="216" r="4.500"/><circle cx="210" cy="198" r="6"/><circle cx="258" cy="216" r="4.500"/><circle cx="168" cy="238" r="4"/><circle cx="232" cy="242" r="4.500"/><circle cx="178" cy="196" r="4"/></g>
+      <g fill="#f4dcae" opacity=".7"><circle cx="170" cy="164" r="7"/><circle cx="214" cy="146" r="7"/><circle cx="256" cy="190" r="6"/><circle cx="162" cy="208" r="6"/></g>
+      <g fill="#a3202e"><circle cx="104" cy="250" r="5"/><circle cx="118" cy="268" r="4.500"/><circle cx="136" cy="282" r="5"/><circle cx="300" cy="250" r="5"/><circle cx="288" cy="274" r="4.500"/><circle cx="310" cy="228" r="4.500"/><circle cx="266" cy="290" r="5"/><circle cx="162" cy="296" r="4.500"/></g>
+      <g fill="#6f9a45"><ellipse cx="214" cy="126" rx="10" ry="4" transform="rotate(-30 214 126)"/><ellipse cx="144" cy="268" rx="9" ry="3.600" transform="rotate(20 144 268)"/><ellipse cx="320" cy="256" rx="9" ry="3.600" transform="rotate(-50 320 256)"/></g>
+    </symbol>
+
+    <symbol id="dish-duck" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <use href="#plate" transform="translate(200 200) scale(.95)"/>
+      <path d="M66 258C118 214 170 304 232 264S322 238 338 202C320 292 250 334 190 316S88 304 66 258Z" fill="#6e1620" opacity=".92"/>
+      <path d="M82 260C130 228 176 294 234 260" fill="none" stroke="#b03442" stroke-width="3" opacity=".6"/>
+      <use href="#slice" transform="translate(116 196) rotate(-30)"/>
+      <use href="#slice" transform="translate(162 164) rotate(-15)"/>
+      <use href="#slice" transform="translate(214 154)"/>
+      <use href="#slice" transform="translate(266 164) rotate(15)"/>
+      <use href="#slice" transform="translate(308 198) rotate(30)"/>
+      <g fill="#7a0f1d"><circle cx="150" cy="276" r="11"/><circle cx="180" cy="292" r="10"/><circle cx="254" cy="286" r="11"/></g>
+      <g fill="#fff" opacity=".4"><circle cx="146" cy="272" r="3"/><circle cx="176" cy="288" r="2.800"/><circle cx="250" cy="282" r="3"/></g>
+      <g stroke="#4f6a2a" stroke-width="2" fill="none"><path d="M150 266q-6-14-14-18M180 282q-4-14-10-20M254 276q6-14 14-16"/></g>
+      <g transform="translate(316 258)"><circle r="19" fill="#2e1c12"/><circle r="14" fill="none" stroke="#a0693a" stroke-width="2"/><circle r="8" fill="none" stroke="#a0693a" stroke-width="2"/><circle r="3" fill="#a0693a"/></g>
+      <g stroke="#8fb461" stroke-width="2.200" stroke-linecap="round"><path d="M96 232l-18-10M100 224l-14-18M92 240l-22-4"/><path d="M226 112l6-16M236 114l14-12M218 112l-4-16"/></g>
+    </symbol>
+
+    <symbol id="dish-ribeye" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <ellipse cx="206" cy="212" rx="176" ry="132" fill="#000" opacity=".5" filter="url(#f-blur)"/>
+      <rect x="28" y="72" width="344" height="256" rx="30" fill="#4f3522" stroke="#c9a45c" stroke-opacity=".45" stroke-width="1.500"/>
+      <rect x="28" y="72" width="344" height="256" rx="30" fill="url(#p-wood)"/>
+      <clipPath id="cp-steak"><path d="M82 214C74 160 134 118 204 120S328 146 326 206C324 262 262 296 196 292S88 266 82 214Z"/></clipPath>
+      <path d="M82 214C74 160 134 118 204 120S328 146 326 206C324 262 262 296 196 292S88 266 82 214Z" fill="#6b2d18"/>
+      <g clip-path="url(#cp-steak)">
+        <rect x="60" y="110" width="290" height="200" fill="#8a3b1f" opacity=".55"/>
+        <g stroke="#1c0b06" stroke-width="12" stroke-linecap="round" opacity=".85"><path d="M96 280L176 130"/><path d="M146 296L236 126"/><path d="M196 300L296 128"/><path d="M246 300L330 150"/></g>
+        <path d="M70 214C70 150 140 112 204 114S332 140 330 206" fill="none" stroke="#2a110a" stroke-width="16"/>
+      </g>
+      <path d="M84 214C76 162 134 120 204 122S326 148 324 206" fill="none" stroke="#d9835a" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(236 176) rotate(-10)"><rect x="-26" y="-16" width="52" height="32" rx="8" fill="#f1d97c"/><rect x="-26" y="-16" width="52" height="14" rx="7" fill="#fff3b0" opacity=".6"/><g fill="#5f8a3a"><circle cx="-12" cy="2" r="2.200"/><circle cx="2" cy="-4" r="2"/><circle cx="14" cy="4" r="2.200"/><circle cx="-2" cy="8" r="1.800"/></g></g>
+      <g stroke="#4f6a2a" stroke-width="2.400" stroke-linecap="round"><path d="M64 300C130 320 230 330 330 300"/></g>
+      <g stroke="#6f9a45" stroke-width="2" stroke-linecap="round"><path d="M100 312l-6-12M120 316l-4-14M140 320l-3-13M160 322l-1-14M180 324l1-14M200 325l3-14M220 325l4-14M240 324l5-13M260 322l6-13M280 318l7-12M300 312l8-11"/></g>
+      <g transform="translate(98 150)"><circle r="19" fill="#2b1a10"/><circle r="14" fill="none" stroke="#7a5230" stroke-width="2"/><circle r="8" fill="none" stroke="#7a5230" stroke-width="2"/><circle r="2.500" fill="#7a5230"/></g>
+      <g fill="#ff9a4a"><circle cx="318" cy="112" r="2.200"/><circle cx="332" cy="128" r="1.600"/><circle cx="60" cy="108" r="1.800"/></g>
+    </symbol>
+
+    <symbol id="dish-fish" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <ellipse cx="206" cy="212" rx="186" ry="126" fill="#000" opacity=".5" filter="url(#f-blur)"/>
+      <ellipse cx="200" cy="200" rx="184" ry="120" fill="url(#g-plate)" stroke="#c9a45c" stroke-opacity=".55" stroke-width="1.500"/>
+      <ellipse cx="200" cy="200" rx="166" ry="104" fill="#000" fill-opacity=".2"/>
+      <path d="M72 200C112 150 222 140 294 190L346 152L334 200L346 250L294 210C222 262 112 252 72 200Z" fill="#aeb0a6"/>
+      <path d="M72 200C112 160 222 156 294 192" fill="none" stroke="#e9ebe2" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+      <path d="M90 214C130 244 224 248 292 208" fill="none" stroke="#6b6a62" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#2a251f" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M140 168l16 56M170 164l16 60M200 164l16 58M230 168l15 54M258 176l12 44"/></g>
+      <g stroke="#e9d9a8" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M146 172l12 44M176 168l12 48M206 168l12 46M236 172l11 42"/></g>
+      <circle cx="104" cy="192" r="8" fill="#15110f"/><circle cx="102" cy="190" r="2.600" fill="#fff" opacity=".8"/>
+      <path d="M326 168L346 152L334 200L346 250L326 232" fill="#8f9189" opacity=".6"/>
+      <g transform="translate(86 276)"><circle r="30" fill="#d9a92a"/><circle r="24" fill="#f1d36a"/><g stroke="#d9a92a" stroke-width="2"><path d="M0-24v48M-24 0h48M-17-17l34 34M17-17l-34 34"/></g><path d="M-22 14a30 30 0 0 0 44-18" fill="none" stroke="#2a1a0c" stroke-width="5" opacity=".7"/></g>
+      <g transform="translate(318 124) rotate(30)"><circle r="26" fill="#d9a92a"/><circle r="20" fill="#f1d36a"/><g stroke="#d9a92a" stroke-width="2"><path d="M0-20v40M-20 0h40M-14-14l28 28M14-14l-28 28"/></g></g>
+      <g fill="#6f9a45"><ellipse cx="190" cy="132" rx="11" ry="4" transform="rotate(20 190 132)"/><ellipse cx="214" cy="128" rx="10" ry="4" transform="rotate(-30 214 128)"/><ellipse cx="250" cy="266" rx="11" ry="4" transform="rotate(-10 250 266)"/><ellipse cx="274" cy="262" rx="10" ry="4" transform="rotate(30 274 262)"/><ellipse cx="160" cy="270" rx="10" ry="4" transform="rotate(10 160 270)"/></g>
+      <g fill="#e8b04a" opacity=".55"><circle cx="130" cy="256" r="6"/><circle cx="300" cy="246" r="7"/><circle cx="140" cy="128" r="5"/><circle cx="282" cy="140" r="5"/></g>
+    </symbol>
+
+    <symbol id="dish-tart" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <use href="#plate" transform="translate(200 200) scale(.93)"/>
+      <circle cx="196" cy="196" r="98" fill="none" stroke="#9a5f24" stroke-width="18" stroke-dasharray="7 4"/>
+      <circle cx="196" cy="196" r="98" fill="none" stroke="#d29a4c" stroke-width="5" stroke-opacity=".7"/>
+      <circle cx="196" cy="196" r="86" fill="#5c2d10"/>
+      <circle cx="196" cy="196" r="80" fill="#8a4a16"/>
+      <g fill="#3a1a08" opacity=".7"><ellipse cx="160" cy="170" rx="26" ry="18"/><ellipse cx="236" cy="214" rx="30" ry="20"/><ellipse cx="206" cy="150" rx="18" ry="10"/><ellipse cx="170" cy="240" rx="20" ry="12"/></g>
+      <g fill="#c9822c" opacity=".6"><ellipse cx="214" cy="178" rx="24" ry="14"/><ellipse cx="150" cy="212" rx="18" ry="11"/></g>
+      <path d="M118 196C118 150 170 126 214 140S280 186 262 226S190 276 150 252" fill="none" stroke="#f0b84a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M140 196C140 166 176 150 206 160S250 190 238 214S196 248 172 232" fill="none" stroke="#f0b84a" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M160 196C160 180 180 174 196 182" fill="none" stroke="#fff1b8" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="288" cy="268" rx="36" ry="24" fill="#2b1c12" opacity=".6" filter="url(#f-blur-s)"/>
+      <path d="M254 268C252 246 280 238 300 244S330 262 318 280S262 290 254 268Z" fill="#f4ead3"/>
+      <path d="M262 262C270 250 292 248 306 254" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g stroke="#6f9a45" stroke-width="2" stroke-linecap="round"><path d="M286 246l-4-14M292 244l2-14M298 246l8-12"/></g>
+      <g fill="#e6c9f0" opacity=".9"><circle cx="282" cy="230" r="2.400"/><circle cx="294" cy="228" r="2.400"/><circle cx="306" cy="232" r="2.400"/></g>
+      <g fill="#f7d77a"><path d="M130 130l7 3-3 7-7-3z"/><path d="M256 120l6 2-2 6-6-2z"/><path d="M110 270l6 2-2 6-6-2z"/></g>
+    </symbol>
+
+    <symbol id="dish-cocktail" viewBox="0 0 400 400">
+      <use href="#tbl"/>
+      <ellipse cx="206" cy="212" rx="130" ry="128" fill="#000" opacity=".55" filter="url(#f-blur)"/>
+      <circle cx="200" cy="200" r="122" fill="#f3ead8" fill-opacity=".07" stroke="#f3ead8" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="200" cy="200" r="104" fill="#3a1408"/>
+      <circle cx="200" cy="200" r="100" fill="#a5421a"/>
+      <circle cx="196" cy="196" r="84" fill="#c9622a" opacity=".85"/>
+      <circle cx="190" cy="190" r="56" fill="#e8892f" opacity=".6"/>
+      <path d="M96 168A108 108 0 0 1 176 104" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M302 234A108 108 0 0 1 244 296" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(214 214)"><circle r="44" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M-26-20A34 34 0 0 1 4-34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>
+      <path d="M118 236C110 190 150 150 202 152S280 190 270 234C262 214 238 186 202 186S128 206 118 236Z" fill="#f0a63a" stroke="#c97a1a" stroke-width="2"/>
+      <g stroke="#6b7a3a" stroke-width="3" stroke-linecap="round"><path d="M284 112L330 78"/><path d="M296 104l-4-18M306 96l2-18M316 88l10-14M306 100l18-4M296 110l16 2"/></g>
+      <circle cx="284" cy="112" r="14" fill="url(#g-ember)"/><circle cx="284" cy="112" r="3.500" fill="#ffd28a"/>
+      <path d="M284 96c-8-12 6-16-2-30" fill="none" stroke="#f3ead8" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- AMBIENCE SCENES -->
+    <symbol id="scene-hearth" viewBox="0 0 400 500">
+      <rect width="400" height="500" fill="#0c0807"/>
+      <circle cx="200" cy="380" r="270" fill="url(#g-ember)"/>
+      <path d="M30 500V210A170 170 0 0 1 370 210V500Z" fill="#2a2018"/>
+      <g stroke="#0c0807" stroke-width="3" stroke-opacity=".7" fill="none"><path d="M30 250h340M30 300h340M30 350h340M30 400h340M30 450h340"/><path d="M80 210v40M150 190v60M230 190v60M310 210v40M60 250v50M120 250v50M180 250v50M240 250v50M300 250v50M350 250v50M90 300v50M150 300v50M210 300v50M270 300v50M330 300v50M60 350v50M120 350v50M180 350v50M240 350v50M300 350v50M350 350v50M90 400v50M150 400v50M210 400v50M270 400v50M330 400v50"/></g>
+      <path d="M80 500V240A120 120 0 0 1 320 240V500Z" fill="#0a0605"/>
+      <path d="M80 500V240A120 120 0 0 1 320 240V500Z" fill="url(#g-ember)" opacity=".7"/>
+      <path d="M80 500V240A120 120 0 0 1 320 240V500Z" fill="none" stroke="#c9a45c" stroke-opacity=".5"/>
+      <g transform="translate(200 470)">
+        <use href="#flame-shape" fill="url(#g-flame)" transform="scale(1.050)"/>
+        <use href="#flame-shape" fill="url(#g-flame)" transform="translate(-60 6) scale(.62)"/>
+        <use href="#flame-shape" fill="url(#g-flame)" transform="translate(62 6) scale(.7)"/>
+        <use href="#flame-shape" fill="#ffd37a" transform="translate(0 0) scale(.55)"/>
+        <use href="#flame-shape" fill="#fff3c9" transform="scale(.28)"/>
+      </g>
+      <rect x="96" y="466" width="210" height="26" rx="13" fill="#2a170d" transform="rotate(-4 200 480)"/>
+      <rect x="110" y="476" width="190" height="24" rx="12" fill="#3a2010" transform="rotate(5 200 488)"/>
+      <path d="M130 474q30 -6 60 0M210 482q30 4 70-2" stroke="#ff9a4a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+      <g stroke="#0c0807" stroke-width="3" fill="none"><path d="M300 90v70"/></g>
+      <path d="M268 160h64l-6 26h-52z" fill="#0c0807" stroke="#c9a45c" stroke-opacity=".5"/>
+      <g fill="#ffb25a"><circle cx="150" cy="300" r="2.400"/><circle cx="238" cy="270" r="2"/><circle cx="196" cy="230" r="1.800"/><circle cx="262" cy="330" r="2.200"/><circle cx="128" cy="360" r="1.800"/></g>
+    </symbol>
+
+    <symbol id="scene-table" viewBox="0 0 500 400">
+      <rect width="500" height="400" fill="url(#g-room)"/>
+      <g filter="url(#f-blur-l)"><circle cx="80" cy="70" r="46" fill="#e8a04a" opacity=".3"/><circle cx="190" cy="40" r="30" fill="#e8a04a" opacity=".25"/><circle cx="400" cy="64" r="52" fill="#e8a04a" opacity=".3"/><circle cx="320" cy="110" r="26" fill="#e8692a" opacity=".25"/><circle cx="450" cy="150" r="30" fill="#e8a04a" opacity=".2"/></g>
+      <rect y="250" width="500" height="150" fill="#2c0f12"/>
+      <rect y="250" width="500" height="3" fill="#c9a45c" opacity=".5"/>
+      <path d="M0 330C120 316 380 316 500 330V400H0Z" fill="#3a1418" opacity=".7"/>
+      <g transform="translate(150 250)"><circle cy="-70" r="70" fill="url(#g-halo)"/><rect x="-9" y="-56" width="18" height="56" fill="#efe3c4"/><rect x="-9" y="-56" width="6" height="56" fill="#fff" opacity=".35"/><use href="#flame-shape" fill="url(#g-flame)" transform="translate(0 -56) scale(.2)"/></g>
+      <g transform="translate(260 262)"><circle cy="-96" r="100" fill="url(#g-halo)"/><rect x="-11" y="-80" width="22" height="80" fill="#efe3c4"/><rect x="-11" y="-80" width="7" height="80" fill="#fff" opacity=".35"/><use href="#flame-shape" fill="url(#g-flame)" transform="translate(0 -80) scale(.26)"/></g>
+      <g transform="translate(356 252)"><circle cy="-50" r="56" fill="url(#g-halo)"/><rect x="-8" y="-40" width="16" height="40" fill="#efe3c4"/><use href="#flame-shape" fill="url(#g-flame)" transform="translate(0 -40) scale(.17)"/></g>
+      <g transform="translate(78 312)"><ellipse cx="0" cy="48" rx="34" ry="8" fill="#000" opacity=".4"/><path d="M-26 0Q-30 36 0 40Q30 36 26 0Z" fill="#f3ead8" fill-opacity=".1" stroke="#f3ead8" stroke-opacity=".6" stroke-width="1.500"/><path d="M-24 14Q-26 34 0 38Q26 34 24 14Z" fill="#6e1620" opacity=".9"/><path d="M0 40V82M-22 84h44" stroke="#f3ead8" stroke-opacity=".6" stroke-width="1.500" fill="none"/></g>
+      <g transform="translate(436 312)"><path d="M-26 0Q-30 36 0 40Q30 36 26 0Z" fill="#f3ead8" fill-opacity=".1" stroke="#f3ead8" stroke-opacity=".6" stroke-width="1.500"/><path d="M-24 14Q-26 34 0 38Q26 34 24 14Z" fill="#6e1620" opacity=".9"/><path d="M0 40V82M-22 84h44" stroke="#f3ead8" stroke-opacity=".6" stroke-width="1.500" fill="none"/></g>
+      <ellipse cx="200" cy="350" rx="90" ry="22" fill="#1b1613" stroke="#c9a45c" stroke-opacity=".5"/><ellipse cx="200" cy="348" rx="60" ry="13" fill="#000" opacity=".3"/>
+      <ellipse cx="320" cy="372" rx="70" ry="16" fill="#1b1613" stroke="#c9a45c" stroke-opacity=".4"/>
+    </symbol>
+
+    <symbol id="scene-cellar" viewBox="0 0 400 500">
+      <defs>
+        <pattern id="p-niche" width="80" height="84" patternUnits="userSpaceOnUse"><rect width="80" height="84" fill="#3a2a1e"/><rect x="6" y="6" width="68" height="72" rx="6" fill="#0b0807"/><circle cx="40" cy="42" r="22" fill="#1f2a22"/><circle cx="40" cy="42" r="22" fill="none" stroke="#c9a45c" stroke-opacity=".35" stroke-width="2"/><circle cx="40" cy="42" r="12" fill="#0f1612"/><ellipse cx="32" cy="34" rx="6" ry="3" fill="#fff" opacity=".18" transform="rotate(-30 32 34)"/></pattern>
+        <linearGradient id="g-cellar-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb25a" stop-opacity=".55"/><stop offset=".6" stop-color="#ffb25a" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+      </defs>
+      <rect width="400" height="500" fill="#0b0807"/>
+      <rect x="20" y="40" width="360" height="420" fill="url(#p-niche)"/>
+      <rect x="20" y="40" width="360" height="420" fill="url(#g-cellar-light)"/>
+      <rect x="10" y="30" width="380" height="20" fill="#2a1a10" stroke="#c9a45c" stroke-opacity=".5"/>
+      <rect x="10" y="450" width="380" height="30" fill="#2a1a10" stroke="#c9a45c" stroke-opacity=".5"/>
+      <g stroke="#c9a45c" stroke-opacity=".6" stroke-width="3" fill="none"><path d="M330 40v410M344 40v410M330 150h14M330 250h14M330 350h14"/></g>
+      <g fill="#ffd28a"><circle cx="60" cy="38" r="3"/><circle cx="200" cy="38" r="3"/><circle cx="340" cy="38" r="3"/></g>
+      <ellipse cx="200" cy="40" rx="200" ry="40" fill="url(#g-halo)" opacity=".5"/>
+    </symbol>
+
+    <symbol id="scene-bar" viewBox="0 0 500 400">
+      <rect width="500" height="400" fill="url(#g-room)"/>
+      <rect x="30" y="120" width="440" height="8" fill="#3a2a1e"/><rect x="30" y="206" width="440" height="8" fill="#3a2a1e"/>
+      <rect x="30" y="126" width="440" height="3" fill="#ffb25a" opacity=".7"/><rect x="30" y="212" width="440" height="3" fill="#ffb25a" opacity=".7"/>
+      <g fill="#1d1511" stroke="#c9a45c" stroke-opacity=".3"><path d="M52 120v-52h12v52zM76 120v-62h14v62zM104 120v-42h10v42zM128 120v-58h12v58zM156 120v-48h14v48zM184 120v-60h12v60zM212 120v-44h12v44zM240 120v-56h14v56zM268 120v-40h10v40zM292 120v-60h12v60zM320 120v-46h14v46zM348 120v-58h12v58zM376 120v-42h10v42zM400 120v-54h14v54zM428 120v-48h12v48z"/></g>
+      <g fill="#241a14" stroke="#c9a45c" stroke-opacity=".3"><path d="M52 206v-50h12v50zM84 206v-40h12v40zM114 206v-56h14v56zM150 206v-44h12v44zM180 206v-58h12v58zM216 206v-40h14v40zM250 206v-52h12v52zM284 206v-44h12v44zM316 206v-56h14v56zM352 206v-42h12v42zM384 206v-52h12v52zM418 206v-46h14v46z"/></g>
+      <g fill="#6e1620" opacity=".8"><rect x="78" y="86" width="10" height="14"/><rect x="186" y="82" width="10" height="14"/><rect x="294" y="84" width="10" height="14"/><rect x="402" y="88" width="10" height="14"/></g>
+      <g><path d="M120 0v70" stroke="#c9a45c" stroke-opacity=".6"/><path d="M250 0v50" stroke="#c9a45c" stroke-opacity=".6"/><path d="M380 0v80" stroke="#c9a45c" stroke-opacity=".6"/>
+        <path d="M120 70L60 400H180Z" fill="url(#g-cone)" opacity=".7"/><path d="M250 50L190 400H310Z" fill="url(#g-cone)" opacity=".7"/><path d="M380 80L320 400H440Z" fill="url(#g-cone)" opacity=".7"/>
+        <path d="M96 70a24 24 0 0 1 48 0z" fill="#2a1a10" stroke="#c9a45c"/><path d="M226 50a24 24 0 0 1 48 0z" fill="#2a1a10" stroke="#c9a45c"/><path d="M356 80a24 24 0 0 1 48 0z" fill="#2a1a10" stroke="#c9a45c"/>
+        <circle cx="120" cy="74" r="18" fill="url(#g-halo)"/><circle cx="250" cy="54" r="18" fill="url(#g-halo)"/><circle cx="380" cy="84" r="18" fill="url(#g-halo)"/></g>
+      <rect y="300" width="500" height="100" fill="#1d1410"/><rect y="296" width="500" height="10" fill="#4a3220"/><rect y="296" width="500" height="2" fill="#e2c488" opacity=".8"/>
+      <g fill="#15100c" stroke="#c9a45c" stroke-opacity=".35"><ellipse cx="90" cy="360" rx="34" ry="10"/><rect x="88" y="360" width="4" height="40"/><ellipse cx="250" cy="360" rx="34" ry="10"/><rect x="248" y="360" width="4" height="40"/><ellipse cx="410" cy="360" rx="34" ry="10"/><rect x="408" y="360" width="4" height="40"/></g>
+      <g transform="translate(170 296)"><path d="M-14 0Q-16 -22 0 -24Q16 -22 14 0Z" fill="#f3ead8" fill-opacity=".1" stroke="#f3ead8" stroke-opacity=".6"/><path d="M-12 -6Q-12 -18 0 -20Q12 -18 12 -6Z" fill="#e8892f" opacity=".85"/></g>
+      <g transform="translate(330 296)"><path d="M-14 0Q-16 -22 0 -24Q16 -22 14 0Z" fill="#f3ead8" fill-opacity=".1" stroke="#f3ead8" stroke-opacity=".6"/><path d="M-12 -6Q-12 -18 0 -20Q12 -18 12 -6Z" fill="#a5421a" opacity=".85"/></g>
+    </symbol>
+
+    <symbol id="scene-grill" viewBox="0 0 500 400">
+      <rect width="500" height="400" fill="#0b0706"/>
+      <g filter="url(#f-blur)"><ellipse cx="110" cy="120" rx="90" ry="46" fill="#e8692a" opacity=".9"/><ellipse cx="300" cy="90" rx="110" ry="40" fill="#ff9a4a" opacity=".8"/><ellipse cx="400" cy="230" rx="100" ry="50" fill="#e8692a" opacity=".85"/><ellipse cx="150" cy="300" rx="120" ry="46" fill="#ff9a4a" opacity=".8"/><ellipse cx="330" cy="350" rx="90" ry="34" fill="#e8692a" opacity=".8"/></g>
+      <g stroke="#0b0706" stroke-width="12" stroke-linecap="round"><path d="M0 40H500M0 90H500M0 140H500M0 190H500M0 240H500M0 290H500M0 340H500M0 390H500"/></g>
+      <g stroke="#2a211b" stroke-width="3"><path d="M60 0V400M200 0V400M340 0V400M480 0V400"/></g>
+      <g transform="translate(150 190) rotate(-12)"><path d="M-80 -4C-84 -48 -26 -70 30 -62S92 -26 88 8C84 44 24 64 -30 60S-76 36 -80 -4Z" fill="#4d2013"/><g stroke="#140805" stroke-width="9" stroke-linecap="round" opacity=".8"><path d="M-50 40L-10 -50M-10 50L30 -52M30 48L66 -30"/></g><path d="M-76 -6C-76 -44 -24 -64 30 -58" fill="none" stroke="#e08a5a" stroke-opacity=".35" stroke-width="3"/></g>
+      <g transform="translate(350 230) rotate(10)"><path d="M-70 0C-74 -40 -20 -60 28 -54S80 -22 76 8C72 40 22 56 -26 52S-66 34 -70 0Z" fill="#552516"/><g stroke="#140805" stroke-width="9" stroke-linecap="round" opacity=".8"><path d="M-44 36L-8 -44M-6 44L28 -46M30 42L60 -24"/></g></g>
+      <g stroke="#6f9a45" stroke-width="3" stroke-linecap="round"><path d="M232 90l60 30M240 100l48 6M236 80l56 52"/></g>
+      <g fill="#ffb25a"><circle cx="40" cy="60" r="2.500"/><circle cx="260" cy="40" r="2"/><circle cx="440" cy="110" r="2.500"/><circle cx="90" cy="350" r="2"/><circle cx="460" cy="330" r="2.500"/><circle cx="300" cy="300" r="2"/></g>
+    </symbol>
+
+    <symbol id="scene-room" viewBox="0 0 500 400">
+      <rect width="500" height="400" fill="#0c0807"/>
+      <circle cx="250" cy="200" r="230" fill="url(#g-ember)" opacity=".45"/>
+      <circle cx="250" cy="200" r="150" fill="none" stroke="#c9a45c" stroke-opacity=".35" stroke-width="1.500"/>
+      <circle cx="250" cy="200" r="164" fill="none" stroke="#c9a45c" stroke-opacity=".2"/>
+      <rect x="60" y="130" width="380" height="140" rx="12" fill="#3a2616" stroke="#c9a45c" stroke-opacity=".5"/>
+      <rect x="60" y="130" width="380" height="140" rx="12" fill="url(#p-wood)"/>
+      <g transform="translate(0 0)"><use href="#seat" transform="translate(110 132) rotate(180) scale(.9)"/><use href="#seat" transform="translate(190 132) rotate(180) scale(.9)"/><use href="#seat" transform="translate(270 132) rotate(180) scale(.9)"/><use href="#seat" transform="translate(350 132) rotate(180) scale(.9)"/><use href="#seat" transform="translate(110 268) scale(.9)"/><use href="#seat" transform="translate(190 268) scale(.9)"/><use href="#seat" transform="translate(270 268) scale(.9)"/><use href="#seat" transform="translate(350 268) scale(.9)"/></g>
+      <g transform="translate(74 200)"><rect x="-14" y="-24" width="26" height="48" rx="8" fill="#2a1d15" stroke="#c9a45c" stroke-opacity=".25"/></g>
+      <g transform="translate(426 200)"><rect x="-12" y="-24" width="26" height="48" rx="8" fill="#2a1d15" stroke="#c9a45c" stroke-opacity=".25"/></g>
+      <g fill="#ffd28a"><circle cx="130" cy="200" r="4"/><circle cx="190" cy="200" r="4"/><circle cx="250" cy="200" r="4"/><circle cx="310" cy="200" r="4"/><circle cx="370" cy="200" r="4"/></g>
+      <g fill="url(#g-halo)"><circle cx="130" cy="200" r="22"/><circle cx="190" cy="200" r="22"/><circle cx="250" cy="200" r="22"/><circle cx="310" cy="200" r="22"/><circle cx="370" cy="200" r="22"/></g>
+      <path d="M100 200H400" stroke="#6f9a45" stroke-opacity=".6" stroke-width="3" stroke-dasharray="6 10"/>
+    </symbol>
+  </svg>
+
+  <!-- App wrapper: made inert while a modal layer (drawer, lightbox) is open -->
+  <div id="app" data-layer-bg>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header" id="site-header">
+      <div class="site-header__bar">
+        <a class="brand" href="#top" aria-label="Ashgrove, back to top">
+          <svg class="icon brand__mark" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>
+          <span class="brand__name">Ashgrove</span>
+          <span class="brand__sub">Wood-fire kitchen</span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr">Menu</span>
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            <li><a href="#story" data-nav>Story</a></li>
+            <li><a href="#dishes" data-nav>Dishes</a></li>
+            <li><a href="#menu" data-nav>Menu</a></li>
+            <li><a href="#tasting" data-nav>Tasting</a></li>
+            <li><a href="#gallery" data-nav>Gallery</a></li>
+            <li class="site-nav__reserve"><a href="#reserve" data-nav>Reserve a table</a></li>
+            <li><a href="#private" data-nav>Private dining</a></li>
+            <li><a href="#visit" data-nav>Visit</a></li>
+          </ul>
+          <div class="site-nav__foot">
+            <p class="site-nav__status"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Open Tuesday to Sunday</span></p>
+            <p>48 Cooper's Lane, Millbrook</p>
+            <a href="tel:+15550142209">(555) 014-2209</a>
+          </div>
+        </nav>
+
+        <a class="btn btn--gold btn--sm site-header__cta" href="#reserve">Reserve a table</a>
+      </div>
+    </header>
+    <div class="scrim" id="nav-scrim"></div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+
+        <div class="hero__wrap">
+          <div class="hero__copy">
+            <p class="hero__kicker">Wood-fire kitchen and bar on Cooper's Lane</p>
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__line"><span>Cooked over</span></span>
+              <span class="hero__line"><span><em>live oak,</em></span></span>
+              <span class="hero__line"><span>served by</span></span>
+              <span class="hero__line"><span><em>candlelight.</em></span></span>
+            </h1>
+            <p class="hero__lede">One hearth, three woods and a menu that follows the market. Thirty seats, no rush, and a fire that has been burning since 2014.</p>
+            <div class="hero__actions">
+              <a class="btn btn--gold" href="#reserve">Reserve a table</a>
+              <a class="btn btn--ghost" href="#menu">View menu</a>
+            </div>
+          </div>
+
+          <div class="hero__art" data-parallax="0.08">
+            <span class="vlabel vlabel--static" aria-hidden="true">Open flame since 2014</span>
+            <svg class="hero__arch" viewBox="0 0 400 560" role="img" aria-label="Illustration of a stone hearth arch with a wood fire burning inside">
+              <defs>
+                <clipPath id="arch-clip"><path d="M24 560V200A176 176 0 0 1 376 200V560Z"/></clipPath>
+              </defs>
+              <g clip-path="url(#arch-clip)">
+                <rect width="400" height="560" fill="#0b0807"/>
+                <circle class="arch-glow" cx="200" cy="450" r="300" fill="url(#g-ember)"/>
+                <path d="M70 560V220A130 130 0 0 1 330 220V560Z" fill="#150e0a" stroke="#c9a45c" stroke-opacity=".25"/>
+                <path d="M112 560V240A88 88 0 0 1 288 240V560Z" fill="#0e0907" stroke="#c9a45c" stroke-opacity=".2"/>
+                <g stroke="#c9a45c" stroke-opacity=".12" fill="none"><path d="M24 300H376M24 360H376M24 420H376M24 480H376"/></g>
+                <rect x="96" y="508" width="220" height="32" rx="16" fill="#2a170d" transform="rotate(-4 200 524)"/>
+                <rect x="108" y="520" width="200" height="30" rx="15" fill="#3a2010" transform="rotate(5 200 536)"/>
+                <g transform="translate(200 520)">
+                  <g transform="translate(-72 8) scale(.9)"><use class="flame f1" href="#flame-shape" fill="url(#g-flame)"/></g>
+                  <g transform="translate(78 8)"><use class="flame f2" href="#flame-shape" fill="url(#g-flame)"/></g>
+                  <g transform="scale(1.7)"><use class="flame f3" href="#flame-shape" fill="url(#g-flame)"/></g>
+                  <g transform="scale(1.05)"><use class="flame f4" href="#flame-shape" fill="#ffd37a"/></g>
+                  <g transform="scale(.5)"><use class="flame f5" href="#flame-shape" fill="#fff3c9"/></g>
+                </g>
+                <path d="M140 522q40-8 80 0M230 534q30 4 60-2" stroke="#ff9a4a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+              </g>
+              <path d="M24 560V200A176 176 0 0 1 376 200V560" fill="none" stroke="#c9a45c" stroke-width="1.500"/>
+              <path d="M10 560V200A190 190 0 0 1 390 200V560" fill="none" stroke="#c9a45c" stroke-opacity=".35"/>
+            </svg>
+          </div>
+        </div>
+
+        <ul class="hero__facts" aria-label="At a glance">
+          <li><span class="label">Dinner</span><span>Tuesday to Sunday from 5 pm</span></li>
+          <li><span class="label">Find us</span><span>48 Cooper's Lane, Millbrook</span></li>
+          <li><span class="label">Right now</span><span class="status-line"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Open Tuesday to Sunday</span></span></li>
+        </ul>
+        <a class="hero__scroll" href="#story" aria-label="Scroll to our story"><span class="hero__scroll-line" aria-hidden="true"></span></a>
+      </section>
+
+      <!-- ===================== STORY ===================== -->
+      <section class="section story" id="story" aria-labelledby="story-title">
+        <span class="vlabel" aria-hidden="true">Our story</span>
+        <div class="container story__grid">
+          <div class="story__media">
+            <div class="story__parallax" data-parallax="-0.06">
+              <figure class="frame frame--tall" data-reveal>
+                <div class="media">
+                  <!-- SWAP: replace this <svg> with <img class="media__img" src="img/hearth.jpg" alt="..."> -->
+                  <svg class="media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-hearth" width="400" height="500"/></svg>
+                </div>
+                <figcaption class="frame__cap">The hearth, lit at two every afternoon</figcaption>
+              </figure>
+            </div>
+            <div class="story__parallax story__parallax--b" data-parallax="0.1">
+              <figure class="frame frame--small" data-reveal>
+                <div class="media">
+                  <svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-marrow" width="400" height="400"/></svg>
+                </div>
+              </figure>
+            </div>
+            <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs><path id="stamp-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+              <circle cx="60" cy="60" r="58" fill="#12100e" stroke="#c9a45c" stroke-opacity=".6"/>
+              <text><textPath href="#stamp-path" startOffset="0">Live oak &#183; Apple &#183; Hickory &#183; Live oak &#183; Apple &#183; Hickory &#183;</textPath></text>
+              <use class="stamp__flame" href="#i-flame" x="44" y="44" width="32" height="32"/>
+            </svg>
+          </div>
+
+          <div class="story__copy" data-reveal-group>
+            <h2 class="h2" id="story-title" data-reveal>One fire, one kitchen, <em>and no shortcuts.</em></h2>
+            <p class="lead" data-reveal>Ashgrove began as a brick oven in the back of a defunct furniture mill. Ten years on, the mill is a thirty-seat dining room and the oven has grown into a full hearth that Chef Mara Ellison tends herself, every day.</p>
+            <p data-reveal>We cook almost everything over wood: root vegetables buried in coals, fish scored and seared on the grate, steaks rested beside the embers. The menu is short and rewritten daily from what the Hollis Farm cooperative and the river docks deliver by noon.</p>
+            <blockquote class="pull" data-reveal>
+              <p>Fire is the one ingredient you cannot buy. You have to tend it, every single day.</p>
+              <footer>Mara Ellison, chef and owner</footer>
+            </blockquote>
+            <dl class="woods" data-reveal>
+              <div><dt>Live oak</dt><dd>Steaks, chops and anything that needs a long, steady heat</dd></div>
+              <div><dt>Apple</dt><dd>Duck, fish and desserts that want a gentler, sweeter smoke</dd></div>
+              <div><dt>Hickory</dt><dd>Bread, roots and the coals we bury beets and celeriac in</dd></div>
+            </dl>
+            <div class="signature" data-reveal aria-label="Signed, Mara Ellison">
+              <svg viewBox="0 0 260 90" aria-hidden="true" focusable="false">
+                <text x="6" y="56" class="signature__text">Mara Ellison</text>
+                <path class="signature__stroke" pathLength="1" d="M6 72C60 62 120 80 250 62" fill="none" stroke="#c9a45c" stroke-width="1.500" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SIGNATURE DISHES ===================== -->
+      <section class="section dishes" id="dishes" aria-labelledby="dishes-title">
+        <span class="vlabel" aria-hidden="true">Signatures</span>
+        <div class="container dishes__head" data-reveal-group>
+          <div>
+            <h2 class="h2" id="dishes-title" data-reveal>Plates worth <em>crossing town for.</em></h2>
+            <p class="dishes__intro" data-reveal>Six dishes that have stayed on the menu while everything around them changed.</p>
+          </div>
+          <div class="carousel-ctl" data-reveal>
+            <button class="round-btn" type="button" id="dishes-prev" aria-label="Previous dishes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg></button>
+            <button class="round-btn" type="button" id="dishes-next" aria-label="Next dishes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-r"/></svg></button>
+          </div>
+        </div>
+
+        <div class="dishes__track" id="dishes-track" role="region" aria-label="Signature dishes, scroll horizontally" tabindex="0">
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-marrow" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Bone marrow &amp; charred sourdough</h3>
+              <p>Split roasted marrow bones, parsley and caper salad, flaky salt and bread from the hearth.</p>
+              <p class="dish-card__price"><span data-price="19">$19</span></p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-cauli" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Whole-roasted cauliflower</h3>
+              <p>Cooked for two hours in apple wood, with tahini, herb oil, pomegranate and dukkah.</p>
+              <p class="dish-card__price"><span data-price="26">$26</span></p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-duck" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Oak-smoked duck breast</h3>
+              <p>Dry-brined for three days, rendered slowly, finished with a sour cherry jus and charred shallot.</p>
+              <p class="dish-card__price"><span data-price="38">$38</span></p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-ribeye" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Dry-aged ribeye, 12 oz</h3>
+              <p>Forty-five days on the bone, seared over live oak, rested with herb butter and rosemary.</p>
+              <p class="dish-card__price"><span data-price="62">$62</span></p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-fish" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Whole branzino</h3>
+              <p>Scored and grilled over apple wood with charred lemon, salsa verde and fennel.</p>
+              <p class="dish-card__price"><span data-price="42">$42</span></p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="media dish-card__media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-tart" width="400" height="400"/></svg></div>
+            <div class="dish-card__body">
+              <h3>Burnt honey tart</h3>
+              <p>Torched to order, with crème fraîche, thyme flowers and a pinch of sea salt.</p>
+              <p class="dish-card__price"><span data-price="14">$14</span></p>
+            </div>
+          </article>
+        </div>
+        <div class="container"><div class="progress" aria-hidden="true"><span class="progress__bar" id="dishes-progress"></span></div></div>
+      </section>
+
+      <!-- ===================== THE MENU ===================== -->
+      <section class="section menu" id="menu" aria-labelledby="menu-title">
+        <span class="vlabel" aria-hidden="true">The menu</span>
+        <div class="container">
+          <header class="menu__head" data-reveal-group>
+            <h2 class="h2" id="menu-title" data-reveal>Written daily, <em>cooked over fire.</em></h2>
+            <p class="menu__note" data-reveal>The menu follows the market and can change by the hour. Please tell us about allergies when you book, and your server again at the table.</p>
+          </header>
+
+          <div class="menu__tools" data-reveal>
+            <div class="diet" role="group" aria-label="Filter by dietary need">
+              <button class="chip" type="button" data-diet="V" aria-pressed="false"><span class="chip__code">V</span>Vegetarian</button>
+              <button class="chip" type="button" data-diet="VG" aria-pressed="false"><span class="chip__code">VG</span>Vegan</button>
+              <button class="chip" type="button" data-diet="GF" aria-pressed="false"><span class="chip__code">GF</span>Gluten-free</button>
+              <button class="chip" type="button" data-diet="SP" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg>Spicy</button>
+            </div>
+            <div class="menu__tools-side">
+              <label class="switch"><input type="checkbox" id="hide-nonmatch"><span class="switch__track" aria-hidden="true"></span><span>Hide dishes that don't match</span></label>
+              <button class="link-btn" type="button" id="diet-clear" hidden>Clear filters</button>
+            </div>
+            <p class="menu__count" id="menu-count" aria-live="polite"></p>
+          </div>
+
+          <div class="tabs" id="menu-tabs" role="tablist" aria-label="Menu sections" data-reveal></div>
+          <div class="menu__panels" id="menu-panels">
+            <noscript><p class="menu__empty">The interactive menu needs JavaScript. Please call (555) 014-2209 and we will read it to you.</p></noscript>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CHEF'S TASTING ===================== -->
+      <section class="section tasting" id="tasting" aria-labelledby="tasting-title">
+        <div class="tasting__bg" aria-hidden="true"></div>
+        <div class="container tasting__grid">
+          <div class="tasting__copy" data-reveal-group>
+            <h2 class="h2" id="tasting-title" data-reveal>The chef's tasting, <em>seven courses over fire.</em></h2>
+            <p class="lead" data-reveal>Sit at the long table and let Mara decide. Each course is cooked in front of you and served as the fire allows, over about two and a half hours.</p>
+            <div class="tasting__price" data-reveal>
+              <p class="tasting__amount"><span data-price="128">$128</span><small>per person</small></p>
+              <p class="tasting__pair">Wine pairing <span data-price="68">$68</span> &middot; Zero-proof pairing <span data-price="44">$44</span></p>
+            </div>
+            <ul class="ticks" data-reveal>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Seven courses, plus bread and cultured butter</li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>A glass of sparkling on arrival</li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Vegetarian version on request, 48 hours' notice</li>
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Thursday to Saturday, seatings at 6:00 and 8:30 pm</li>
+            </ul>
+            <div class="tasting__cta" data-reveal>
+              <a class="btn btn--gold" href="#reserve" data-prefill="tasting">Reserve the tasting</a>
+              <p class="fine">Whole table participates. Parties of two to eight.</p>
+            </div>
+          </div>
+
+          <div class="tasting__art" data-parallax="0.06">
+            <div class="tasting__plate" data-reveal>
+              <div class="media"><svg class="media__art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#dish-duck" width="400" height="400"/></svg></div>
+            </div>
+            <ol class="courses" aria-label="The seven courses" data-reveal-group>
+              <li data-reveal><span class="courses__no" aria-hidden="true">I</span><span>Oak-smoked oyster, cultured butter</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">II</span><span>Ember-roasted beet, goat curd, hazelnut</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">III</span><span>Bone marrow and charred sourdough</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">IV</span><span>Whole branzino for the table</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">V</span><span>Dry-aged ribeye, hearth potatoes</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">VI</span><span>Hollis Farm cheese, quince</span></li>
+              <li data-reveal><span class="courses__no" aria-hidden="true">VII</span><span>Burnt honey tart, petits fours</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== GALLERY ===================== -->
+      <section class="section gallery-sec" id="gallery" aria-labelledby="gallery-title">
+        <span class="vlabel" aria-hidden="true">The room</span>
+        <div class="container">
+          <header class="gallery__head" data-reveal-group>
+            <h2 class="h2" id="gallery-title" data-reveal>A room lit by <em>flame and candle.</em></h2>
+            <p data-reveal>Brick, oak and brass, with no overhead lighting at all. Select any picture to look closer.</p>
+          </header>
+          <ul class="gallery" role="list" data-reveal-group>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-hearth" data-vb="400 500" data-caption="The open hearth at dusk, when the first logs catch">
+                <span class="media media--portrait"><svg class="media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-hearth" width="400" height="500"/></svg></span>
+                <span class="gallery__cap">The open hearth</span>
+                <span class="sr">Open picture: The open hearth at dusk</span>
+              </button>
+            </li>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-table" data-vb="500 400" data-caption="A table for four, lit only by candles and the glow from the kitchen">
+                <span class="media media--landscape"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-table" width="500" height="400"/></svg></span>
+                <span class="gallery__cap">Candlelit tables</span>
+                <span class="sr">Open picture: Candlelit tables</span>
+              </button>
+            </li>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-cellar" data-vb="400 500" data-caption="The brick-vaulted cellar, home to four hundred bottles and our private room">
+                <span class="media media--portrait"><svg class="media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-cellar" width="400" height="500"/></svg></span>
+                <span class="gallery__cap">The cellar wall</span>
+                <span class="sr">Open picture: The cellar wall</span>
+              </button>
+            </li>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-bar" data-vb="500 400" data-caption="The bar under three brass pendants, open from five for walk-ins">
+                <span class="media media--landscape"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-bar" width="500" height="400"/></svg></span>
+                <span class="gallery__cap">The bar</span>
+                <span class="sr">Open picture: The bar</span>
+              </button>
+            </li>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-grill" data-vb="500 400" data-caption="Steaks on the live-oak grill, seen from above the coals">
+                <span class="media media--landscape"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-grill" width="500" height="400"/></svg></span>
+                <span class="gallery__cap">Over the coals</span>
+                <span class="sr">Open picture: Over the coals</span>
+              </button>
+            </li>
+            <li class="gallery__item" data-reveal>
+              <button class="gallery__btn" type="button" data-scene="scene-room" data-vb="500 400" data-caption="The Cellar Room set for sixteen, seen from the vaulted ceiling">
+                <span class="media media--landscape"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-room" width="500" height="400"/></svg></span>
+                <span class="gallery__cap">The long table</span>
+                <span class="sr">Open picture: The long table</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== RESERVATION ===================== -->
+      <section class="section reserve" id="reserve" aria-labelledby="reserve-title">
+        <div class="reserve__glow" aria-hidden="true"></div>
+        <div class="container reserve__grid">
+          <header class="reserve__head" data-reveal-group>
+            <h2 class="h2" id="reserve-title" data-reveal>Save a seat <em>by the fire.</em></h2>
+            <p class="lead" data-reveal>Choose a night, a time and your party. Tables are held for fifteen minutes. For groups over eight, see <a href="#private">private dining</a>.</p>
+            <dl class="reserve__aside" data-reveal>
+              <div><dt>Prefer to talk?</dt><dd><a href="tel:+15550142209">(555) 014-2209</a></dd></div>
+              <div><dt>Closed</dt><dd data-closed-days>Mondays</dd></div>
+            </dl>
+          </header>
+
+          <div class="reserve__card" data-reveal>
+            <form class="rform" id="reserve-form" novalidate>
+              <!-- Wire to a real booking endpoint in submitReservation() in script.js (see README) -->
+              <fieldset class="rform__set">
+                <legend>Party size</legend>
+                <div class="stepper">
+                  <button class="round-btn" type="button" id="party-minus" aria-label="Decrease party size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+                  <output class="stepper__value" id="party-out" for="party-minus party-plus" aria-live="polite">2</output>
+                  <button class="round-btn" type="button" id="party-plus" aria-label="Increase party size"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+                  <span class="stepper__unit" id="party-unit">guests</span>
+                </div>
+                <p class="hint" id="party-hint" aria-live="polite"></p>
+              </fieldset>
+
+              <fieldset class="rform__set">
+                <legend>Date</legend>
+                <div class="dates" id="date-strip"></div>
+                <p class="field__error" id="err-date" role="alert" hidden></p>
+              </fieldset>
+
+              <fieldset class="rform__set">
+                <legend>Time</legend>
+                <div class="slots" id="time-slots"><p class="hint">Choose a date to see times.</p></div>
+                <p class="hint" id="slot-note" aria-live="polite"></p>
+                <p class="field__error" id="err-time" role="alert" hidden></p>
+              </fieldset>
+
+              <div class="rform__fields">
+                <div class="field">
+                  <label for="r-name">Full name</label>
+                  <input id="r-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+                  <p class="field__error" id="err-name" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="r-email">Email</label>
+                  <input id="r-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email">
+                  <p class="field__error" id="err-email" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="r-phone">Mobile phone</label>
+                  <input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-phone">
+                  <p class="field__error" id="err-phone" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="r-occasion">Special occasion</label>
+                  <select id="r-occasion" name="occasion">
+                    <option value="">None, just dinner</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Proposal</option>
+                    <option>Business dinner</option>
+                    <option>Celebration</option>
+                    <option>Chef's tasting</option>
+                  </select>
+                </div>
+                <div class="field field--wide">
+                  <label for="r-notes">Allergies or requests <span class="opt">(optional)</span></label>
+                  <textarea id="r-notes" name="notes" rows="3"></textarea>
+                </div>
+              </div>
+
+              <div class="rform__foot">
+                <p class="rform__summary" id="r-summary" aria-live="polite">Your table: choose a date and time.</p>
+                <button class="btn btn--gold" type="submit">Request this table</button>
+              </div>
+            </form>
+
+            <!-- Confirmation card, shown after a valid submit -->
+            <div class="confirm" id="confirm" tabindex="-1" hidden>
+              <svg class="icon confirm__tick" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+              <h3>Your table is reserved</h3>
+              <p class="confirm__lead" id="confirm-lead"></p>
+              <dl class="confirm__details">
+                <div><dt>Reference</dt><dd class="confirm__ref" id="confirm-ref"></dd></div>
+                <div><dt>Party</dt><dd id="confirm-party"></dd></div>
+                <div><dt>When</dt><dd id="confirm-when"></dd></div>
+                <div><dt>Where</dt><dd>48 Cooper's Lane, Millbrook</dd></div>
+              </dl>
+              <div class="confirm__actions">
+                <button class="btn btn--gold" type="button" id="ics-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Add to calendar</button>
+                <button class="btn btn--ghost" type="button" id="rebook-btn">Book another table</button>
+              </div>
+              <p class="fine">A confirmation has been sent to <span id="confirm-email"></span>. Need to change something? Call (555) 014-2209.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PRIVATE DINING ===================== -->
+      <section class="section private" id="private" aria-labelledby="private-title">
+        <span class="vlabel" aria-hidden="true">Private dining</span>
+        <div class="container private__grid">
+          <div class="private__list">
+            <header data-reveal-group>
+              <h2 class="h2" id="private-title" data-reveal>Private rooms for <em>long dinners.</em></h2>
+              <p class="lead" data-reveal>Rehearsal dinners, board dinners, milestone birthdays. Each space has its own menu, its own host and the same fire.</p>
+            </header>
+            <ul class="rooms" role="list" data-reveal-group>
+              <li class="room" data-reveal>
+                <div class="media room__media"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-room" width="500" height="400"/></svg></div>
+                <div class="room__body">
+                  <h3>The Cellar Room</h3>
+                  <p>A brick-vaulted room among four hundred bottles, with one long oak table and its own sommelier.</p>
+                  <p class="room__meta">Seats 16 &middot; from <span data-price="95">$95</span> per guest</p>
+                </div>
+              </li>
+              <li class="room" data-reveal>
+                <div class="media room__media"><svg class="media__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-hearth" width="400" height="500"/></svg></div>
+                <div class="room__body">
+                  <h3>The Chef's Counter</h3>
+                  <p>Eight stools at the hearth, a bespoke menu cooked one metre from your plate.</p>
+                  <p class="room__meta">Seats 8 &middot; from <span data-price="140">$140</span> per guest</p>
+                </div>
+              </li>
+              <li class="room" data-reveal>
+                <div class="media room__media"><svg class="media__art" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#scene-table" width="500" height="400"/></svg></div>
+                <div class="room__body">
+                  <h3>The Orchard Terrace</h3>
+                  <p>A string-lit courtyard with its own fire pit, made for receptions, launches and summer parties.</p>
+                  <p class="room__meta">Up to 60 standing &middot; from <span data-price="4500">$4,500</span> hire</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="enquiry" aria-labelledby="enquiry-title" data-reveal>
+            <h3 id="enquiry-title">Plan an event with us</h3>
+            <p>Tell us a little and our events host will reply within one working day.</p>
+            <form class="eform" id="event-form" novalidate>
+              <!-- Wire to a real enquiry endpoint in the 'event-form' handler in script.js (see README) -->
+              <div class="field"><label for="e-name">Full name</label><input id="e-name" name="name" type="text" autocomplete="name" required aria-describedby="err-e-name"><p class="field__error" id="err-e-name" role="alert" hidden></p></div>
+              <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" autocomplete="email" required aria-describedby="err-e-email"><p class="field__error" id="err-e-email" role="alert" hidden></p></div>
+              <div class="field-row">
+                <div class="field"><label for="e-type">Event type</label>
+                  <select id="e-type" name="type"><option>Rehearsal dinner</option><option>Birthday or milestone</option><option>Corporate dinner</option><option>Reception or launch</option><option>Something else</option></select>
+                </div>
+                <div class="field"><label for="e-guests">Guests</label><input id="e-guests" name="guests" type="number" inputmode="numeric" min="2" max="60" value="12" required aria-describedby="err-e-guests"><p class="field__error" id="err-e-guests" role="alert" hidden></p></div>
+              </div>
+              <button class="btn btn--gold" type="submit">Send enquiry</button>
+              <p class="form-success" id="event-success" role="status" hidden>Thank you. Our events host will be in touch within one working day.</p>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== TESTIMONIALS ===================== -->
+      <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="container reviews__inner">
+          <h2 class="reviews__title" id="reviews-title">In their words</h2>
+          <div class="quotes" id="quotes" aria-roledescription="carousel" aria-label="Guest and press quotes">
+            <figure class="quote is-active">
+              <blockquote><p>The ribeye alone is worth the drive. Everything tastes like it spent the afternoon beside a fire, in the best possible way.</p></blockquote>
+              <figcaption>Helen Marsh, <cite>The Millbrook Ledger</cite></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote><p>A dining room that remembers dinner is meant to be slow. We stayed until the candles were stubs.</p></blockquote>
+              <figcaption>Daniel Okafor, <cite>Table &amp; Tonic Quarterly</cite></figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote><p>Mara Ellison cooks with restraint and nerve. The cauliflower converted a table of committed carnivores.</p></blockquote>
+              <figcaption><cite>Saltmarsh Review</cite>, four stars</figcaption>
+            </figure>
+            <figure class="quote">
+              <blockquote><p>Our rehearsal dinner in the Cellar Room was the calmest, warmest night of the whole wedding week.</p></blockquote>
+              <figcaption>Aisha and Tom R., private dining guests</figcaption>
+            </figure>
+          </div>
+          <div class="quotes__ctl">
+            <button class="round-btn" type="button" id="quote-prev" aria-label="Previous quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg></button>
+            <div class="quotes__dots" id="quote-dots" role="group" aria-label="Choose a quote"></div>
+            <button class="round-btn" type="button" id="quote-next" aria-label="Next quote"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-r"/></svg></button>
+            <button class="round-btn" type="button" id="quote-toggle" aria-label="Pause automatic quote rotation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== HOURS + LOCATION ===================== -->
+      <section class="section visit" id="visit" aria-labelledby="visit-title">
+        <span class="vlabel" aria-hidden="true">Visit</span>
+        <div class="container visit__grid">
+          <div class="visit__info" data-reveal-group>
+            <h2 class="h2" id="visit-title" data-reveal>Find us on <em>Cooper's Lane.</em></h2>
+            <p class="visit__status" data-reveal><span class="status-dot" aria-hidden="true"></span><strong data-open-status>Open Tuesday to Sunday</strong></p>
+            <table class="hours" id="hours" data-reveal>
+              <caption class="sr">Opening hours</caption>
+              <tbody></tbody>
+            </table>
+            <address class="visit__address" data-reveal>
+              <p><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>48 Cooper's Lane<br>Millbrook, NY 12999</span></p>
+              <p><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a href="tel:+15550142209">(555) 014-2209</a></p>
+              <p><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><a href="mailto:hello@ashgrove.example">hello@ashgrove.example</a></p>
+            </address>
+            <p class="visit__note" data-reveal>Street parking on Cooper's Lane and a free lot behind the old mill. Step-free entrance on Mill Street.</p>
+            <div data-reveal><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=48+Cooper%27s+Lane+Millbrook+NY" target="_blank" rel="noopener">Get directions<span class="sr"> (opens in a new tab)</span></a></div>
+          </div>
+
+          <div class="visit__map" data-reveal>
+            <div class="media map">
+              <!-- SWAP: replace with an <iframe> map embed or a static map <img> -->
+              <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised map: Ashgrove sits on Cooper's Lane, one block from Mill Street, between the Brook River and Alder Park">
+                <rect width="600" height="460" fill="#17120f"/>
+                <g fill="#221a15"><rect x="20" y="20" width="150" height="110" rx="6"/><rect x="190" y="20" width="120" height="110" rx="6"/><rect x="20" y="160" width="110" height="120" rx="6"/><rect x="150" y="160" width="160" height="120" rx="6"/><rect x="350" y="20" width="110" height="120" rx="6"/><rect x="480" y="20" width="100" height="120" rx="6"/><rect x="350" y="170" width="100" height="110" rx="6"/><rect x="470" y="170" width="110" height="110" rx="6"/><rect x="20" y="310" width="120" height="130" rx="6"/><rect x="160" y="310" width="150" height="130" rx="6"/></g>
+                <path d="M0 330C120 310 200 360 330 346S520 300 600 330V460H0Z" fill="#1c2a2c"/>
+                <path d="M0 346C120 326 200 376 330 362S520 316 600 346" fill="none" stroke="#2f4448" stroke-width="2"/>
+                <rect x="380" y="300" width="200" height="140" rx="10" fill="#1d2619"/>
+                <g fill="#2a3a22"><circle cx="410" cy="330" r="14"/><circle cx="450" cy="360" r="18"/><circle cx="500" cy="330" r="14"/><circle cx="540" cy="372" r="16"/><circle cx="420" cy="396" r="14"/><circle cx="490" cy="402" r="12"/></g>
+                <g fill="none" stroke="#3d3025" stroke-linecap="round"><path d="M0 150H600" stroke-width="18"/><path d="M330 0V460" stroke-width="18"/><path d="M0 290H600" stroke-width="14" opacity=".8"/><path d="M180 0V460" stroke-width="12" opacity=".8"/><path d="M470 0V300" stroke-width="12" opacity=".8"/></g>
+                <g fill="none" stroke="#c9a45c" stroke-opacity=".35" stroke-dasharray="8 10"><path d="M0 150H600"/><path d="M330 0V460"/></g>
+                <rect x="318" y="270" width="24" height="42" fill="#3d3025"/>
+                <g font-family="Jost, sans-serif" font-size="10" letter-spacing="2.500" fill="#a69883"><text x="30" y="144">COOPER'S LANE</text><text x="338" y="60" transform="rotate(90 338 60)">MILL STREET</text><text x="40" y="410" fill="#6f8f94">BROOK RIVER</text><text x="410" y="430" fill="#7f9a6a">ALDER PARK</text></g>
+                <g transform="translate(446 70)"><rect width="22" height="22" rx="4" fill="#12100e" stroke="#c9a45c" stroke-opacity=".6"/><text x="11" y="16" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#c9a45c">P</text></g>
+                <g transform="translate(330 150)">
+                  <circle class="pin-pulse" r="14" fill="#e8692a" opacity=".5"/>
+                  <circle class="pin-pulse pin-pulse--2" r="14" fill="#e8692a" opacity=".5"/>
+                  <path d="M0 0c-22-22-26-32-26-46a26 26 0 0 1 52 0c0 14-4 24-26 46Z" fill="#c9a45c" transform="translate(0 -4)"/>
+                  <circle cy="-50" r="10" fill="#12100e"/>
+                  <use href="#i-flame" x="-7" y="-57" width="14" height="14" fill="#c9a45c" stroke="none"/>
+                </g>
+                <g transform="translate(356 82)"><rect width="84" height="26" rx="13" fill="#12100e" stroke="#c9a45c"/><text x="42" y="17.500" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="16" fill="#f3ead8">Ashgrove</text></g>
+                <g transform="translate(560 420)" fill="none" stroke="#a69883"><circle r="16"/><path d="M0 -12l4 12h-8z" fill="#c9a45c" stroke="none"/><text y="-20" text-anchor="middle" font-family="Jost, sans-serif" font-size="9" fill="#a69883" stroke="none">N</text></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NEWSLETTER ===================== -->
+      <section class="section news" id="newsletter" aria-labelledby="news-title">
+        <div class="container news__inner">
+          <div data-reveal-group>
+            <h2 class="h2" id="news-title" data-reveal>Letters from <em>the hearth.</em></h2>
+            <p class="lead" data-reveal>One note a month: what is on the fire, the first oysters of the season, and early access to tasting dates. No more than that.</p>
+          </div>
+          <form class="nform" id="news-form" novalidate data-reveal>
+            <!-- Wire to your mailing-list endpoint in the 'news-form' handler in script.js (see README) -->
+            <label for="n-email">Email address</label>
+            <div class="nform__row">
+              <input id="n-email" name="email" type="email" autocomplete="email" required aria-describedby="err-n-email">
+              <button class="btn btn--gold" type="submit">Join the list</button>
+            </div>
+            <p class="field__error" id="err-n-email" role="alert" hidden></p>
+            <p class="form-success" id="news-success" role="status" hidden>You are on the list. Look for the first letter at the start of next month.</p>
+            <p class="fine">We never share your address. Unsubscribe in one click.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <p class="footer__word">Ashgrove</p>
+          <p>Wood-fire kitchen and bar.<br>Cooked over live oak since 2014.</p>
+          <ul class="social" role="list">
+            <li><a href="#" aria-label="Ashgrove on Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ig"/></svg></a></li>
+            <li><a href="#" aria-label="Ashgrove on Facebook"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fb"/></svg></a></li>
+            <li><a href="mailto:hello@ashgrove.example" aria-label="Email Ashgrove"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Visit</h2>
+          <p>48 Cooper's Lane<br>Millbrook, NY 12999</p>
+          <p>Tuesday to Sunday<br>from 5 pm (4 pm Sunday)</p>
+        </div>
+        <div>
+          <h2 class="footer__h">Contact</h2>
+          <p><a href="tel:+15550142209">(555) 014-2209</a></p>
+          <p><a href="mailto:hello@ashgrove.example">hello@ashgrove.example</a></p>
+          <p><a href="#private">Private dining enquiries</a></p>
+        </div>
+        <div>
+          <h2 class="footer__h">Explore</h2>
+          <ul class="footer__links" role="list">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#tasting">Chef's tasting</a></li>
+            <li><a href="#reserve">Reservations</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__base">
+        <p>&copy; <span id="year">2026</span> Ashgrove Kitchen &amp; Bar. All rights reserved.</p>
+        <p><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Allergen policy</a> &nbsp;&middot;&nbsp; <a href="#">Accessibility</a></p>
+        <a class="to-top" href="#top"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>Back to top</a>
+      </div>
+    </footer>
+  </div><!-- /#app -->
+
+  <!-- Sticky mobile reserve bar -->
+  <div class="reserve-bar" id="reserve-bar" data-layer-bg>
+    <a class="btn btn--gold" href="#reserve">Reserve a table</a>
+    <a class="reserve-bar__call" href="tel:+15550142209" aria-label="Call Ashgrove"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
+  </div>
+
+  <!-- My tasting list: floating button + drawer -->
+  <button class="list-fab" id="list-fab" type="button" data-layer-bg aria-haspopup="dialog" aria-controls="list-drawer" hidden>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg>
+    <span class="list-fab__label">My tasting list</span>
+    <span class="list-fab__count" id="list-count">0</span>
+  </button>
+  <div class="drawer-scrim" id="list-scrim"></div>
+  <aside class="drawer" id="list-drawer" role="dialog" aria-modal="true" aria-labelledby="list-title">
+    <div class="drawer__head">
+      <h2 id="list-title">My tasting list</h2>
+      <button class="round-btn" type="button" id="list-close" aria-label="Close my tasting list"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="drawer__note">Dishes you have hearted. Keep it as a shortlist or send it to us with your booking.</p>
+    <ul class="drawer__items" id="list-items" role="list"></ul>
+    <p class="drawer__empty" id="list-empty">Nothing here yet. Tap the heart beside any dish on the menu.</p>
+    <div class="drawer__foot">
+      <p class="drawer__total"><span>Estimated total</span><strong id="list-total">$0</strong></p>
+      <button class="btn btn--gold" type="button" id="list-reserve">Reserve with this list</button>
+      <button class="link-btn" type="button" id="list-clear">Clear list</button>
+    </div>
+  </aside>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
+    <button class="lightbox__close round-btn" type="button" id="lb-close" aria-label="Close picture viewer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev round-btn" type="button" id="lb-prev" aria-label="Previous picture"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-l"/></svg></button>
+    <figure class="lightbox__stage" id="lb-stage">
+      <div class="lightbox__art" id="lb-art"></div>
+      <figcaption><span id="lb-caption"></span><span class="lightbox__count" id="lb-count"></span></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next round-btn" type="button" id="lb-next" aria-label="Next picture"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-r"/></svg></button>
+  </div>
+
+  <!-- Screen-reader announcements -->
+  <div class="sr" id="sr-live" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

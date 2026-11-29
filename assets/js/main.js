@@ -287,7 +287,7 @@
     }
     function ytThumb(id, q = 'maxresdefault') { return 'https://i.ytimg.com/vi/' + id + '/' + q + '.jpg'; }
 
-    let videoModal, pdfModal, lightbox, lastFocus;
+    let videoModal, pdfModal, lightbox, previewModal, lastFocus;
     function buildModals() {
         videoModal = document.createElement('div');
         videoModal.className = 'modal'; videoModal.setAttribute('role', 'dialog'); videoModal.setAttribute('aria-modal', 'true'); videoModal.setAttribute('aria-label', 'Video player');
@@ -298,7 +298,16 @@
         lightbox = document.createElement('div');
         lightbox.className = 'lightbox'; lightbox.setAttribute('role', 'dialog'); lightbox.setAttribute('aria-modal', 'true'); lightbox.setAttribute('aria-label', 'Image viewer');
         lightbox.innerHTML = '<div class="lb-top"><span class="lb-count"></span><button class="modal-close lb-close" aria-label="Close viewer">' + ICON.close + '</button></div><button class="lb-nav lb-prev" aria-label="Previous image">' + ICON.prev + '</button><div class="lb-stage"><img alt=""></div><button class="lb-nav lb-next" aria-label="Next image">' + ICON.next + '</button><div class="lb-bottom"><h4></h4><p></p></div>';
-        document.body.append(videoModal, pdfModal, lightbox);
+        previewModal = document.createElement('div');
+        previewModal.className = 'modal'; previewModal.setAttribute('role', 'dialog'); previewModal.setAttribute('aria-modal', 'true'); previewModal.setAttribute('aria-label', 'Website preview');
+        previewModal.innerHTML = '<div class="modal-backdrop"></div><div class="preview-box"><div class="pv-bar"><span class="pv-title"></span><div class="pv-devices" role="group" aria-label="Preview size"><button class="active" data-device="desktop">Desktop</button><button data-device="tablet">Tablet</button><button data-device="mobile">Mobile</button></div><div class="pv-actions"><a class="btn btn--sm pv-open" target="_blank" rel="noopener">Open in new tab</a><button class="modal-close" aria-label="Close preview">' + ICON.close + '</button></div></div><div class="pv-stage" data-device="desktop"><div class="pv-frame"></div></div></div>';
+        document.body.append(videoModal, pdfModal, lightbox, previewModal);
+        $('.modal-backdrop', previewModal).addEventListener('click', closePreview);
+        $('.modal-close', previewModal).addEventListener('click', closePreview);
+        $$('.pv-devices button', previewModal).forEach(b => b.addEventListener('click', () => {
+            $$('.pv-devices button', previewModal).forEach(x => x.classList.toggle('active', x === b));
+            $('.pv-stage', previewModal).dataset.device = b.dataset.device;
+        }));
 
         $('.modal-backdrop', videoModal).addEventListener('click', closeVideo);
         $('.modal-close', videoModal).addEventListener('click', closeVideo);
@@ -309,7 +318,7 @@
         $('.lb-next', lightbox).addEventListener('click', () => stepLightbox(1));
         lightbox.addEventListener('click', e => { if (e.target.classList.contains('lb-stage') || e.target === lightbox) closeLightbox(); });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') { closeVideo(); closePdf(); closeLightbox(); }
+            if (e.key === 'Escape') { closeVideo(); closePdf(); closeLightbox(); closePreview(); }
             if (lightbox.classList.contains('open')) {
                 if (e.key === 'ArrowLeft') stepLightbox(-1);
                 if (e.key === 'ArrowRight') stepLightbox(1);
@@ -343,6 +352,29 @@
         openModal(videoModal);
     }
     function closeVideo() { if (closeModal(videoModal)) $('.modal-player', videoModal).innerHTML = ''; }
+    function openPreview(url, title) {
+        const frame = $('.pv-frame', previewModal);
+        frame.innerHTML = '';
+        const ifr = document.createElement('iframe');
+        ifr.title = (title || 'Website') + ' preview';
+        ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+        // hide the demo "back to portfolio" chip inside the embedded copy
+        ifr.addEventListener('load', () => {
+            try {
+                const d = ifr.contentDocument; const st = d.createElement('style');
+                st.textContent = '.demo-chip{display:none!important}'; d.head.appendChild(st);
+            } catch (e) {}
+        });
+        ifr.src = url;
+        frame.appendChild(ifr);
+        $('.pv-title', previewModal).textContent = title || '';
+        $('.pv-open', previewModal).href = url;
+        $$('.pv-devices button', previewModal).forEach(x => x.classList.toggle('active', x.dataset.device === 'desktop'));
+        $('.pv-stage', previewModal).dataset.device = 'desktop';
+        openModal(previewModal);
+        $('.modal-close', previewModal).focus({ preventScroll: true });
+    }
+    function closePreview() { if (previewModal && closeModal(previewModal)) $('.pv-frame', previewModal).innerHTML = ''; }
     function openPdf(src) { $('iframe', pdfModal).src = src; openModal(pdfModal); }
     function closePdf() { if (closeModal(pdfModal)) $('iframe', pdfModal).removeAttribute('src'); }
 
@@ -387,6 +419,7 @@
             { g: 'Work', t: 'Watch videos', k: 'Projects', run: nav('projects.html#videos') },
             { g: 'Work', t: 'Photography', k: 'Projects', run: nav('projects.html#photography') },
             { g: 'Work', t: 'Logo design', k: 'Projects', run: nav('projects.html#logos') },
+            { g: 'Work', t: 'Web & systems projects', k: 'Projects', run: nav('projects.html#web') },
             { g: 'Work', t: 'Slides & documents', k: 'Projects', run: nav('projects.html#documents') },
             { g: 'Actions', t: 'Toggle light / dark theme', k: 'Theme', run: toggleTheme },
             { g: 'Actions', t: 'Copy email address', k: 'Copy', run: copyEmail },
@@ -780,11 +813,12 @@
     /* =========================================================
        Page: PROJECTS
        ========================================================= */
-    function initProjects() {
+    function initProjects(introDone) {
         const grid = $('.pgrid'); if (!grid) return;
         const items = $$('.pitem', grid);
         const filters = $$('.filter');
         const docs = $('#documents');
+        const webSec = $('#web');
         const empty = $('.empty-note');
         const GAP_ROW = 8;
 
@@ -799,17 +833,22 @@
             });
         }
         // counts
-        const cats = { all: items.length };
+        const cats = { all: items.length, web: $$('.wcard:not(.wcard--cta)').length, documents: $$('.doc').length };
         items.forEach(it => { cats[it.dataset.cat] = (cats[it.dataset.cat] || 0) + 1; });
         filters.forEach(f => { const c = f.dataset.filter; const s = $('sup', f); if (s && cats[c] !== undefined) s.textContent = cats[c]; });
 
         function applyFilter(cat, animate) {
             filters.forEach(f => { const on = f.dataset.filter === cat; f.classList.toggle('active', on); f.setAttribute('aria-pressed', on); });
-            if (cat === 'documents') {
+            if (cat === 'documents' || cat === 'web') {
                 items.forEach(it => it.classList.add('is-hidden'));
                 layout();
                 if (empty) empty.style.display = 'none';
-                if (docs) setTimeout(() => scrollToEl(docs, -90), 50);
+                const target = cat === 'web' ? webSec : docs;
+                if (target) {
+                    // on first load the intro locks scrolling: wait for it to finish
+                    const ready = animate ? Promise.resolve() : (introDone || Promise.resolve()).then(() => new Promise(r => setTimeout(r, 450)));
+                    ready.then(() => scrollToEl(target, -90));
+                }
                 return;
             }
             const canFlip = animate && hasGSAP && !reduced && typeof Flip !== 'undefined';
@@ -831,7 +870,7 @@
 
         // initial
         items.forEach(it => { if (reduced || !hasGSAP) it.classList.add('in'); });
-        const hashMap = { video: 'video', cert: 'cert', logo: 'logo', graphic: 'graphic', videos: 'video', '2d-art': 'art', art: 'art', photography: 'photo', photo: 'photo', certificates: 'cert', logos: 'logo', graphics: 'graphic', documents: 'documents' };
+        const hashMap = { video: 'video', cert: 'cert', logo: 'logo', graphic: 'graphic', videos: 'video', web: 'web', systems: 'web', 'web-systems': 'web', '2d-art': 'art', art: 'art', photography: 'photo', photo: 'photo', certificates: 'cert', logos: 'logo', graphics: 'graphic', documents: 'documents' };
         const h = (location.hash || '').slice(1).toLowerCase();
         const startCat = hashMap[h] || 'all';
         layout();
@@ -979,6 +1018,12 @@
        ========================================================= */
     function boot() {
         buildModals();
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-preview]');
+            if (!b) return;
+            e.preventDefault();
+            openPreview(b.dataset.preview, b.dataset.title);
+        });
         setupTheme();
         setupNav();
         setupFooter();
@@ -1002,7 +1047,7 @@
             setupMarquees();
         }
         if (page === 'home') initHome(intro);
-        if (page === 'projects') initProjects();
+        if (page === 'projects') initProjects(intro);
         if (page === 'about') initAbout();
         if (page === 'contact') initContact();
         if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 300);

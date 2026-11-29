@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apexline Auto Works | Auto repair and detailing in Harbor Point</title>
+  <meta name="description" content="Independent auto repair and detailing in Harbor Point. Written quotes before any work, your old parts back, and a 24-month warranty. Book online in four steps.">
+  <meta name="theme-color" content="#0b0c0e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apexline Auto Works | Auto repair and detailing">
+  <meta property="og:description" content="Fixed right. Finished sharp. Priced up front. Book a service or get an instant maintenance estimate.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon (inline SVG data URI: dark tile, red gauge arc, white needle) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M7.5 23A10.5 10.5 0 1 1 24.5 23' fill='none' stroke='%23e10600' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 18L21 10' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Saira Extra Condensed (display), Saira (body), JetBrains Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Saira+Extra+Condensed:wght@600;700;800;900&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Gate reveal styles behind .js so content is visible if scripts fail -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured data: replace every value with the client's real details -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Apexline Auto Works",
+    "description": "Independent auto repair and detailing shop with written quotes, returned old parts and a 24-month warranty.",
+    "url": "https://example.com/auto-repair/",
+    "telephone": "+1-555-014-2290",
+    "email": "hello@apexline.example",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "418 Fulton Row",
+      "addressLocality": "Harbor Point",
+      "addressRegion": "OR",
+      "postalCode": "97000",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:30", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "16:00" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "2327" }
+  }
+  </script>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE: icons, gauge dial and shared gradients ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-face" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#1f2328"/><stop offset="1" stop-color="#050607"/></radialGradient>
+  </defs>
+
+  <!-- Gauge dial: 270-degree sweep, ticks via dasharray (pathLength 270) -->
+  <symbol id="g-dial" viewBox="0 0 240 240">
+    <circle class="dial__bezel" cx="120" cy="120" r="117"/>
+    <circle cx="120" cy="120" r="108" fill="url(#g-face)"/>
+    <path class="dial__minor" d="M52.1 187.9A96 96 0 1 1 187.9 187.9" pathLength="270"/>
+    <path class="dial__major" d="M54.2 185.8A93 93 0 1 1 185.8 185.8" pathLength="270"/>
+    <path class="dial__red" d="M222 140.3A104 104 0 0 1 193.5 193.5"/>
+  </symbol>
+
+  <!-- Service icons (48 grid) -->
+  <symbol id="i-diag" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M13.5 22H18l2.5-5 3.5 10 2.5-5h3"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4.5"/><circle cx="24" cy="14" r="1.2"/><circle cx="24" cy="34" r="1.2"/><circle cx="14" cy="24" r="1.2"/><circle cx="34" cy="24" r="1.2"/><path d="M35 8a20 20 0 0 1 7 16"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 48 48"><path d="M24 5S11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z"/><path d="M17 30a7 7 0 0 0 7 7"/></symbol>
+  <symbol id="i-tyre" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3"/><path d="M24 21V13M26.8 22.9l7.5-2.4M25.8 26.4l4.7 6.4M22.2 26.4l-4.7 6.4M21.2 22.9l-7.5-2.4"/></symbol>
+  <symbol id="i-ac" viewBox="0 0 48 48"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M18 9l6 5 6-5M18 39l6-5 6 5"/></symbol>
+  <symbol id="i-susp" viewBox="0 0 48 48"><path d="M24 4v8M24 36v8M14 12h20M14 36h20M14 14l20 4-20 4 20 4-20 4 20 4"/></symbol>
+  <symbol id="i-batt" viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="24" rx="3"/><path d="M12 10h6v5h-6zM30 10h6v5h-6zM13 27h6M16 24v6M30 27h6"/></symbol>
+  <symbol id="i-full" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="35" rx="3"/><path d="M18 5h12v7H18zM16 22l3 3 5-6M28 22h6M16 33l3 3 5-6M28 33h6"/></symbol>
+
+  <!-- Warning-light icons (48 grid). Battery reuses i-batt. -->
+  <symbol id="w-engine" viewBox="0 0 48 48"><path d="M5 21h5v-4h7v-5h14v5h5l4 5h4v10h-4l-4 5H17l-5-5H5z"/><path d="M20 12V8M28 12V8"/></symbol>
+  <symbol id="w-oil" viewBox="0 0 48 48"><path d="M7 24h22l6-8h6M14 24v-5h10v5M9 24v10a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V24"/><path d="M42 27s-3.5 4-3.5 6a3.5 3.5 0 0 0 7 0c0-2-3.5-6-3.5-6z"/></symbol>
+  <symbol id="w-brake" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10"/><path d="M24 18v7M24 29.6v.1M10 14a17 17 0 0 0 0 20M38 14a17 17 0 0 1 0 20"/></symbol>
+  <symbol id="w-abs" viewBox="0 0 48 48"><circle cx="24" cy="24" r="11"/><path d="M10 14a17 17 0 0 0 0 20M38 14a17 17 0 0 1 0 20"/><text x="24" y="27.5" text-anchor="middle" style="font:700 9px 'Saira',sans-serif;fill:currentColor;stroke:none;letter-spacing:.02em">ABS</text></symbol>
+  <symbol id="w-tyre" viewBox="0 0 48 48"><path d="M9 36C4 30 4 22 10 17a18 14 0 0 1 28 0c6 5 6 13 1 19l-4-4h-4l-4 4h-6l-4-4h-4z"/><path d="M24 16v8M24 28.5v.1"/></symbol>
+  <symbol id="w-temp" viewBox="0 0 48 48"><path d="M12 9a4.5 4.5 0 0 1 9 0v17a8 8 0 1 1-9 0z"/><path d="M26 12h7M26 19h7M26 29q3.5-3 7 0t7 0M26 37q3.5-3 7 0t7 0"/></symbol>
+  <symbol id="w-airbag" viewBox="0 0 48 48"><circle cx="13" cy="11" r="4.5"/><path d="M11 19h6l4 11h13M21 30l-3 11"/><circle cx="33" cy="22" r="9"/></symbol>
+  <symbol id="w-steer" viewBox="0 0 48 48"><circle cx="21" cy="27" r="15"/><circle cx="21" cy="27" r="3.5"/><path d="M6 27h11.5M24.5 27H36M21 30.5V42M41 5v10M41 19.6v.1"/></symbol>
+  <symbol id="w-dpf" viewBox="0 0 48 48"><rect x="5" y="13" width="30" height="22" rx="4"/><path d="M13 18v12M20 18v12M27 18v12"/><circle cx="41" cy="18" r="1.4"/><circle cx="43" cy="24" r="1.4"/><circle cx="41" cy="30" r="1.4"/></symbol>
+
+  <!-- UI icons (24 grid) -->
+  <symbol id="u-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="u-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="u-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="u-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="u-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.4l-5.8 3.2 1.3-6.5L2.7 9.6l6.5-.8z"/></symbol>
+  <symbol id="u-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="u-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="u-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="u-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8a2 2 0 0 0 2.8 2.8l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="u-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="u-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="u-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="u-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="u-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="u-hazard" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v5M12 17.6v.1"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- DEMO-ONLY: remove for client sites -->
+<a class="demo-chip" href="../../projects.html#web">&larr; Back to portfolio</a>
+<!-- /DEMO-ONLY -->
+
+<!-- ============ HEADER + NAV ============ -->
+<header class="site-header" id="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="Apexline Auto Works, back to top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="7" class="brand__tile"/>
+        <path d="M7.5 23A10.5 10.5 0 1 1 24.5 23" class="brand__arc"/>
+        <path d="M16 18L21 10" class="brand__needle"/>
+      </svg>
+      <span class="brand__text"><span class="brand__name">Apexline</span><span class="brand__sub">Auto works and detailing</span></span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <button class="nav__close" type="button" data-nav-close aria-label="Close menu">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#u-x"/></svg>
+      </button>
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#services">Services</a></li>
+        <li><a class="nav__link" href="#warning-lights">Warning lights</a></li>
+        <li><a class="nav__link" href="#planner">Maintenance</a></li>
+        <li><a class="nav__link" href="#detailing">Detailing</a></li>
+        <li><a class="nav__link" href="#why">Why us</a></li>
+        <li><a class="nav__link" href="#reviews">Reviews</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+      <p class="nav__call">
+        <span>Roadside, 24/7</span>
+        <a href="tel:+15550142299">(555) 014-2299</a>
+      </p>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="hdr-book" href="#booking" data-nav-book>
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#u-cal"/></svg>
+        <span class="hdr-book__t">Book</span>
+        <span class="count-badge" data-book-count hidden>0</span>
+        <span class="sr" data-book-count-sr>No services selected</span>
+      </a>
+      <button class="burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="burger__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="ruler ruler--header" aria-hidden="true"></div>
+</header>
+<div class="scrim" id="nav-scrim" hidden></div>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero t-light" id="top" aria-labelledby="hero-title">
+    <div class="hero__streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="status" role="status">
+          <span class="led" data-shop-led></span>
+          <span data-shop-status>Open now &mdash; bay available today</span>
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hl"><span>Fixed right.</span></span>
+          <span class="hl"><span>Finished sharp.</span></span>
+        </h1>
+        <p class="hero__lede">Independent auto repair and detailing in Harbor Point. You get a written quote before we touch the car, your old parts back in a box, and a 24-month warranty on every repair.</p>
+        <div class="hero__cta">
+          <a class="btn btn--red" href="#booking"><span>Book a service</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></a>
+          <a class="btn btn--ink" href="#planner"><span>Get an instant estimate</span></a>
+        </div>
+        <p class="hero__plates">
+          <span class="plate">6 service bays</span>
+          <span class="plate">Mon to Sat</span>
+          <span class="plate">Loaner cars</span>
+        </p>
+      </div>
+
+      <!-- Instrument cluster: tach needle sweeps on load and follows page scroll -->
+      <div class="cluster" data-hero-cluster>
+        <svg class="cluster__svg" viewBox="0 0 600 380" role="img" aria-label="Instrument cluster with a tachometer and temperature and fuel gauges" focusable="false">
+          <!-- temperature gauge -->
+          <g transform="translate(10 240)"><use href="#g-dial" width="104" height="104"/></g>
+          <g class="needle needle--sm" id="hero-temp" style="--a:-20deg;transform-origin:62px 292px">
+            <path d="M61 292L62 252L63 292z" class="needle__blade needle__blade--sm"/><circle cx="62" cy="292" r="4" class="needle__hub"/>
+          </g>
+          <text x="62" y="334" class="dial__cap" text-anchor="middle">TEMP</text>
+          <!-- fuel gauge -->
+          <g transform="translate(486 240)"><use href="#g-dial" width="104" height="104"/></g>
+          <g class="needle needle--sm" id="hero-fuel" style="--a:42deg;transform-origin:538px 292px">
+            <path d="M537 292L538 252L539 292z" class="needle__blade needle__blade--sm"/><circle cx="538" cy="292" r="4" class="needle__hub"/>
+          </g>
+          <text x="538" y="334" class="dial__cap" text-anchor="middle">FUEL</text>
+          <!-- main tachometer -->
+          <use href="#g-dial" x="124" y="24" width="352" height="352"/>
+          <g class="dial__nums" text-anchor="middle" dominant-baseline="central">
+            <text x="225" y="275">0</text><text x="196" y="221">1</text><text x="202" y="159">2</text>
+            <text x="241" y="112">3</text><text x="300" y="94">4</text><text x="359" y="112">5</text>
+            <text x="398" y="159">6</text><text x="404" y="221" class="is-red">7</text><text x="375" y="275" class="is-red">8</text>
+          </g>
+          <text x="300" y="290" class="dial__cap" text-anchor="middle">RPM x1000</text>
+          <rect x="262" y="236" width="76" height="30" rx="6" class="readout"/>
+          <text x="300" y="251.5" class="readout__t" id="hero-rpm" text-anchor="middle" dominant-baseline="central">0.9</text>
+          <circle cx="272" cy="316" r="5" class="lamp-dot lamp-dot--green"/>
+          <circle cx="300" cy="316" r="5" class="lamp-dot lamp-dot--amber"/>
+          <circle cx="328" cy="316" r="5" class="lamp-dot"/>
+          <g class="needle" id="hero-needle" style="--a:-105deg;transform-origin:300px 200px">
+            <path d="M296 200L300 64L304 200z" class="needle__blade"/>
+            <path d="M296 200h8l-1 26h-6z" class="needle__blade"/>
+            <circle cx="300" cy="200" r="15" class="needle__cap"/><circle cx="300" cy="200" r="5" class="needle__hub"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Road: car drives in, wheels spin -->
+    <div class="hero__road">
+      <div class="wrap hero__roadwrap">
+        <div class="media hero__car">
+          <svg viewBox="0 0 660 220" role="img" aria-label="Side profile of a sports coupe on the road" focusable="false">
+            <defs>
+              <linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31353d"/><stop offset=".5" stop-color="#14161a"/><stop offset="1" stop-color="#07080a"/></linearGradient>
+              <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa4b1"/><stop offset="1" stop-color="#363b43"/></linearGradient>
+              <radialGradient id="g-rim"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#7d8591"/></radialGradient>
+            </defs>
+            <ellipse cx="330" cy="205" rx="300" ry="7" fill="#000" opacity=".28"/>
+            <path d="M40 148C36 128 44 112 70 106L150 94C190 64 235 48 300 46C340 44 380 66 420 90L520 108C560 112 590 120 604 138L612 150C614 160 606 164 596 164L528 164A48 48 0 0 0 432 164L198 164A48 48 0 0 0 102 164L52 164C44 164 40 158 40 148Z" fill="url(#g-body)"/>
+            <path d="M172 91C205 68 245 56 300 54L346 54C368 58 390 76 406 90Z" fill="url(#g-glass)"/>
+            <path d="M296 54L296 92" stroke="#0b0c0e" stroke-width="5"/>
+            <path d="M150 94C190 64 235 48 300 46C340 44 380 66 420 90" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+            <path d="M70 134L504 128L512 134L72 142z" style="fill:var(--red)"/>
+            <path d="M298 96L296 158" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+            <rect x="268" y="108" width="22" height="4" rx="2" fill="#aeb5be"/>
+            <path d="M410 90l16 6-16 2z" fill="#14161a"/>
+            <path d="M572 122L602 129L597 135L565 130z" fill="#f4f6f8"/>
+            <path d="M42 121L67 115L67 122L45 130z" style="fill:var(--red)"/>
+            <path d="M48 104L88 98L88 101L50 108z" fill="#07080a"/>
+            <g class="wheel">
+              <circle cx="150" cy="164" r="45" fill="#050607"/>
+              <circle cx="150" cy="164" r="38" fill="#0d0e10" stroke="#23262b" stroke-width="3"/>
+              <circle cx="150" cy="164" r="27" fill="url(#g-rim)"/>
+              <path d="M150 164m-27 0a27 27 0 0 1 12-22" fill="none" style="stroke:var(--red)" stroke-width="5" stroke-linecap="round"/>
+              <g class="spin" style="transform-origin:150px 164px" stroke="#2b2f36" stroke-width="5" stroke-linecap="round">
+                <path d="M150 164L150 143M150 164L170 157.5M150 164L162.4 181M150 164L137.6 181M150 164L130 157.5"/>
+              </g>
+              <circle cx="150" cy="164" r="6" fill="#14161a"/>
+            </g>
+            <g class="wheel">
+              <circle cx="480" cy="164" r="45" fill="#050607"/>
+              <circle cx="480" cy="164" r="38" fill="#0d0e10" stroke="#23262b" stroke-width="3"/>
+              <circle cx="480" cy="164" r="27" fill="url(#g-rim)"/>
+              <path d="M480 164m-27 0a27 27 0 0 1 12-22" fill="none" style="stroke:var(--red)" stroke-width="5" stroke-linecap="round"/>
+              <g class="spin" style="transform-origin:480px 164px" stroke="#2b2f36" stroke-width="5" stroke-linecap="round">
+                <path d="M480 164L480 143M480 164L500 157.5M480 164L492.4 181M480 164L467.6 181M480 164L460 157.5"/>
+              </g>
+              <circle cx="480" cy="164" r="6" fill="#14161a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="road__line" aria-hidden="true"></div>
+      <div class="checker" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="trust t-dark" aria-labelledby="trust-h">
+    <div class="wrap">
+      <h2 class="sr" id="trust-h">Apexline by the numbers</h2>
+      <ul class="trust__odos" data-stagger>
+        <li data-reveal>
+          <div class="odo" data-count="14820" role="img" aria-label="14,820 cars serviced">14,820</div>
+          <p>cars serviced</p>
+        </li>
+        <li data-reveal>
+          <div class="odo" data-count="17" role="img" aria-label="17 years in business">17</div>
+          <p>years on Fulton Row</p>
+        </li>
+        <li data-reveal>
+          <div class="odo" data-count="24" role="img" aria-label="24 months warranty">24</div>
+          <p>months parts and labour warranty</p>
+        </li>
+        <li data-reveal>
+          <div class="odo" data-count="2140" role="img" aria-label="2,140 five-star reviews">2,140</div>
+          <p>five-star reviews</p>
+        </li>
+      </ul>
+      <ul class="certs" aria-label="Certifications" data-stagger>
+        <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-shield"/></svg><span><strong>Master-certified technicians</strong>Every lead tech holds eight-area certification</span></li>
+        <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-wrench"/></svg><span><strong>Licensed repair facility</strong>State licence AR-20481</span></li>
+        <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-check"/></svg><span><strong>Hybrid and EV trained</strong>High-voltage safe, with insulated tooling</span></li>
+        <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><span><strong>Accredited detailers</strong>Ceramic coating installer certified</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="sec t-light" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="services-h">What we fix every day</h2>
+        <p>Prices start at the figure shown and include parts, labour and a written quote. Add the jobs you need and they carry straight into the booking form.</p>
+      </header>
+
+      <ul class="svc-grid" data-stagger>
+        <li class="svc" data-reveal data-service="diagnostics" data-name="Diagnostics" data-from="89" data-to="149" data-hours="1">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-diag"/></svg></div>
+          <h3 id="svc-diagnostics">Diagnostics</h3>
+          <p>Full-system scan, live data review and a written fault report. The fee is credited if you go ahead with the repair.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>89</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 1 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-diagnostics">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="brakes" data-name="Brakes" data-from="189" data-to="640" data-hours="2.5">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-brake"/></svg></div>
+          <h3 id="svc-brakes">Brakes</h3>
+          <p>Pads, rotors, calipers and fluid. We measure and show you the pad thickness before we replace anything.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>189</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 2.5 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-brakes">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="oil" data-name="Oil and fluids" data-from="79" data-to="139" data-hours="0.75">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-oil"/></svg></div>
+          <h3 id="svc-oil">Oil and fluids</h3>
+          <p>Full synthetic oil, new filter and a 21-point fluid top-up, including coolant, brake and washer fluid.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>79</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 45 min</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-oil">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="tyres" data-name="Tyres and alignment" data-from="119" data-to="780" data-hours="1.5">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tyre"/></svg></div>
+          <h3 id="svc-tyres">Tyres and alignment</h3>
+          <p>Supply and fit, balancing, rotation and four-wheel laser alignment with a printed before-and-after sheet.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>119</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 1.5 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-tyres">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="ac" data-name="Air-con" data-from="129" data-to="420" data-hours="1.5">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ac"/></svg></div>
+          <h3 id="svc-ac">Air-con</h3>
+          <p>Regas, leak test with UV dye, compressor check and a fresh cabin filter, so it blows cold before summer does.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>129</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 1.5 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-ac">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="suspension" data-name="Suspension and steering" data-from="240" data-to="1150" data-hours="3">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-susp"/></svg></div>
+          <h3 id="svc-suspension">Suspension and steering</h3>
+          <p>Shocks, struts, bushings, ball joints and power-steering faults. Fixes the clunk, the pull and the float.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>240</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 3 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-suspension">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="battery" data-name="Battery and electrical" data-from="99" data-to="480" data-hours="1">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-batt"/></svg></div>
+          <h3 id="svc-battery">Battery and electrical</h3>
+          <p>Load test, replacement, alternator and starter work, plus parasitic-drain hunting for the mystery flat battery.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>99</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 1 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-battery">Add to booking</button>
+        </li>
+        <li class="svc" data-reveal data-service="full" data-name="Full service" data-from="249" data-to="489" data-hours="3">
+          <div class="svc__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-full"/></svg></div>
+          <h3 id="svc-full">Full service</h3>
+          <p>A 60-point inspection with oil, filters, plugs and a road test. You get a traffic-light report of what is fine and what is not.</p>
+          <dl class="svc__meta">
+            <div><dt class="sr">Price</dt><dd class="mono">from <span data-cur>$</span>249</dd></div>
+            <div><dt class="sr">Time</dt><dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg>about 3 hr</dd></div>
+          </dl>
+          <button class="tg svc__add" type="button" aria-pressed="false" aria-describedby="svc-full">Add to booking</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD WARNING LIGHT GUIDE ============ -->
+  <section class="sec sec--panel t-dark" id="warning-lights" aria-labelledby="warn-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="warn-h">What is that light telling you?</h2>
+        <p>Pick a warning light on the cluster below. We explain it in plain language, tell you how urgent it is and what to do next.</p>
+      </header>
+
+      <div class="cluster2" id="cluster" data-reveal>
+        <svg class="cluster2__gauge" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#g-dial" width="240" height="240"/>
+          <g class="dial__nums dial__nums--sm" text-anchor="middle" dominant-baseline="central">
+            <text x="68" y="172">0</text><text x="47" y="134">20</text><text x="52" y="92">40</text><text x="79" y="58">60</text><text x="120" y="46">80</text>
+            <text x="161" y="58">100</text><text x="188" y="92">120</text><text x="193" y="134" class="is-red">140</text><text x="172" y="172" class="is-red">160</text>
+          </g>
+          <text x="120" y="190" class="dial__cap" text-anchor="middle">MPH</text>
+          <g class="needle" id="cl-speed" style="--a:-135deg;transform-origin:120px 120px"><path d="M118 120L120 36L122 120z" class="needle__blade"/><circle cx="120" cy="120" r="9" class="needle__cap"/><circle cx="120" cy="120" r="3" class="needle__hub"/></g>
+        </svg>
+
+        <div class="cluster2__lights" id="lamp-grid" role="group" aria-label="Dashboard warning lights">
+          <button class="lamp" type="button" data-warning="check-engine" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-engine"/></svg><span>Check engine</span></button>
+          <button class="lamp" type="button" data-warning="oil-pressure" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-oil"/></svg><span>Oil pressure</span></button>
+          <button class="lamp" type="button" data-warning="battery" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-batt"/></svg><span>Battery</span></button>
+          <button class="lamp" type="button" data-warning="brake" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-brake"/></svg><span>Brake</span></button>
+          <button class="lamp" type="button" data-warning="abs" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-abs"/></svg><span>ABS</span></button>
+          <button class="lamp" type="button" data-warning="tyre-pressure" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-tyre"/></svg><span>Tyre pressure</span></button>
+          <button class="lamp" type="button" data-warning="temperature" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-temp"/></svg><span>Temperature</span></button>
+          <button class="lamp" type="button" data-warning="airbag" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-airbag"/></svg><span>Airbag</span></button>
+          <button class="lamp" type="button" data-warning="power-steering" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-steer"/></svg><span>Power steering</span></button>
+          <button class="lamp" type="button" data-warning="dpf" aria-pressed="false" aria-controls="warning-panel"><svg class="ico" aria-hidden="true" focusable="false"><use href="#w-dpf"/></svg><span>Diesel filter</span></button>
+        </div>
+
+        <svg class="cluster2__gauge cluster2__gauge--r" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <use href="#g-dial" width="240" height="240"/>
+          <g class="dial__nums dial__nums--sm" text-anchor="middle" dominant-baseline="central">
+            <text x="68" y="172">0</text><text x="47" y="134">1</text><text x="52" y="92">2</text><text x="79" y="58">3</text><text x="120" y="46">4</text>
+            <text x="161" y="58">5</text><text x="188" y="92">6</text><text x="193" y="134" class="is-red">7</text><text x="172" y="172" class="is-red">8</text>
+          </g>
+          <text x="120" y="190" class="dial__cap" text-anchor="middle">RPM x1000</text>
+          <g class="needle" id="cl-tach" style="--a:-135deg;transform-origin:120px 120px"><path d="M118 120L120 36L122 120z" class="needle__blade"/><circle cx="120" cy="120" r="9" class="needle__cap"/><circle cx="120" cy="120" r="3" class="needle__hub"/></g>
+        </svg>
+      </div>
+
+      <div class="warn-panel" id="warning-panel" aria-live="polite">
+        <p class="warn-panel__empty">Select a warning light to see what it means and what to do.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAINTENANCE PLANNER ============ -->
+  <section class="sec t-light" id="planner" aria-labelledby="plan-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="plan-h">What is your car due for?</h2>
+        <p>Slide to your odometer reading. The timeline shows what manufacturers typically call for at that mileage, with a rough cost for each job.</p>
+      </header>
+
+      <div class="planner" data-reveal>
+        <div class="planner__ctl">
+          <label class="planner__label" for="plan-range">Odometer reading</label>
+          <div class="odo-read" aria-hidden="true">
+            <span class="odo-read__digits mono" id="plan-odo">045,000</span>
+            <span class="odo-read__unit" id="plan-unit">mi</span>
+          </div>
+          <input class="range" id="plan-range" type="range" min="0" max="120000" step="5000" value="45000" aria-describedby="plan-sum">
+          <div class="range__scale mono" aria-hidden="true"><span>0</span><span>30k</span><span>60k</span><span>90k</span><span>120k</span></div>
+        </div>
+
+        <div class="planner__lanes" id="plan-lanes" aria-hidden="true"></div>
+
+        <div class="planner__sum" id="plan-sum">
+          <h3 id="plan-due-h">Due at this visit</h3>
+          <ul class="due" id="plan-due" aria-labelledby="plan-due-h"></ul>
+          <p class="planner__total">Estimated total <strong class="mono" id="plan-total">$0</strong></p>
+          <p class="planner__note" id="plan-note">Rough guide for a typical car. Your quote is confirmed in writing before any work starts.</p>
+          <button class="btn btn--red" type="button" id="plan-book"><span>Book this package</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKING WIDGET ============ -->
+  <section class="sec sec--panel t-dark" id="booking" aria-labelledby="booking-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="booking-h">Book your service</h2>
+        <p>Four quick steps. No payment now and no obligation. We confirm by text or email within the hour.</p>
+      </header>
+
+      <noscript><p class="notice">The booking form needs JavaScript. Call <a href="tel:+15550142290">(555) 014-2290</a> and we will book you in by phone.</p></noscript>
+
+      <div class="booking" data-booking>
+        <div class="booking__main t-light">
+          <ol class="steps" aria-label="Booking progress">
+            <li class="steps__i is-current" data-step-i="1" aria-current="step"><span class="steps__n mono">1</span><span class="steps__t">Vehicle</span></li>
+            <li class="steps__i" data-step-i="2"><span class="steps__n mono">2</span><span class="steps__t">Services</span></li>
+            <li class="steps__i" data-step-i="3"><span class="steps__n mono">3</span><span class="steps__t">Day and time</span></li>
+            <li class="steps__i" data-step-i="4"><span class="steps__n mono">4</span><span class="steps__t">Your details</span></li>
+          </ol>
+          <div class="speedbar" aria-hidden="true"><i id="bk-progress"></i></div>
+
+          <form id="booking-form" novalidate>
+            <!-- Step 1: vehicle -->
+            <section class="step" data-step="1" aria-labelledby="bk-h1">
+              <h3 class="step__h" id="bk-h1" tabindex="-1">Tell us about your vehicle</h3>
+              <div class="fields fields--3">
+                <div class="field">
+                  <label for="bk-make">Make</label>
+                  <select id="bk-make" name="make" required aria-describedby="bk-make-err"><option value="">Select make</option></select>
+                  <p class="field__err" id="bk-make-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="bk-model">Model</label>
+                  <select id="bk-model" name="model" required disabled aria-describedby="bk-model-err"><option value="">Choose a make first</option></select>
+                  <p class="field__err" id="bk-model-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="bk-year">Year</label>
+                  <select id="bk-year" name="year" required aria-describedby="bk-year-err"><option value="">Select year</option></select>
+                  <p class="field__err" id="bk-year-err" hidden></p>
+                </div>
+              </div>
+              <div class="field field--plate">
+                <label for="bk-plate">Number plate</label>
+                <div class="plate-input">
+                  <span class="plate-input__state" aria-hidden="true">Harbor State</span>
+                  <input id="bk-plate" name="plate" type="text" inputmode="text" autocomplete="off" maxlength="8" placeholder="ABC 123" required aria-describedby="bk-plate-hint bk-plate-err" spellcheck="false">
+                </div>
+                <p class="field__hint" id="bk-plate-hint">Letters and numbers only, up to 8. We use it to pull up your service history.</p>
+                <p class="field__err" id="bk-plate-err" hidden></p>
+              </div>
+            </section>
+
+            <!-- Step 2: services -->
+            <section class="step" data-step="2" aria-labelledby="bk-h2" hidden>
+              <h3 class="step__h" id="bk-h2" tabindex="-1">What does it need?</h3>
+              <p class="step__lead">Services you added above are already ticked. Tick as many as you like.</p>
+              <fieldset class="picks">
+                <legend class="sr">Services</legend>
+                <div class="picks__list" id="pick-list"></div>
+                <p class="field__err" id="bk-services-err" hidden></p>
+              </fieldset>
+              <p class="estimate" aria-live="polite">
+                <span>Running estimate</span>
+                <strong class="mono" id="bk-est">$0</strong>
+                <span class="estimate__time" id="bk-time">0 min in the bay</span>
+              </p>
+            </section>
+
+            <!-- Step 3: day and time -->
+            <section class="step" data-step="3" aria-labelledby="bk-h3" hidden>
+              <h3 class="step__h" id="bk-h3" tabindex="-1">Pick a drop-off day and time</h3>
+              <fieldset class="dayset">
+                <legend>Day <span class="dayset__hint">(closed Sundays)</span></legend>
+                <div class="days-wrap"><div class="days" id="day-list"></div></div>
+              </fieldset>
+              <fieldset class="dayset">
+                <legend>Drop-off time</legend>
+                <div class="slots" id="slot-list"><p class="slots__empty">Pick a day to see times.</p></div>
+              </fieldset>
+              <p class="field__err" id="bk-when-err" hidden></p>
+              <fieldset class="methods">
+                <legend>How would you like to do it?</legend>
+                <label class="method">
+                  <input type="radio" name="method" value="wait" checked>
+                  <span class="method__body"><strong>Wait while we service it</strong><span>Lounge with coffee and Wi-Fi. Best for jobs under 3 hours.</span></span>
+                  <span class="method__price mono">Free</span>
+                </label>
+                <label class="method">
+                  <input type="radio" name="method" value="drop">
+                  <span class="method__body"><strong>Drop and collect</strong><span>Leave the keys, we text you when it is ready.</span></span>
+                  <span class="method__price mono">Free</span>
+                </label>
+                <label class="method">
+                  <input type="radio" name="method" value="pickup">
+                  <span class="method__body"><strong>Pick-up service</strong><span>We collect and return it within 10 miles of the shop.</span></span>
+                  <span class="method__price mono" id="pickup-price">+$25</span>
+                </label>
+              </fieldset>
+            </section>
+
+            <!-- Step 4: contact -->
+            <section class="step" data-step="4" aria-labelledby="bk-h4" hidden>
+              <h3 class="step__h" id="bk-h4" tabindex="-1">Where do we send the confirmation?</h3>
+              <div class="fields fields--2">
+                <div class="field">
+                  <label for="bk-name">Full name</label>
+                  <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+                  <p class="field__err" id="bk-name-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="bk-phone">Mobile number</label>
+                  <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="bk-phone-err">
+                  <p class="field__err" id="bk-phone-err" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bk-email">Email</label>
+                <input id="bk-email" name="email" type="email" autocomplete="email" required aria-describedby="bk-email-err">
+                <p class="field__err" id="bk-email-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="bk-notes">Anything we should know? <span class="opt">(optional)</span></label>
+                <textarea id="bk-notes" name="notes" rows="3" placeholder="Noises, when it happens, anything you have already tried"></textarea>
+              </div>
+              <div class="field field--check">
+                <label class="check">
+                  <input type="checkbox" id="bk-consent" name="consent" required aria-describedby="bk-consent-err">
+                  <span>I agree to be contacted about this booking.</span>
+                </label>
+                <p class="field__err" id="bk-consent-err" hidden></p>
+              </div>
+            </section>
+
+            <div class="booking__nav">
+              <button class="btn btn--ghost" type="button" id="bk-back" hidden><span>Back</span></button>
+              <button class="btn btn--red" type="button" id="bk-next"><span>Continue</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></button>
+            </div>
+          </form>
+
+          <!-- Confirmation -->
+          <div class="done" id="bk-done" tabindex="-1" hidden>
+            <svg class="done__gauge" viewBox="0 0 200 116" aria-hidden="true" focusable="false">
+              <path class="done__track" d="M20 104A80 80 0 0 1 180 104" pathLength="100"/>
+              <path class="done__fill" id="bk-gauge" d="M20 104A80 80 0 0 1 180 104" pathLength="100"/>
+              <text x="100" y="98" text-anchor="middle" class="done__pct mono">100%</text>
+            </svg>
+            <h3 class="done__h">You are booked in</h3>
+            <p class="done__ref">Reference <strong class="mono plate" id="bk-ref">APX-000000</strong></p>
+            <dl class="done__sum" id="bk-done-sum"></dl>
+            <p class="done__note">A confirmation has been sent to your email and phone. Need to change something? Call (555) 014-2290.</p>
+            <div class="done__actions">
+              <a class="btn btn--ink" id="bk-ics" href="#" download="apexline-booking.ics"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-download"/></svg><span>Add to calendar</span></a>
+              <button class="btn btn--ghost" type="button" id="bk-again"><span>Book another visit</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="booking__sum" aria-labelledby="sum-h">
+          <h3 id="sum-h">Your booking</h3>
+          <dl class="sum">
+            <div><dt>Vehicle</dt><dd id="sum-vehicle">Not chosen yet</dd></div>
+            <div><dt>Services</dt><dd><ul id="sum-services"><li class="muted">None selected</li></ul></dd></div>
+            <div><dt>Drop-off</dt><dd id="sum-when">Not chosen yet</dd></div>
+          </dl>
+          <p class="sum__est">Estimate <strong class="mono" id="sum-est">$0</strong></p>
+          <p class="sum__time" id="sum-time">0 min in the bay</p>
+          <p class="sum__fine">Final price is confirmed in writing before any work starts.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DETAILING PACKAGES ============ -->
+  <section class="sec t-light" id="detailing" aria-labelledby="detail-h" data-mode="ext">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="detail-h">Detailing that shows</h2>
+        <p>Three levels of care for the outside or the inside. Choose your vehicle size and the prices update.</p>
+      </header>
+
+      <div class="toggles" data-reveal>
+        <fieldset class="seg">
+          <legend class="sr">Vehicle size</legend>
+          <label><input type="radio" name="dsize" value="0"><span>Compact</span></label>
+          <label><input type="radio" name="dsize" value="1" checked><span>Sedan or SUV</span></label>
+          <label><input type="radio" name="dsize" value="2"><span>Large</span></label>
+        </fieldset>
+        <fieldset class="seg">
+          <legend class="sr">Exterior or interior</legend>
+          <label><input type="radio" name="dmode" value="ext" checked><span>Exterior</span></label>
+          <label><input type="radio" name="dmode" value="int"><span>Interior</span></label>
+        </fieldset>
+      </div>
+      <p class="sr" id="detail-live" role="status" aria-live="polite"></p>
+
+      <div class="tiers" data-stagger>
+        <!-- Prices per size are Compact, Sedan or SUV, Large (data-ext and data-int); hours per mode (data-hours) -->
+        <article class="tier" data-reveal data-tier="express" data-name="Express" data-ext="59,69,89" data-int="69,79,99" data-hours="1.5,1.5">
+          <header>
+            <h3>Express</h3>
+            <p>A fast, careful refresh between big details.</p>
+          </header>
+          <p class="tier__price"><span class="tier__from">from</span> <strong class="mono"><span data-cur>$</span><span class="tier__amt">69</span></strong></p>
+          <p class="tier__time"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg><span class="tier__hrs">about 1.5 hr</span></p>
+          <div class="feat" data-for="ext"><ul>
+            <li class="yes"><span class="sr">Included: </span>Hand wash and dry</li>
+            <li class="yes"><span class="sr">Included: </span>Wheel faces and tyre dressing</li>
+            <li class="yes"><span class="sr">Included: </span>Spray sealant, 3 months</li>
+            <li class="no"><span class="sr">Not included: </span>Iron fallout decontamination</li>
+            <li class="no"><span class="sr">Not included: </span>Clay bar smoothing</li>
+            <li class="no"><span class="sr">Not included: </span>Machine polish</li>
+            <li class="no"><span class="sr">Not included: </span>Multi-stage paint correction</li>
+            <li class="no"><span class="sr">Not included: </span>Ceramic coating, 2 years</li>
+          </ul></div>
+          <div class="feat" data-for="int"><ul>
+            <li class="yes"><span class="sr">Included: </span>Vacuum seats, carpets and mats</li>
+            <li class="yes"><span class="sr">Included: </span>Dash, console and door cards wiped</li>
+            <li class="yes"><span class="sr">Included: </span>Interior glass</li>
+            <li class="no"><span class="sr">Not included: </span>Steam clean of vents and cup holders</li>
+            <li class="no"><span class="sr">Not included: </span>Leather clean and condition</li>
+            <li class="no"><span class="sr">Not included: </span>Carpet and upholstery shampoo</li>
+            <li class="no"><span class="sr">Not included: </span>Ozone odour removal</li>
+            <li class="no"><span class="sr">Not included: </span>Fabric and leather protectant</li>
+          </ul></div>
+          <button class="tg tier__add" type="button" aria-pressed="false">Add to booking</button>
+        </article>
+
+        <article class="tier tier--feat" data-reveal data-tier="signature" data-name="Signature" data-ext="189,229,289" data-int="179,219,279" data-hours="4,4">
+          <span class="tier__flag">Most booked</span>
+          <header>
+            <h3>Signature</h3>
+            <p>The full clean and one-stage polish most cars need once a year.</p>
+          </header>
+          <p class="tier__price"><span class="tier__from">from</span> <strong class="mono"><span data-cur>$</span><span class="tier__amt">229</span></strong></p>
+          <p class="tier__time"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg><span class="tier__hrs">about 4 hr</span></p>
+          <div class="feat" data-for="ext"><ul>
+            <li class="yes"><span class="sr">Included: </span>Hand wash and dry</li>
+            <li class="yes"><span class="sr">Included: </span>Wheel faces and tyre dressing</li>
+            <li class="yes"><span class="sr">Included: </span>Spray sealant, 3 months</li>
+            <li class="yes"><span class="sr">Included: </span>Iron fallout decontamination</li>
+            <li class="yes"><span class="sr">Included: </span>Clay bar smoothing</li>
+            <li class="yes"><span class="sr">Included: </span>Machine polish</li>
+            <li class="no"><span class="sr">Not included: </span>Multi-stage paint correction</li>
+            <li class="no"><span class="sr">Not included: </span>Ceramic coating, 2 years</li>
+          </ul></div>
+          <div class="feat" data-for="int"><ul>
+            <li class="yes"><span class="sr">Included: </span>Vacuum seats, carpets and mats</li>
+            <li class="yes"><span class="sr">Included: </span>Dash, console and door cards wiped</li>
+            <li class="yes"><span class="sr">Included: </span>Interior glass</li>
+            <li class="yes"><span class="sr">Included: </span>Steam clean of vents and cup holders</li>
+            <li class="yes"><span class="sr">Included: </span>Leather clean and condition</li>
+            <li class="yes"><span class="sr">Included: </span>Carpet and upholstery shampoo</li>
+            <li class="no"><span class="sr">Not included: </span>Ozone odour removal</li>
+            <li class="no"><span class="sr">Not included: </span>Fabric and leather protectant</li>
+          </ul></div>
+          <button class="tg tier__add" type="button" aria-pressed="false">Add to booking</button>
+        </article>
+
+        <article class="tier" data-reveal data-tier="showroom" data-name="Showroom" data-ext="449,529,659" data-int="389,459,579" data-hours="8,7">
+          <header>
+            <h3>Showroom</h3>
+            <p>Paint correction and long-term protection. Leave it with us for the day.</p>
+          </header>
+          <p class="tier__price"><span class="tier__from">from</span> <strong class="mono"><span data-cur>$</span><span class="tier__amt">529</span></strong></p>
+          <p class="tier__time"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg><span class="tier__hrs">about 8 hr</span></p>
+          <div class="feat" data-for="ext"><ul>
+            <li class="yes"><span class="sr">Included: </span>Hand wash and dry</li>
+            <li class="yes"><span class="sr">Included: </span>Wheel faces and tyre dressing</li>
+            <li class="no"><span class="sr">Not included: </span>Spray sealant (ceramic replaces it)</li>
+            <li class="yes"><span class="sr">Included: </span>Iron fallout decontamination</li>
+            <li class="yes"><span class="sr">Included: </span>Clay bar smoothing</li>
+            <li class="yes"><span class="sr">Included: </span>Machine polish</li>
+            <li class="yes"><span class="sr">Included: </span>Multi-stage paint correction</li>
+            <li class="yes"><span class="sr">Included: </span>Ceramic coating, 2 years</li>
+          </ul></div>
+          <div class="feat" data-for="int"><ul>
+            <li class="yes"><span class="sr">Included: </span>Vacuum seats, carpets and mats</li>
+            <li class="yes"><span class="sr">Included: </span>Dash, console and door cards wiped</li>
+            <li class="yes"><span class="sr">Included: </span>Interior glass</li>
+            <li class="yes"><span class="sr">Included: </span>Steam clean of vents and cup holders</li>
+            <li class="yes"><span class="sr">Included: </span>Leather clean and condition</li>
+            <li class="yes"><span class="sr">Included: </span>Carpet and upholstery shampoo</li>
+            <li class="yes"><span class="sr">Included: </span>Ozone odour removal</li>
+            <li class="yes"><span class="sr">Included: </span>Fabric and leather protectant</li>
+          </ul></div>
+          <button class="tg tier__add" type="button" aria-pressed="false">Add to booking</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section class="sec sec--panel t-dark" id="results" aria-labelledby="ba-h">
+    <div class="wrap ba-wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="ba-h">Swirls out, depth in</h2>
+        <p>A six-hour paint correction on a ten-year-old daily driver. Drag the handle, or focus it and use the arrow keys.</p>
+      </header>
+
+      <div class="ba" id="ba" data-reveal>
+        <!-- Swap each scene's <svg> for an <img> of the same framing to use real photos -->
+        <div class="media ba__scene ba__scene--before">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Car door panel before correction: dull paint covered in fine swirl scratches" focusable="false">
+            <defs>
+              <linearGradient id="ba-paint-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b1511"/><stop offset=".5" stop-color="#6a1a16"/><stop offset="1" stop-color="#4d1512"/></linearGradient>
+              <radialGradient id="ba-haze" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9c9c0" stop-opacity=".55"/><stop offset="1" stop-color="#d9c9c0" stop-opacity=".12"/></radialGradient>
+              <pattern id="ba-swirl" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+                <g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8">
+                  <circle cx="30" cy="34" r="26"/><circle cx="34" cy="30" r="20"/><circle cx="84" cy="80" r="30"/><circle cx="90" cy="76" r="22"/><circle cx="88" cy="22" r="16"/><circle cx="24" cy="92" r="18"/><circle cx="28" cy="96" r="11"/>
+                </g>
+              </pattern>
+            </defs>
+            <rect width="800" height="500" fill="#14161a"/>
+            <path d="M0 120C120 90 300 80 480 92S720 110 800 130V420C650 440 420 450 220 440S60 430 0 410Z" fill="url(#ba-paint-b)"/>
+            <path d="M0 120C120 90 300 80 480 92S720 110 800 130V420C650 440 420 450 220 440S60 430 0 410Z" fill="url(#ba-haze)"/>
+            <path d="M0 120C120 90 300 80 480 92S720 110 800 130V420C650 440 420 450 220 440S60 430 0 410Z" fill="url(#ba-swirl)" opacity=".85"/>
+            <path d="M0 250C200 230 520 232 800 262" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+            <path d="M0 252C200 232 520 234 800 264" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="media ba__scene ba__scene--after">
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Same door panel after correction: deep mirror gloss reflecting a soft light" focusable="false">
+            <defs>
+              <linearGradient id="ba-paint-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4140c"/><stop offset=".5" stop-color="#8f0b07"/><stop offset="1" stop-color="#4a0604"/></linearGradient>
+              <linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="#14161a"/>
+            <path d="M0 120C120 90 300 80 480 92S720 110 800 130V420C650 440 420 450 220 440S60 430 0 410Z" fill="url(#ba-paint-a)"/>
+            <path d="M40 140C180 112 340 108 500 116S700 130 780 150L780 190C640 172 480 160 320 162S110 176 40 190Z" fill="url(#ba-sky)" opacity=".7"/>
+            <path d="M0 330C200 300 520 306 800 340V420C650 440 420 450 220 440S60 430 0 410Z" fill="#000" opacity=".28"/>
+            <path d="M0 250C200 230 520 232 800 262" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/>
+            <path d="M0 252C200 232 520 234 800 264" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+            <g stroke="#fff" stroke-linecap="round"><path d="M600 214h46M623 191v46M607 198l32 32M639 198l-32 32" stroke-opacity=".85" stroke-width="2"/></g>
+            <circle cx="623" cy="214" r="5" fill="#fff"/>
+          </svg>
+        </div>
+        <span class="ba__tag ba__tag--l">Before</span>
+        <span class="ba__tag ba__tag--r">After</span>
+        <input class="ba__range" id="ba-range" type="range" min="0" max="100" step="1" value="50" aria-label="Before and after comparison position">
+        <div class="ba__handle" aria-hidden="true"><span class="ba__knob"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section class="sec t-light" id="why" aria-labelledby="why-h">
+    <div class="wrap why">
+      <div class="why__copy">
+        <header class="sec-head" data-reveal>
+          <h2 id="why-h">Nothing under the bonnet we cannot show you</h2>
+          <p>Most complaints about garages come down to surprise bills and parts nobody saw. We built the shop around fixing both.</p>
+        </header>
+        <ul class="principles" data-stagger>
+          <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-tag"/></svg><div><h3>Quote first, in writing</h3><p>Every line has a part number and a price. If we find more, we call before we spend a cent of yours.</p></div></li>
+          <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-eye"/></svg><div><h3>Old parts come home with you</h3><p>Ask to see the worn part, or take it in the box. Proof the job was needed and done.</p></div></li>
+          <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-shield"/></svg><div><h3>24 months, 24,000 miles</h3><p>Parts and labour, honoured at any of our bays. If it fails, we fix it again at no charge.</p></div></li>
+          <li data-reveal><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-clock"/></svg><div><h3>Kept in the loop</h3><p>Photo updates by text while the car is on the lift, and a pick-up time we actually hit.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="receipt" id="receipt" data-reveal aria-labelledby="rc-h">
+        <header class="receipt__head">
+          <h3 id="rc-h">Show me the old part</h3>
+          <p class="mono">Quote AQ-20418 &middot; Honda CR-V &middot; front brakes</p>
+        </header>
+        <ul class="receipt__lines">
+          <li class="rc-line" data-price="64"><span class="rc-line__n">Front brake pads, ceramic (set)<small class="mono">BP-2231-F</small></span><span class="rc-line__p mono"></span></li>
+          <li class="rc-line" data-price="118"><span class="rc-line__n">Front rotors, coated (pair)<small class="mono">RT-9082</small></span><span class="rc-line__p mono"></span></li>
+          <li class="rc-line" data-price="172.8"><span class="rc-line__n">Labour, 1.8 hr at <span data-cur>$</span>96<small class="mono">LAB-BRK</small></span><span class="rc-line__p mono"></span></li>
+          <li class="rc-line rc-line--opt" data-price="59">
+            <label class="check"><input type="checkbox" checked><span class="rc-line__n">Brake fluid exchange, recommended<small class="mono">BF-DOT4</small></span></label>
+            <span class="rc-line__p mono"></span>
+          </li>
+          <li class="rc-line rc-line--opt" data-price="28">
+            <label class="check"><input type="checkbox"><span class="rc-line__n">Cabin air filter, found dirty<small class="mono">CF-1189</small></span></label>
+            <span class="rc-line__p mono"></span>
+          </li>
+          <li class="rc-line" data-price="9"><span class="rc-line__n">Shop supplies and disposal<small class="mono">SUP-01</small></span><span class="rc-line__p mono"></span></li>
+        </ul>
+        <p class="receipt__total"><span>Total, before sales tax</span><strong class="mono" id="rc-total">$0.00</strong></p>
+        <p class="receipt__tip">Untick the extras. The total updates, because you decide.</p>
+
+        <button class="btn btn--ink receipt__btn" type="button" id="oldpart-btn" aria-expanded="false" aria-controls="oldpart"><span>Show me the old part</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-chev"/></svg></button>
+        <div class="oldpart" id="oldpart" hidden>
+          <div class="media oldpart__media">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Worn brake pad measuring 2.5 millimetres beside a new pad measuring 11 millimetres" focusable="false">
+              <rect width="360" height="170" fill="#14161a"/>
+              <g transform="translate(34 40)">
+                <path d="M0 20Q0 0 20 0H120Q140 0 140 20V80H0Z" fill="#3a3f47"/>
+                <path d="M6 66H134V74H6Z" fill="#6b4a32"/>
+                <path d="M6 60H134V66H6Z" fill="#2a2e35"/>
+                <path d="M150 8V60M146 8h8M146 60h8" stroke="#ff4d40" stroke-width="2"/>
+                <text x="0" y="104" class="oldpart__t">Old pad</text><text x="0" y="122" class="oldpart__v">2.5 mm</text>
+              </g>
+              <g transform="translate(206 40)">
+                <path d="M0 20Q0 0 20 0H120Q140 0 140 20V80H0Z" fill="#3a3f47"/>
+                <path d="M6 24H134V74H6Z" fill="#8a929d"/>
+                <path d="M150 24V74M146 24h8M146 74h8" stroke="#1fd17c" stroke-width="2"/>
+                <text x="0" y="104" class="oldpart__t">New pad</text><text x="0" y="122" class="oldpart__v">11 mm</text>
+              </g>
+            </svg>
+          </div>
+          <p class="oldpart__cap">Minimum safe thickness is 3 mm. This pad was at 2.5 mm, so it was replaced. Your old pads are in the box at the counter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="sec sec--panel t-dark" id="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="rev-h">Heard it from the driver&rsquo;s seat</h2>
+        <p>Reviews from customers, left after their car was collected.</p>
+      </header>
+
+      <div class="reviews">
+        <div class="rating" data-reveal>
+          <p class="rating__big mono">4.9</p>
+          <p class="stars" role="img" aria-label="4.9 out of 5 stars">
+            <svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg>
+          </p>
+          <p class="rating__n">from 2,327 reviews</p>
+          <ul class="bars" aria-label="Rating breakdown">
+            <li><span>5 stars</span><span class="bar"><i style="--w:92%"></i></span><span class="mono">92%</span></li>
+            <li><span>4 stars</span><span class="bar"><i style="--w:5%"></i></span><span class="mono">5%</span></li>
+            <li><span>3 stars</span><span class="bar"><i style="--w:2%"></i></span><span class="mono">2%</span></li>
+            <li><span>2 stars</span><span class="bar"><i style="--w:1%"></i></span><span class="mono">1%</span></li>
+            <li><span>1 star</span><span class="bar"><i style="--w:0%"></i></span><span class="mono">0%</span></li>
+          </ul>
+        </div>
+
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Customer reviews" data-reveal>
+          <div class="carousel__bar">
+            <p class="carousel__count mono" aria-hidden="true"><span id="rev-cur">1</span> / <span id="rev-total">6</span></p>
+            <div class="carousel__btns">
+              <button class="icon-btn icon-btn--prev" type="button" id="rev-prev" aria-label="Previous review" aria-controls="rev-track"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></button>
+              <button class="icon-btn" type="button" id="rev-next" aria-label="Next review" aria-controls="rev-track"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="carousel__view" id="rev-track" tabindex="0" aria-label="Reviews, scroll sideways or use the arrow keys">
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="1 of 6">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>They showed me the pads next to a new set and the difference was obvious. Quote matched the invoice to the cent, and it was ready two hours early.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">MR</span><span><strong>Maya R.</strong>2018 Subaru Outback, brakes</span></footer>
+            </article>
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="2 of 6">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>Another shop quoted me for a new engine. Apexline found a failed coil pack and a loose ground. Check-engine light has been off for eight months.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">DK</span><span><strong>Devon K.</strong>2014 Ford Escape, diagnostics</span></footer>
+            </article>
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="3 of 6">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>The Showroom detail took out swirls I had lived with for years. In the sun the paint looks wet. People ask if I bought a new car.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">PS</span><span><strong>Priya S.</strong>2016 Mazda 3, Showroom detail</span></footer>
+            </article>
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="4 of 6">
+              <p class="stars" role="img" aria-label="4 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>Honest to a fault. They told me the tyres had another 6,000 miles and not to buy yet. Only gripe is the waiting lounge fills up on Saturdays.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">TL</span><span><strong>Tom L.</strong>2019 Toyota RAV4, tyres and alignment</span></footer>
+            </article>
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="5 of 6">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>Used the pick-up service while I was at work. Photos of the worn bushings came by text before I approved anything. That is how it should be done.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">AN</span><span><strong>Aisha N.</strong>2015 BMW 3 Series, suspension</span></footer>
+            </article>
+            <article class="rev" role="group" aria-roledescription="slide" aria-label="6 of 6">
+              <p class="stars" role="img" aria-label="5 out of 5 stars"><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg><svg class="ico ico--fill" aria-hidden="true" focusable="false"><use href="#u-star"/></svg></p>
+              <blockquote>Broke down on the highway at night. Roadside answered on the second ring, the truck came in 35 minutes, and the shop had the part the next morning.</blockquote>
+              <footer><span class="avatar" aria-hidden="true">JB</span><span><strong>Jordan B.</strong>2017 Chevrolet Equinox, alternator</span></footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec t-light" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <header class="sec-head" data-reveal>
+        <h2 id="faq-h">Straight answers</h2>
+        <p>Cannot find yours? Call (555) 014-2290 or use the form below.</p>
+      </header>
+      <div class="acc" data-reveal>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-b1"><span>How accurate are your quotes?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-1" role="region" aria-labelledby="faq-b1"><div><p>Quotes are itemised with part numbers and labour hours, and we stand behind them. If we find something extra, we stop and call you first. We never add work without your yes.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b2"><span>What does the warranty cover?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-b2"><div><p>Parts and labour on repairs for 24 months or 24,000 miles, whichever comes first. If a repaired part fails, we fix it again at no charge. Wear items such as tyres follow the maker&rsquo;s warranty.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b3"><span>Do you use genuine parts?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-3" role="region" aria-labelledby="faq-b3"><div><p>We fit original-equipment or better. Your quote names the brand and part number, and you can ask for the genuine dealer part instead. The price difference is shown before you decide.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b4"><span>Can I wait while you work on it?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-4" role="region" aria-labelledby="faq-b4"><div><p>Yes, for jobs up to about three hours. Longer jobs are better as drop and collect, and we have two loaner cars for repairs that take more than a day. Ask when you book.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b5"><span>Do you work on hybrids and EVs?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-5" role="region" aria-labelledby="faq-b5"><div><p>Brakes, tyres, suspension, air-con, 12-volt systems and diagnostics, yes. Two of our technicians are high-voltage certified. We do not repair traction batteries and will say so up front.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-b6"><span>How do I pay?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-6" role="region" aria-labelledby="faq-b6"><div><p>Pay when you collect: card, cash or contactless. Repairs over <span data-cur>$</span>600 can be split into four interest-free payments over eight weeks. We never take a deposit for repairs.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-b7"><span>My car will not start. What now?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-7" role="region" aria-labelledby="faq-b7"><div><p>Call our 24/7 roadside line on (555) 014-2299. We jump-start, change flats and tow to our shop or your home. Towing within 15 miles is <span data-cur>$</span>85, credited back if we do the repair.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-b8"><span>How long does a detail take?</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-plus"/></svg></button></h3>
+          <div class="acc__panel" id="faq-8" role="region" aria-labelledby="faq-b8"><div><p>Express takes about an hour and a half, Signature about four hours, and Showroom a full working day. Showroom paint correction is drop-off only, so the paint stays at a steady temperature.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="sec t-dark" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <h2 id="contact-h">Find the shop</h2>
+        <p>Drop in, call, or send a message. We reply the same working day.</p>
+      </header>
+
+      <div class="contact">
+        <form class="cform" id="contact-form" novalidate data-reveal>
+          <!-- Front-end only. To go live, replace the marked comment in script.js (initContactForm) with a fetch() to your endpoint. -->
+          <h3 class="cform__h">Send us a message</h3>
+          <div class="fields fields--2">
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">
+              <p class="field__err" id="c-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err">
+              <p class="field__err" id="c-email-err" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-topic">What is it about?</label>
+            <select id="c-topic" name="topic">
+              <option>A repair question</option>
+              <option>A detailing quote</option>
+              <option>Fleet or business accounts</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" name="message" rows="4" required aria-describedby="c-msg-err"></textarea>
+            <p class="field__err" id="c-msg-err" hidden></p>
+          </div>
+          <button class="btn btn--red" type="submit"><span>Send message</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></button>
+          <p class="cform__ok" id="contact-ok" role="status" tabindex="-1" hidden>Message sent. We will reply by email before the end of the next working day.</p>
+        </form>
+
+        <div class="contact__side">
+          <div class="hours" data-reveal>
+            <h3>Opening hours</h3>
+            <p class="hours__status status"><span class="led" data-shop-led></span><span data-open-note>Checking hours</span></p>
+            <ul class="hours__list" id="hours-list">
+              <li data-dow="1"><span>Monday</span><span class="mono">7:30 AM - 6:00 PM</span></li>
+              <li data-dow="2"><span>Tuesday</span><span class="mono">7:30 AM - 6:00 PM</span></li>
+              <li data-dow="3"><span>Wednesday</span><span class="mono">7:30 AM - 6:00 PM</span></li>
+              <li data-dow="4"><span>Thursday</span><span class="mono">7:30 AM - 6:00 PM</span></li>
+              <li data-dow="5"><span>Friday</span><span class="mono">7:30 AM - 6:00 PM</span></li>
+              <li data-dow="6"><span>Saturday</span><span class="mono">8:00 AM - 4:00 PM</span></li>
+              <li data-dow="0"><span>Sunday</span><span class="mono">Closed</span></li>
+            </ul>
+          </div>
+
+          <div class="map-card" data-reveal>
+            <!-- Replace with an <iframe> map embed or a static image inside .media -->
+            <div class="media map">
+              <svg viewBox="0 0 600 380" role="img" aria-label="Stylised map showing the route to Apexline Auto Works on Fulton Row, Harbor Point" focusable="false">
+                <rect width="600" height="380" class="map__bg"/>
+                <path d="M-10 300C120 270 200 330 330 300S520 250 610 280V400H-10Z" class="map__water"/>
+                <g class="map__block"><rect x="20" y="20" width="110" height="70" rx="6"/><rect x="150" y="20" width="120" height="70" rx="6"/><rect x="300" y="20" width="90" height="70" rx="6"/><rect x="420" y="20" width="160" height="70" rx="6"/><rect x="20" y="120" width="110" height="80" rx="6"/><rect x="300" y="120" width="90" height="80" rx="6"/><rect x="420" y="120" width="70" height="80" rx="6"/><rect x="510" y="120" width="70" height="80" rx="6"/><rect x="150" y="220" width="120" height="44" rx="6"/><rect x="420" y="220" width="160" height="30" rx="6"/></g>
+                <g class="map__road"><path d="M0 105H600"/><path d="M285 0V300"/><path d="M405 0V250"/><path d="M140 0V260"/><path d="M0 210H600"/></g>
+                <path class="map__route" d="M60 210H285V105H405"/>
+                <circle cx="60" cy="210" r="8" class="map__you"/>
+                <g transform="translate(405 105)"><path d="M0 0c-16-18-24-30-24-42a24 24 0 0 1 48 0c0 12-8 24-24 42z" class="map__pin"/><path d="M-6-44l3 3-8 8 3 3 8-8 3 3 2-8z" class="map__wrench"/></g>
+                <text x="296" y="148" class="map__lbl">Fulton Row</text>
+                <text x="16" y="198" class="map__lbl">Harbor Ave</text>
+                <text x="310" y="322" class="map__lbl map__lbl--w">Harbor Point</text>
+              </svg>
+            </div>
+            <address>
+              <strong>Apexline Auto Works</strong><br>
+              418 Fulton Row, Harbor Point, OR 97000<br>
+              <a href="tel:+15550142290">(555) 014-2290</a><br>
+              <a href="mailto:hello@apexline.example">hello@apexline.example</a>
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <aside class="roadside" data-reveal aria-labelledby="road-h">
+        <svg class="ico roadside__ico" aria-hidden="true" focusable="false"><use href="#u-hazard"/></svg>
+        <div>
+          <h3 id="road-h">Broken down? We come to you.</h3>
+          <p>24/7 roadside: jump-starts, flat tyres, lockouts and towing.</p>
+        </div>
+        <a class="btn btn--white" href="tel:+15550142299"><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-phone"/></svg><span>Call (555) 014-2299</span></a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer t-dark">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--foot" href="#top" aria-label="Apexline Auto Works, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" class="brand__tile"/><path d="M7.5 23A10.5 10.5 0 1 1 24.5 23" class="brand__arc"/><path d="M16 18L21 10" class="brand__needle"/></svg>
+        <span class="brand__text"><span class="brand__name">Apexline</span><span class="brand__sub">Auto works and detailing</span></span>
+      </a>
+      <p>Independent repair and detailing since 2009. Honest prices, careful hands.</p>
+      <p class="plate">Licence AR-20481</p>
+    </div>
+    <div>
+      <h2 class="footer__h">Visit</h2>
+      <address>418 Fulton Row<br>Harbor Point, OR 97000<br><a href="tel:+15550142290">(555) 014-2290</a><br><a href="mailto:hello@apexline.example">hello@apexline.example</a></address>
+    </div>
+    <div>
+      <h2 class="footer__h">Explore</h2>
+      <ul class="footer__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#planner">Maintenance planner</a></li>
+        <li><a href="#booking">Book online</a></li>
+        <li><a href="#detailing">Detailing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__h">Hours</h2>
+      <p class="footer__hours">Mon to Fri 7:30 AM - 6:00 PM<br>Saturday 8:00 AM - 4:00 PM<br>Sunday closed<br>Roadside 24/7</p>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <p>&copy; <span id="year">2026</span> Apexline Auto Works. A fictional business used as a website template.</p>
+  </div>
+</footer>
+
+<!-- Sticky mobile booking bar -->
+<div class="bookbar" id="bookbar">
+  <p class="bookbar__t"><span class="count-badge" data-book-count>0</span><span data-book-count-label>No services selected</span></p>
+  <a class="btn btn--red" href="#booking"><span>Book</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#u-arrow"/></svg></a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
