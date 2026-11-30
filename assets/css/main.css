@@ -771,3 +771,11 @@ html.js:not(.reduced):not(.no-gsap) .page-hero [data-hero] { opacity: 0; }
 .pv-stage[data-device="tablet"] .pv-frame { width: 820px; margin: 1rem 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); height: calc(100% - 2rem); }
 .pv-stage[data-device="mobile"] .pv-frame { width: 390px; margin: 1rem 0; border-radius: 28px; overflow: hidden; border: 1px solid var(--line-strong); height: calc(100% - 2rem); }
 @media (max-width: 760px) { .pv-devices { display: none; } .pv-stage[data-device] .pv-frame { width: 100%; margin: 0; border-radius: 0; border: 0; height: 100%; } }
+
+/* ---------- Systems cards ---------- */
+.web-grid--systems { grid-template-columns: repeat(2, 1fr); }
+.web-sub--gap { margin-top: 3.4rem; }
+.wcard--system { border-color: var(--line-strong); }
+.wcard--system .wbody h3 { font-size: 1.55rem; }
+.stack { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: -0.2rem; }
+@media (max-width: 760px) { .web-grid--systems { grid-template-columns: 1fr; } }
