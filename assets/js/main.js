@@ -357,7 +357,7 @@
         frame.innerHTML = '';
         const ifr = document.createElement('iframe');
         ifr.title = (title || 'Website') + ' preview';
-        ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+        ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads');
         // hide the demo "back to portfolio" chip inside the embedded copy
         ifr.addEventListener('load', () => {
             try {
