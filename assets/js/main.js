@@ -94,8 +94,6 @@
             gsap.ticker.add(time => lenis.raf(time * 1000));
             gsap.ticker.lagSmoothing(0);
             html.classList.add('lenis');
-            // scrollbar drags, keyboard and anchor jumps scroll natively: keep ScrollTrigger in sync
-            window.addEventListener('scroll', () => { state.scrollY = window.scrollY; ScrollTrigger.update(); }, { passive: true });
         } else {
             window.addEventListener('scroll', () => { state.scrollY = window.scrollY; onScrollUI(); }, { passive: true });
         }
@@ -357,7 +355,6 @@
         frame.innerHTML = '';
         const ifr = document.createElement('iframe');
         ifr.title = (title || 'Website') + ' preview';
-        ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads');
         // hide the demo "back to portfolio" chip inside the embedded copy
         ifr.addEventListener('load', () => {
             try {
@@ -480,9 +477,9 @@
             gsap.set(curtain, { yPercent: 0 });
             html.classList.remove('pt-in');
             gsap.set(word, { opacity: 1 });
-            curtain._intro = gsap.timeline({ delay: 0.1 })
-                .to(word, { yPercent: -40, opacity: 0, duration: 0.5, ease: 'power3.in' })
-                .to(curtain, { yPercent: -101, borderRadius: '0 0 50% 50% / 0 0 14% 14%', duration: 0.9, ease: 'power4.inOut' }, '-=0.15')
+            curtain._intro = gsap.timeline({ delay: 0.05 })
+                .to(word, { yPercent: -40, opacity: 0, duration: 0.3, ease: 'power3.in' })
+                .to(curtain, { yPercent: -101, borderRadius: '0 0 50% 50% / 0 0 14% 14%', duration: 0.65, ease: 'power4.inOut' }, '-=0.1')
                 .set(curtain, { yPercent: 101, borderRadius: '50% 50% 0 0 / 14% 14% 0 0' });
         } else html.classList.remove('pt-in');
         try { sessionStorage.removeItem('pt'); } catch (e) {}
@@ -502,8 +499,8 @@
             if (menuOpen) lockScroll(false);
             gsap.set(curtain, { yPercent: 101, borderRadius: '50% 50% 0 0 / 14% 14%' });
             gsap.timeline({ onComplete: () => { location.href = a.href; } })
-                .to(curtain, { yPercent: 0, borderRadius: '0', duration: 0.8, ease: 'power4.inOut' })
-                .fromTo(word, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.35');
+                .to(curtain, { yPercent: 0, borderRadius: '0', duration: 0.55, ease: 'power4.inOut' })
+                .fromTo(word, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, '-=0.25');
         });
         window.addEventListener('pageshow', e => { if (e.persisted && hasGSAP) { gsap.set(curtain, { yPercent: 101 }); gsap.set(word, { opacity: 0 }); lockScroll(false); } });
     }
@@ -526,12 +523,12 @@
             const obj = { v: 0 };
             lockScroll(true);
             const tl = gsap.timeline({ onComplete: () => { pre.remove(); html.classList.remove('pre'); lockScroll(false); resolve(); } });
-            tl.to($$('.ch', nameEl), { y: 0, duration: 0.9, ease: 'power4.out', stagger: 0.04 }, 0)
-              .to(obj, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(obj.v)).padStart(3, '0'); } }, 0)
-              .to(bar, { scaleX: 1, duration: 1.7, ease: 'power2.inOut' }, 0)
-              .to($$('.ch', nameEl), { y: '-105%', duration: 0.6, ease: 'power3.in', stagger: 0.02 }, 1.9)
-              .to([count, $('.pre-top', pre), $('.pre-bottom', pre)], { opacity: 0, duration: 0.4 }, 1.9)
-              .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.inOut' }, 2.3);
+            tl.to($$('.ch', nameEl), { y: 0, duration: 0.7, ease: 'power4.out', stagger: 0.025 }, 0)
+              .to(obj, { v: 100, duration: 0.9, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(obj.v)).padStart(3, '0'); } }, 0)
+              .to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, 0)
+              .to($$('.ch', nameEl), { y: '-105%', duration: 0.45, ease: 'power3.in', stagger: 0.015 }, 1.0)
+              .to([count, $('.pre-top', pre), $('.pre-bottom', pre)], { opacity: 0, duration: 0.3 }, 1.0)
+              .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'power4.inOut' }, 1.3);
             gsap.set(pre, { clipPath: 'inset(0 0 0% 0)' });
         });
     }
@@ -555,7 +552,10 @@
             fill();
             let x = 0, boost = 0;
             window.addEventListener('resize', fill);
+            let on = true;
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(m);
             gsap.ticker.add((t, dt) => {
+                if (!on) return;
                 const w = first.offsetWidth; if (!w) return;
                 boost = lerp(boost, Math.min(Math.abs(state.velocity) * 0.9, 14), 0.08);
                 const flip = (m.dataset.follow !== undefined) ? (state.dir >= 0 ? 1 : -1) : 1;
@@ -673,6 +673,7 @@
         const hero = $('.page-hero');
         if (!hero || !hasGSAP || reduced) return;
         const h1 = $('h1', hero);
+        if (h1) gsap.set(h1, { visibility: 'visible' });
         const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
         if (typeof SplitText !== 'undefined' && h1) {
             const sp = SplitText.create(h1, { type: 'chars,lines', mask: 'lines' });
@@ -693,6 +694,7 @@
         /* hero intro */
         const h1 = $('.hero-title', hero);
         const sp = typeof SplitText !== 'undefined' ? SplitText.create(h1, { type: 'chars,lines', mask: 'lines' }) : null;
+        gsap.set(h1, { visibility: 'visible' });
         if (sp) gsap.set(sp.chars, { yPercent: 125, rotate: 8 });
         const portraitImg = $('.portrait-frame img', hero);
         gsap.set('.portrait-frame', { clipPath: 'inset(100% 0 0 0)' });
@@ -860,8 +862,8 @@
             if (canFlip) {
                 gsap.set(items, { clearProps: 'opacity,transform' });
                 Flip.from(state, { duration: 0.8, ease: 'power3.inOut', stagger: 0.015, absolute: false, scale: false,
-                    onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.02 }),
-                    onLeave: els => gsap.to(els, { opacity: 0, scale: 0.8, duration: 0.3 }) });
+                    onEnter: els => els.length && gsap.fromTo(els, { opacity: 0, scale: 0.8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.02 }),
+                    onLeave: els => els.length && gsap.to(els, { opacity: 0, scale: 0.8, duration: 0.3 }) });
             }
             if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 900);
             try { history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); } catch (e) {}
@@ -935,8 +937,8 @@
             const state = canFlip ? Flip.getState(cards.filter(c => !c.classList.contains('is-hidden'))) : null;
             cards.forEach(c => c.classList.toggle('is-hidden', cat !== 'all' && c.dataset.cat !== cat));
             if (canFlip) Flip.from(state, { duration: 0.7, ease: 'power3.inOut', stagger: 0.02,
-                onEnter: els => gsap.fromTo(els, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.03 }),
-                onLeave: els => gsap.to(els, { opacity: 0, scale: 0.7, duration: 0.3 }) });
+                onEnter: els => els.length && gsap.fromTo(els, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.03 }),
+                onLeave: els => els.length && gsap.to(els, { opacity: 0, scale: 0.7, duration: 0.3 }) });
         }));
         if (!hasGSAP || reduced) return;
         // stagger tool cards in
@@ -962,6 +964,7 @@
        ========================================================= */
     function initContact() {
         const form = $('#contactForm'); if (!form) return;
+        if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: 'GK8QR_6OKXOpZha_A' });
         const submitBtn = $('#submitBtn'), submitText = $('.submit-text', submitBtn);
         const okEl = $('#formSuccess'), errEl = $('#formError'), waitEl = $('#formWait');
         // spam protection (honeypot, fill-time, cooldown, optional Turnstile)
@@ -975,9 +978,18 @@
             window.onTurnstileLoad = function () {
                 turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITE_KEY, callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; } });
             };
-            const ts = document.createElement('script');
-            ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad'; ts.async = true; ts.defer = true;
-            document.head.appendChild(ts);
+            let tsLoaded = false;
+            const loadTurnstile = () => {
+                if (tsLoaded) return; tsLoaded = true;
+                const ts = document.createElement('script');
+                ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad'; ts.async = true; ts.defer = true;
+                document.head.appendChild(ts);
+            };
+            form.addEventListener('focusin', loadTurnstile, { once: true });
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadTurnstile(); io.disconnect(); } }, { rootMargin: '400px' });
+                io.observe(form);
+            } else loadTurnstile();
         }
         const lastSentAt = () => { try { return Number(localStorage.getItem('contactLastSent')) || 0; } catch (e) { return 0; } };
         const markSent = () => { try { localStorage.setItem('contactLastSent', String(Date.now())); } catch (e) {} };
@@ -1037,18 +1049,23 @@
 
         const intro = runPreloader();
         if (hasGSAP && !reduced && navEl) gsap.set(navEl, { yPercent: -110 });
+        // text splitting needs the real fonts, so the animated parts wait for them (max 1.5s)
+        const fontsReady = (!hasGSAP || reduced) ? Promise.resolve() : Promise.race([
+            Promise.all(['700 1em "Bricolage Grotesque"', '400 1em "DM Sans"', '400 1em "DM Mono"', 'italic 700 1em "Playfair Display"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).catch(() => {}),
+            new Promise(r => setTimeout(r, 1500))
+        ]);
         if (!hasGSAP || reduced) {
             if (navEl) navEl.classList.add('is-ready');
         } else if (page !== 'home') {
-            intro.then(() => { showNav(); innerHeroIntro(); });
+            Promise.all([intro, fontsReady]).then(() => { showNav(); innerHeroIntro(); });
         }
-        if (hasGSAP) {
-            setupReveals();
-            setupMarquees();
-        }
-        if (page === 'home') initHome(intro);
+        fontsReady.then(() => {
+            if (hasGSAP) { setupReveals(); setupMarquees(); }
+            if (page === 'home') initHome(intro);
+            if (page === 'about') initAbout();
+            if (hasGSAP) ScrollTrigger.refresh();
+        });
         if (page === 'projects') initProjects(intro);
-        if (page === 'about') initAbout();
         if (page === 'contact') initContact();
         if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 300);
     }
