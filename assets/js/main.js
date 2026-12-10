@@ -839,6 +839,13 @@
         items.forEach(it => { cats[it.dataset.cat] = (cats[it.dataset.cat] || 0) + 1; });
         filters.forEach(f => { const c = f.dataset.filter; const s = $('sup', f); if (s && cats[c] !== undefined) s.textContent = cats[c]; });
 
+        // make everything inside a section visible now (used when a filter jumps straight to it)
+        function revealNow(root) {
+            const els = $$('[data-reveal], .doc, .wcard, .web-meta, .web-sub', root);
+            if (!hasGSAP || reduced) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04, overwrite: 'auto' });
+        }
+
         function applyFilter(cat, animate) {
             filters.forEach(f => { const on = f.dataset.filter === cat; f.classList.toggle('active', on); f.setAttribute('aria-pressed', on); });
             if (cat === 'documents' || cat === 'web') {
@@ -846,7 +853,13 @@
                 layout();
                 if (empty) empty.style.display = 'none';
                 const target = cat === 'web' ? webSec : docs;
+                // hiding the gallery makes the page much shorter: re-measure so the section's
+                // scroll animations use the new positions instead of waiting for a scroll that never comes
+                if (hasGSAP) ScrollTrigger.refresh();
                 if (target) {
+                    // start fetching its pictures right away and show its content instantly
+                    $$('img[loading="lazy"]', target).forEach(img => { img.loading = 'eager'; });
+                    revealNow(target);
                     // on first load the intro locks scrolling: wait for it to finish
                     const ready = animate ? Promise.resolve() : (introDone || Promise.resolve()).then(() => new Promise(r => setTimeout(r, 450)));
                     ready.then(() => scrollToEl(target, -90));
