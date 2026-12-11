@@ -34,6 +34,16 @@ Supabase pauses free projects after about a week of inactivity. `.github/workflo
 - In `admin.html` the **Videos** and **Web projects** tabs manage the rows. Pictures are resized in the browser and stored as WebP in the `portfolio` bucket.
 - Pages in `build.py` and the database seed describe the same starting content; after the first edit in the admin page the database is the source of truth.
 
+## Gallery, testimonials and visitor statistics
+
+`extras.sql` (run once in the SQL editor, after `content.sql`) adds three tables, and `seed-gallery.sql` (run after it) loads the 33 pictures the site shipped with (only while the table is empty).
+
+- **Gallery** (`gallery_items`): the 2D art, photography, graphics, logos and certificates. Add many pictures at once in the admin **Gallery** tab; each is stored in three sizes.
+- **Testimonials** (`testimonials`): visitors choose *Leave a testimonial* on the contact form. It arrives in the Inbox like any message (subject `Testimonial | role`), tagged. Nothing is public until you press **Add to testimonials** and save it as visible. The home page section stays hidden while there are none.
+- **Statistics** (`stats`, `public.track()`): anonymous daily counters for page views, video plays and project previews. No cookies, no personal data; visitors with Do Not Track and the admin's own browser are skipped. Read them in the admin **Insights** tab; only admins can read the table.
+- The site works even if these tables do not exist yet. The admin shows a "setup needed" card until `extras.sql` has been run.
+- Admin shortcuts: `Ctrl+K` search and commands, `?` list of shortcuts, `g` then `d i v p l t s` to jump between tabs, `n` new item, `/` search.
+
 ## Secrets (never commit these)
 
 Set in **Supabase > Edge Functions > Secrets**:

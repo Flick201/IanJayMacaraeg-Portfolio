@@ -796,3 +796,19 @@ html.js:not(.reduced):not(.no-gsap) .page-hero h1 { visibility: hidden; animatio
 /* long e-mail address must wrap inside narrow footer columns on phones */
 .footer-grid > div { min-width: 0; }
 .footer li, .footer-big { overflow-wrap: anywhere; }
+
+/* ---------- testimonials + contact switch ---------- */
+.section[hidden], .field[hidden], .kind-note[hidden] { display: none !important; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.2rem; }
+.tcard { margin: 0; padding: clamp(1.3rem, 2.4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; position: relative; transition: border-color 0.4s; }
+.tcard:hover { border-color: var(--accent); }
+.tcard::before { content: "\201C"; font-family: var(--font-serif, Georgia, serif); font-size: 4.2rem; line-height: 0.6; color: var(--accent); display: block; height: 1.5rem; }
+.tcard blockquote { margin: 0; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; overflow-wrap: anywhere; white-space: pre-line; }
+.tcard figcaption { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; }
+.tcard figcaption b { font-weight: 600; }
+.tcard figcaption span { color: var(--muted); }
+.kind-switch { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line-strong); border-radius: 999px; margin-bottom: 1.6rem; flex-wrap: wrap; }
+.kind-btn { padding: 0.5rem 1.1rem; border-radius: 999px; font-size: 0.9rem; color: var(--muted); transition: background 0.25s, color 0.25s; }
+.kind-btn:hover { color: var(--text); }
+.kind-btn.active { background: var(--accent); color: var(--on-accent); }
+.kind-note { color: var(--muted); font-size: 0.88rem; margin: 0 0 1rem; }
