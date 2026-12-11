@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inbox</title>
+    <title>Admin</title>
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0d0c0b">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -26,8 +26,8 @@ sessionStorage.setItem('seen','1');}catch(e){}
 <main id="login" class="adm-center adm-hidden">
     <div class="adm-card">
         <span class="label">Private</span>
-        <h1>Inbox</h1>
-        <p>Sign in to read the messages from your portfolio.</p>
+        <h1>Admin</h1>
+        <p>Sign in to manage your portfolio: messages, videos and projects.</p>
         <form id="login-form" novalidate>
             <div class="adm-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
             <div class="adm-field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
@@ -49,7 +49,12 @@ sessionStorage.setItem('seen','1');}catch(e){}
 
 <div id="app" class="adm-app adm-hidden">
     <header class="adm-top">
-        <h1>Inbox <a href="index.html">&larr; Site</a></h1>
+        <h1>Admin <a href="index.html">&larr; Site</a></h1>
+        <nav class="adm-tabs" role="tablist" aria-label="Sections">
+            <button class="adm-tab active" data-tab="inbox" role="tab" aria-selected="true" type="button">Inbox</button>
+            <button class="adm-tab" data-tab="videos" role="tab" aria-selected="false" type="button">Videos</button>
+            <button class="adm-tab" data-tab="projects" role="tab" aria-selected="false" type="button">Web projects</button>
+        </nav>
         <div class="adm-tools">
             <span class="who" id="who"></span>
             <button class="btn btn--sm" id="export" type="button"><span>Export CSV</span></button>
@@ -57,6 +62,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
             <button class="btn btn--sm" id="signout" type="button"><span>Sign out</span></button>
         </div>
     </header>
+    <section id="content-view" class="adm-content adm-hidden" aria-live="polite"></section>
     <div class="adm-body">
         <aside class="adm-side" aria-label="Filters">
             <div class="adm-search"><input id="search" type="search" placeholder="Search messages…" aria-label="Search messages" autocomplete="off"></div>
@@ -74,5 +80,6 @@ sessionStorage.setItem('seen','1');}catch(e){}
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/supabase.min.js"></script>
 <script defer src="assets/js/admin.js"></script>
+<script defer src="assets/js/admin-content.js"></script>
 </body>
 </html>
