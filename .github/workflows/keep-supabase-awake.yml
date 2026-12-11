@@ -1,0 +1,33 @@
+# Free Supabase projects are paused after about a week without activity.
+# While paused, the contact form still works (it falls back to e-mail) but messages
+# do not reach the inbox. This job runs a tiny read-only database query twice a week
+# so the project stays awake. If it ever fails, GitHub e-mails you about the failed run.
+#
+# Note: GitHub switches off scheduled workflows after 60 days with no activity in the
+# repository. Any commit (or running this workflow by hand) turns it back on.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 3 * * 1,4'   # Mondays and Thursdays, 03:17 UTC
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions: {}               # this job needs no access to the repository
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the database
+        env:
+          SUPABASE_URL: https://nqhnbxsamfyfjgmlufcs.supabase.co
+          SUPABASE_KEY: sb_publishable_MBDVXc8ighmMCUmnl5jPQQ_SBEqZFe6   # public key, same as assets/js/config.js
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 15 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+          echo
+          echo "Supabase answered, project is awake."

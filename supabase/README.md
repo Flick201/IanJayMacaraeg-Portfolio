@@ -21,6 +21,10 @@ EmailJS stays on as an e-mail alert for every message, and as a fallback if the 
 | `../assets/js/config.js` | Public project URL and publishable key (safe to publish). |
 | `../admin.html`, `../assets/js/admin.js`, `../assets/css/admin.css` | The private inbox page. Not linked from the site, `noindex`. |
 
+## Keeping the free project awake
+
+Supabase pauses free projects after about a week of inactivity. `.github/workflows/keep-supabase-awake.yml` calls the harmless `public.ping()` function every Monday and Thursday. GitHub switches scheduled workflows off after 60 days without repository activity, so make a commit or press **Run workflow** in the Actions tab now and then.
+
 ## Secrets (never commit these)
 
 Set in **Supabase > Edge Functions > Secrets**:
