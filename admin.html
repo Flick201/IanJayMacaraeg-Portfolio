@@ -27,7 +27,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
     <div class="adm-card">
         <span class="label">Private</span>
         <h1>Admin</h1>
-        <p>Sign in to manage your portfolio: messages, videos and projects.</p>
+        <p>Sign in to manage your portfolio: messages, videos, projects, pictures and testimonials.</p>
         <form id="login-form" novalidate>
             <div class="adm-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
             <div class="adm-field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
@@ -48,38 +48,37 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </main>
 
 <div id="app" class="adm-app adm-hidden">
-    <header class="adm-top">
-        <h1>Admin <a href="index.html">&larr; Site</a></h1>
-        <nav class="adm-tabs" role="tablist" aria-label="Sections">
-            <button class="adm-tab active" data-tab="inbox" role="tab" aria-selected="true" type="button">Inbox</button>
-            <button class="adm-tab" data-tab="videos" role="tab" aria-selected="false" type="button">Videos</button>
-            <button class="adm-tab" data-tab="projects" role="tab" aria-selected="false" type="button">Web projects</button>
-        </nav>
-        <div class="adm-tools">
-            <span class="who" id="who"></span>
-            <button class="btn btn--sm" id="export" type="button"><span>Export CSV</span></button>
-            <button class="btn btn--sm" id="theme" type="button" aria-label="Toggle light and dark theme"><span>Theme</span></button>
-            <button class="btn btn--sm" id="signout" type="button"><span>Sign out</span></button>
+    <aside class="adm-nav" id="nav" aria-label="Admin sections">
+        <div class="adm-brand"><span class="adm-mark" aria-hidden="true">IJ</span><div><b>Admin</b><a href="index.html" target="_blank" rel="noopener">View site &nearr;</a></div></div>
+        <nav class="adm-nav-items" id="nav-items"></nav>
+        <div class="adm-nav-foot">
+            <button class="adm-search-btn" id="palette-btn" type="button"><span>Search…</span><kbd>Ctrl K</kbd></button>
+            <div class="adm-user"><span class="who" id="who"></span></div>
+            <div class="adm-foot-row">
+                <button class="adm-chip" id="theme" type="button">Theme</button>
+                <button class="adm-chip" id="help-btn" type="button" aria-label="Keyboard shortcuts">Shortcuts</button>
+                <button class="adm-chip" id="signout" type="button">Sign out</button>
+            </div>
         </div>
-    </header>
-    <section id="content-view" class="adm-content adm-hidden" aria-live="polite"></section>
-    <div class="adm-body">
-        <aside class="adm-side" aria-label="Filters">
-            <div class="adm-search"><input id="search" type="search" placeholder="Search messages…" aria-label="Search messages" autocomplete="off"></div>
-            <button class="adm-filter active" data-filter="all" type="button">All <b>0</b></button>
-            <button class="adm-filter" data-filter="new" type="button">New <b>0</b></button>
-            <button class="adm-filter" data-filter="read" type="button">Read <b>0</b></button>
-            <button class="adm-filter" data-filter="replied" type="button">Replied <b>0</b></button>
-            <button class="adm-filter" data-filter="archived" type="button">Archived <b>0</b></button>
-        </aside>
-        <section class="adm-list" id="list" aria-label="Messages"></section>
-        <section class="adm-detail" id="detail" aria-live="polite"></section>
+    </aside>
+    <div class="adm-main">
+        <header class="adm-mobilebar">
+            <button class="adm-icon-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="nav"></button>
+            <strong id="mobile-title">Dashboard</strong>
+            <button class="adm-icon-btn" id="palette-btn-m" type="button" aria-label="Search and commands"></button>
+        </header>
+        <div id="views" class="adm-views"></div>
     </div>
+    <div class="adm-scrim" id="scrim"></div>
 </div>
+<div id="toasts" class="adm-toasts" aria-live="polite"></div>
 
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/supabase.min.js"></script>
 <script defer src="assets/js/admin.js"></script>
+<script defer src="assets/js/admin-home.js"></script>
+<script defer src="assets/js/admin-inbox.js"></script>
 <script defer src="assets/js/admin-content.js"></script>
+<script defer src="assets/js/admin-insights.js"></script>
 </body>
 </html>

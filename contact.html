@@ -85,9 +85,15 @@ sessionStorage.setItem('seen','1');}catch(e){}
                     <div class="field"><input type="text" id="name" name="name" placeholder=" " maxlength="100" required autocomplete="name"><label for="name">Your name</label><span class="line"></span></div>
                     <div class="field"><input type="email" id="email" name="email" placeholder=" " maxlength="150" required autocomplete="email"><label for="email">Email address</label><span class="line"></span></div>
                 </div>
-                <div class="field"><input type="text" id="subject" name="subject" placeholder=" " maxlength="150"><label for="subject">Subject &mdash; project inquiry, collaboration&hellip;</label><span class="line"></span></div>
-                <div class="field"><textarea id="message" name="message" rows="5" placeholder=" " maxlength="3000" required></textarea><label for="message">Tell me about your project</label><span class="line"></span><span class="count" aria-hidden="true">0 / 3000</span></div>
+                <div class="kind-switch" role="group" aria-label="What would you like to send?">
+                    <button type="button" class="kind-btn active" data-kind="message" aria-pressed="true">Send a message</button>
+                    <button type="button" class="kind-btn" data-kind="testimonial" aria-pressed="false">Leave a testimonial</button>
+                </div>
+                <div class="field" data-for="message"><input type="text" id="subject" name="subject" placeholder=" " maxlength="150"><label for="subject">Subject &mdash; project inquiry, collaboration&hellip;</label><span class="line"></span></div>
+                <div class="field" data-for="testimonial" hidden><input type="text" id="role" name="role" placeholder=" " maxlength="90" autocomplete="organization-title"><label for="role">Your role or company (optional)</label><span class="line"></span></div>
+                <div class="field"><textarea id="message" name="message" rows="5" placeholder=" " maxlength="3000" required></textarea><label for="message" id="messageLabel">Tell me about your project</label><span class="line"></span><span class="count" aria-hidden="true">0 / 3000</span></div>
                 <div style="position:absolute;left:-9999px;" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                <p class="kind-note" id="kindNote" hidden>I show testimonials on my website after I read and approve them. Your e-mail is never shown.</p>
                 <div id="turnstileBox"></div>
                 <button type="submit" class="btn btn--solid form-submit" id="submitBtn" data-magnetic="0.15"><span class="submit-text">Send message</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 <p class="form-msg ok" id="formSuccess" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Message sent! I&rsquo;ll be in touch soon.</p>

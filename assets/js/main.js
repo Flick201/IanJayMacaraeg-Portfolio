@@ -340,6 +340,7 @@
         return true;
     }
     function openVideo(url, title, desc) {
+        track('video', title);
         const info = youtubeInfo(url);
         if (!info) { window.open(url, '_blank', 'noopener'); return; }
         const player = $('.modal-player', videoModal);
@@ -351,6 +352,7 @@
     }
     function closeVideo() { if (closeModal(videoModal)) $('.modal-player', videoModal).innerHTML = ''; }
     function openPreview(url, title) {
+        track('preview', title);
         const frame = $('.pv-frame', previewModal);
         frame.innerHTML = '';
         const ifr = document.createElement('iframe');
@@ -1006,8 +1008,23 @@
         }
         const lastSentAt = () => { try { return Number(localStorage.getItem('contactLastSent')) || 0; } catch (e) { return 0; } };
         const markSent = () => { try { localStorage.setItem('contactLastSent', String(Date.now())); } catch (e) {} };
-        const setLoading = on => { submitBtn.disabled = on; submitText.textContent = on ? 'Sending…' : 'Send message'; };
+        const setLoading = on => { submitBtn.disabled = on; submitText.textContent = on ? 'Sending…' : (kind === 'testimonial' ? 'Send testimonial' : 'Send message'); };
         const showMsg = (el, ms = 6000) => { el.classList.add('show'); setTimeout(() => el.classList.remove('show'), ms); };
+
+        // message / testimonial switch (a testimonial is sent as a message whose subject starts with "Testimonial", so it reaches the same protected inbox)
+        let kind = 'message';
+        const msgLabel = $('#messageLabel'), kindNote = $('#kindNote');
+        const setKind = k => {
+            kind = k;
+            $$('.kind-btn', form).forEach(b => { const on = b.dataset.kind === k; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+            $$('[data-for]', form).forEach(f => { f.hidden = f.dataset.for !== k; });
+            if (msgLabel) msgLabel.textContent = k === 'testimonial' ? 'Your testimonial: what was it like to work with me?' : 'Tell me about your project';
+            if (kindNote) kindNote.hidden = k !== 'testimonial';
+            submitText.textContent = k === 'testimonial' ? 'Send testimonial' : 'Send message';
+            okEl.lastChild.textContent = k === 'testimonial' ? 'Thank you! I will read it and add it to the site.' : 'Message sent! I\u2019ll be in touch soon.';
+        };
+        $$('.kind-btn', form).forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
+        if ((location.hash || '').toLowerCase() === '#testimonial') setKind('testimonial');
 
         // char counter
         const msg = $('#message'), cnt = $('.count', msg.parentElement);
@@ -1020,12 +1037,13 @@
             if (form.website.value || Date.now() - loadedAt < MIN_FILL_MS) { form.reset(); showMsg(okEl); return; }
             if (Date.now() - lastSentAt() < COOLDOWN_MS) { showMsg(waitEl); return; }
             if (TURNSTILE_SITE_KEY && !turnstileToken) { showMsg(errEl, 6000); return; }
+            if (kind === 'testimonial') form.subject.value = 'Testimonial' + (form.role.value.trim() ? ' | ' + form.role.value.trim() : '');
             setLoading(true);
             const cfg = window.SITE_CONFIG || {};
             const resetCheck = () => { if (TURNSTILE_SITE_KEY && window.turnstile) { try { turnstile.reset(); } catch (e) {} turnstileToken = ''; } };
             const done = () => {
                 markSent(); resetCheck();
-                form.reset(); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
+                form.reset(); setKind('message'); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
                 setLoading(false); showMsg(okEl); sparkle(); toast('Message sent — talk soon!');
             };
             const failed = err => { console.error('Contact form error:', err); resetCheck(); setLoading(false); showMsg(errEl, 8000); };
@@ -1080,6 +1098,9 @@
     const fp = (...a) => esc(a.join('|~|'));
     const fpVideo = v => fp(v.title, v.descr || '', v.youtube_url, v.orient, thumbOf(v));
     const fpWeb = p => fp(p.kind, p.name, p.niche || '', p.blurb || '', (p.chips || []).join(';;'), p.stack || '', p.live_url, p.source_url || '', p.image_url || '', p.image_sm_url || '');
+    const fpGallery = g => fp(g.category, g.title, g.alt || '', g.image_url, g.image_md_url, g.image_sm_url, g.width, g.height, g.wide ? 1 : 0);
+    const fpTesti = t => fp(t.name, t.role || '', t.quote);
+    const GALLERY_LABEL = { art: '2D Art', photo: 'Photography', graphic: 'Graphics', logo: 'Logos', cert: 'Certificates' };
     const PLAY = '<span class="vplay"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></i></span>';
 
     function wcardHTML(p) {
@@ -1111,23 +1132,43 @@
             '<span class="badge">' + (land ? 'Edit' : 'Reel') + '</span>' + PLAY + '<span class="cap"><span>' + esc(v.title) + '</span><small>' + esc(v.descr) + '</small></span></button></div>';
     }
 
+    function gitemHTML(g) {
+        const label = GALLERY_LABEL[g.category] || 'Gallery', wide = !!g.wide, title = esc(g.title);
+        const lg = safeUrl(g.image_url), md = safeUrl(g.image_md_url), sm = safeUrl(g.image_sm_url);
+        return '<div class="pitem' + (wide ? ' wide' : '') + '" data-fp="' + fpGallery(g) + '" data-type="image" data-cat="' + esc(g.category) + '" data-cat-label="' + label + '" data-ratio="' + (g.height / g.width).toFixed(4) + '" data-lg="' + esc(lg) + '" data-title="' + title + '">' +
+            '<button class="pcard" data-cursor="View" aria-label="View image: ' + title + '"><img src="' + esc(md) + '" srcset="' + esc(sm) + ' 480w, ' + esc(md) + ' 900w" sizes="' + (wide ? '(max-width: 640px) 100vw, (max-width: 980px) 66vw, 50vw' : '(max-width: 640px) 50vw, (max-width: 980px) 33vw, 25vw') + '" alt="' + esc(g.alt || g.title) + '" loading="lazy" decoding="async" width="' + (g.width | 0) + '" height="' + (g.height | 0) + '">' +
+            '<span class="badge">' + label + '</span><span class="cap"><span>' + title + '</span><small>' + label + '</small></span></button></div>';
+    }
+    function tcardHTML(t) {
+        return '<figure class="tcard" data-fp="' + fpTesti(t) + '" data-reveal><blockquote>' + esc(t.quote) + '</blockquote><figcaption><b>' + esc(t.name) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>';
+    }
+
+    // data-fp values are stored HTML-escaped: compare their decoded text with the decoded fingerprints of the database rows
+    const unesc = h => { const t = document.createElement('textarea'); t.innerHTML = h; return t.value; };
+    const wantSig = (list, f) => list.map(x => unesc(f(x))).join('\n');
     const sig = (nodes) => nodes.map(n => n.dataset.fp || '').join('\n');
     const setN = (key, n) => $$('[data-n="' + key + '"]').forEach(e => { e.textContent = n; if (e.dataset.count !== undefined) e.dataset.count = n; });
 
-    function applyContent(vids, web) {
+    function applyContent(vids, web, gallery, testi) {
         const featured = list => list.filter(x => x.featured);
+        // ----- testimonials (home page)
+        const tgrid = $('[data-testimonials]');
+        if (tgrid && testi) {
+            if (sig($$('.tcard', tgrid)) !== wantSig(testi, fpTesti)) tgrid.innerHTML = testi.map(tcardHTML).join('');
+            const sec = tgrid.closest('section'); if (sec) sec.hidden = !testi.length;
+        }
         // ----- web projects
         const homeWeb = $('.web-grid--home');
         if (homeWeb) {
             const want = featured(web);
-            if (sig($$('.wcard', homeWeb)) !== want.map(fpWeb).join('\n')) homeWeb.innerHTML = want.map(wcardHTML).join('');
+            if (sig($$('.wcard', homeWeb)) !== wantSig(want, fpWeb)) homeWeb.innerHTML = want.map(wcardHTML).join('');
         }
         const sysGrid = $('.web-grid--systems'), tplGrid = $('.web-grid--templates');
         const systems = web.filter(p => p.kind === 'system'), templates = web.filter(p => p.kind !== 'system');
-        if (sysGrid && sig($$('.wcard', sysGrid)) !== systems.map(fpWeb).join('\n')) sysGrid.innerHTML = systems.map(wcardHTML).join('');
+        if (sysGrid && sig($$('.wcard', sysGrid)) !== wantSig(systems, fpWeb)) sysGrid.innerHTML = systems.map(wcardHTML).join('');
         if (tplGrid) {
             const cta = $('.wcard--cta', tplGrid);
-            if (sig($$('.wcard:not(.wcard--cta)', tplGrid)) !== templates.map(fpWeb).join('\n')) {
+            if (sig($$('.wcard:not(.wcard--cta)', tplGrid)) !== wantSig(templates, fpWeb)) {
                 tplGrid.innerHTML = templates.map(wcardHTML).join('');
                 if (cta) tplGrid.appendChild(cta);
             }
@@ -1137,17 +1178,21 @@
         $$('.rail[data-rail]').forEach(rail => {
             const land = rail.dataset.rail === 'landscape';
             const want = featured(vids).filter(v => (v.orient === 'landscape') === land);
-            if (sig($$('.vcard', rail)) !== want.map(fpVideo).join('\n')) rail.innerHTML = want.map((v, i) => vcardHTML(v, i + 1, land)).join('');
+            if (sig($$('.vcard', rail)) !== wantSig(want, fpVideo)) rail.innerHTML = want.map((v, i) => vcardHTML(v, i + 1, land)).join('');
             const wrap = rail.closest('.rail-wrap');
             if (wrap) { wrap.hidden = !want.length; const lab = wrap.previousElementSibling; if (lab && lab.classList.contains('rail-sub')) lab.hidden = !want.length; }
         });
         // ----- videos: projects gallery (mixed with the pictures, round-robin like the built-in order)
         const grid = $('.pgrid');
         if (grid) {
-            const cur = $$('.pitem[data-type="video"]', grid);
-            if (sig(cur) !== vids.map(fpVideo).join('\n')) {
+            const cur = $$('.pitem[data-type="video"]', grid), curImg = $$('.pitem[data-type="image"]', grid);
+            // the page interleaves the categories, so compare the pictures category by category
+            const sameImages = !gallery || ['art', 'photo', 'graphic', 'logo', 'cert'].every(k =>
+                curImg.filter(n => n.dataset.cat === k).map(n => n.dataset.fp || '').join('\n') === wantSig(gallery.filter(g => g.category === k), fpGallery));
+            if (sig(cur) !== wantSig(vids, fpVideo) || !sameImages) {
                 const lists = { video: vids.map(pitemHTML) };
-                $$('.pitem', grid).filter(n => n.dataset.type !== 'video').forEach(n => { (lists[n.dataset.cat] = lists[n.dataset.cat] || []).push(n.outerHTML); });
+                if (gallery) gallery.forEach(g => { (lists[g.category] = lists[g.category] || []).push(gitemHTML(g)); });
+                else curImg.forEach(n => { (lists[n.dataset.cat] = lists[n.dataset.cat] || []).push(n.outerHTML); });
                 const order = ['video', 'art', 'photo', 'graphic', 'logo', 'cert'], out = [];
                 while (order.some(k => (lists[k] || []).length)) order.forEach(k => { if ((lists[k] || []).length) out.push(lists[k].shift()); });
                 grid.innerHTML = out.join('\n');
@@ -1157,16 +1202,32 @@
         setN('videos', vids.length);
     }
 
+    // anonymous counters (page views, video plays, previews): no cookies, no personal data
+    function track(kind, label) {
+        try {
+            const c = window.SITE_CONFIG;
+            if (!c || !c.supabaseUrl || !label || !window.fetch || navigator.doNotTrack === '1' || localStorage.getItem('notrack') === '1') return;
+            if (/^(localhost|127\.|\[::1\])/.test(location.hostname) && localStorage.getItem('track-local') !== '1') return;
+            fetch(c.supabaseUrl + '/rest/v1/rpc/track', { method: 'POST', keepalive: true, headers: { apikey: c.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: kind, p_label: String(label).slice(0, 120) }) }).catch(() => {});
+        } catch (e) {}
+    }
+    function trackPage() {
+        try { const k = 'pv:' + page; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+        track('page', page);
+    }
+
     function loadContent() {
         const cfg = window.SITE_CONFIG;
         if (!cfg || !cfg.supabaseUrl || (page !== 'home' && page !== 'projects') || !window.fetch) return Promise.resolve();
         const get = t => fetch(cfg.supabaseUrl + '/rest/v1/' + t + '?select=*&published=eq.true&order=sort.asc', { headers: { apikey: cfg.supabaseKey } })
             .then(r => { if (!r.ok) throw new Error(t); return r.json(); });
         let late = false;
-        const work = Promise.all([get('videos'), get('web_projects')]).then(res => {
+        // gallery pictures and testimonials are optional: if their tables do not exist yet, the built-in pictures stay
+        const opt = t => get(t).catch(() => null);
+        const work = Promise.all([get('videos'), get('web_projects'), opt('gallery_items'), opt('testimonials')]).then(res => {
             // an empty answer for both lists is treated as "something is wrong": keep the built-in content
             if (late || (!res[0].length && !res[1].length)) return;
-            applyContent(res[0], res[1]);
+            applyContent(res[0], res[1], res[2], res[3]);
         }).catch(e => { console.warn('Portfolio content: using the built-in version', e); });
         return Promise.race([work, new Promise(r => setTimeout(() => { late = true; r(); }, 1500))]);
     }
@@ -1191,6 +1252,7 @@
         setupTransitions();
         setupCursor();
         setupMagnetic();
+        trackPage();
         const contentReady = loadContent();
         contentReady.then(() => setupTilt());
 
