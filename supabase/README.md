@@ -25,6 +25,15 @@ EmailJS stays on as an e-mail alert for every message, and as a fallback if the 
 
 Supabase pauses free projects after about a week of inactivity. `.github/workflows/keep-supabase-awake.yml` calls the harmless `public.ping()` function every Monday and Thursday. GitHub switches scheduled workflows off after 60 days without repository activity, so make a commit or press **Run workflow** in the Actions tab now and then.
 
+## Editing videos and web projects from the admin page
+
+`content.sql` (run once in the SQL editor, after `schema.sql`) creates the `videos` and `web_projects` tables, their security rules and the public `portfolio` picture bucket. `seed.sql` fills them with the content the site shipped with (it only runs while the tables are empty).
+
+- Public visitors can **read published rows only**. Only accounts listed in `admins` can add, change, reorder, hide or delete rows, or upload pictures.
+- The home and Projects pages already contain this content as plain HTML. In the browser, `assets/js/main.js` asks the database for the live list and re-draws a list only when it differs, so the site still works if the database is unreachable. If the database answers with nothing at all, the built-in content is kept.
+- In `admin.html` the **Videos** and **Web projects** tabs manage the rows. Pictures are resized in the browser and stored as WebP in the `portfolio` bucket.
+- Pages in `build.py` and the database seed describe the same starting content; after the first edit in the admin page the database is the source of truth.
+
 ## Secrets (never commit these)
 
 Set in **Supabase > Edge Functions > Secrets**:

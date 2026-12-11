@@ -14,6 +14,19 @@
     if (!window.supabase || !cfg.supabaseUrl) { show('denied'); $('#denied-msg').textContent = 'The inbox could not start (library or settings missing).'; return; }
     var sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
 
+    // shared with admin-content.js (videos and web projects)
+    window.__adm = { sb: sb, el: el, $: $, $$: $$, toast: null };
+    var currentTab = 'inbox';
+    function setTab(t) {
+        currentTab = t;
+        $$('.adm-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false'); });
+        $('.adm-body').classList.toggle('adm-hidden', t !== 'inbox');
+        $('#content-view').classList.toggle('adm-hidden', t === 'inbox');
+        $('#export').classList.toggle('adm-hidden', t !== 'inbox');
+        window.dispatchEvent(new CustomEvent('adm:tab', { detail: t }));
+    }
+    $$('.adm-tab').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.tab); }); });
+
     var STATUSES = ['new', 'read', 'replied', 'archived'];
     var messages = [];
     var filter = 'all';
@@ -24,10 +37,11 @@
     var noteTimer = null;
 
     /* ---------- helpers ---------- */
-    function toast(msg) {
+    function toast(msg) {  /* exported below */
         var t = el('div', 'adm-toast', msg); t.setAttribute('role', 'status'); document.body.appendChild(t);
         setTimeout(function () { t.remove(); }, 3200);
     }
+    window.__adm.toast = toast;
     function when(iso) {
         var d = new Date(iso), now = new Date();
         var sameDay = d.toDateString() === now.toDateString();
@@ -61,7 +75,7 @@
     });
     function signOut() {
         if (channel) { sb.removeChannel(channel); channel = null; }
-        sb.auth.signOut().then(function () { messages = []; selectedId = null; show('login'); });
+        sb.auth.signOut().then(function () { messages = []; selectedId = null; setTab('inbox'); window.dispatchEvent(new Event('adm:signout')); show('login'); });
     }
     $('#signout').addEventListener('click', signOut);
     $('#denied-signout').addEventListener('click', signOut);
@@ -73,6 +87,7 @@
         sb.from('admins').select('user_id').maybeSingle().then(function (res) {
             if (res.error || !res.data) { show('denied'); return; }
             show('app');
+            window.dispatchEvent(new Event('adm:ready'));
             return load();
         });
     }
@@ -227,7 +242,7 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
     });
     document.addEventListener('keydown', function (e) {
-        if (views.app.classList.contains('adm-hidden')) return;
+        if (views.app.classList.contains('adm-hidden') || currentTab !== 'inbox') return;
         var tag = (document.activeElement || {}).tagName;
         if (/INPUT|TEXTAREA/.test(tag)) { if (e.key === 'Escape') document.activeElement.blur(); return; }
         var items = visible(); if (!items.length) return;

@@ -1067,6 +1067,111 @@
     }
 
     /* =========================================================
+       Content from the database (videos + web projects)
+       The pages already contain the same content as plain HTML, so the site works
+       even if the database is unreachable. When the database answers in time and
+       something differs, the affected lists are re-built before the page animations start.
+       ========================================================= */
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = u => { u = String(u || '').trim(); return (/^https?:\/\//i.test(u) || !/^[a-z][a-z0-9+.\-]*:/i.test(u)) && u ? u : '#'; };
+    const isExternal = u => { try { return /^https?:\/\//i.test(u) && new URL(u).origin !== location.origin; } catch (e) { return false; } };
+    const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{6,})/); return m ? m[1] : ''; };
+    const thumbOf = v => v.thumb_url ? v.thumb_url : 'https://i.ytimg.com/vi/' + ytId(v.youtube_url) + '/hqdefault.jpg';
+    const fp = (...a) => esc(a.join('|~|'));
+    const fpVideo = v => fp(v.title, v.descr || '', v.youtube_url, v.orient, thumbOf(v));
+    const fpWeb = p => fp(p.kind, p.name, p.niche || '', p.blurb || '', (p.chips || []).join(';;'), p.stack || '', p.live_url, p.source_url || '', p.image_url || '', p.image_sm_url || '');
+    const PLAY = '<span class="vplay"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></i></span>';
+
+    function wcardHTML(p) {
+        const sys = p.kind === 'system', live = safeUrl(p.live_url), ext = isExternal(live), name = esc(p.name);
+        const img = p.image_url ? safeUrl(p.image_url) : '', sm = p.image_sm_url ? safeUrl(p.image_sm_url) : '';
+        const imgTag = img ? '<img src="' + esc(img) + '"' + (sm ? ' srcset="' + esc(sm) + ' 640w, ' + esc(img) + ' 960w" sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"' : '') + ' alt="Screenshot of ' + name + '" width="960" height="540" loading="lazy" decoding="async">' : '';
+        const badge = '<span class="wbadge">' + (sys ? 'System' : 'Template') + '</span>';
+        const thumb = ext
+            ? '<a class="wthumb" href="' + esc(live) + '" target="_blank" rel="noopener" aria-label="Open ' + name + '">' + imgTag + badge + '</a>'
+            : '<button class="wthumb" data-preview="' + esc(live) + '" data-title="' + name + '" data-cursor="Preview" aria-label="Preview ' + name + ' on desktop, tablet and mobile">' + imgTag + badge + '</button>';
+        const chips = (p.chips || []).map(c => '<li>' + esc(c) + '</li>').join('');
+        const src = p.source_url ? safeUrl(p.source_url) : '';
+        return '<article class="wcard' + (sys ? ' wcard--system' : '') + '" data-fp="' + fpWeb(p) + '" data-tilt="3" data-reveal>' + thumb +
+            '<div class="wbody"><span class="tag">' + esc(p.niche) + '</span><h3>' + name + '</h3>' + (p.stack ? '<span class="stack">' + esc(p.stack) + '</span>' : '') +
+            '<p>' + esc(p.blurb) + '</p><ul class="chips">' + chips + '</ul><div class="doc-actions">' +
+            (ext ? '' : '<button class="btn btn--sm" data-preview="' + esc(live) + '" data-title="' + name + '">Preview</button>') +
+            '<a class="btn btn--sm" href="' + esc(live) + '" target="_blank" rel="noopener">Open live</a>' +
+            (src ? '<a class="link-underline src" href="' + esc(src) + '" target="_blank" rel="noopener">Source</a>' : '') + '</div></div></article>';
+    }
+    function vcardHTML(v, n, land) {
+        return '<article class="' + (land ? 'vcard land' : 'vcard') + '" data-fp="' + fpVideo(v) + '" data-yt="' + esc(v.youtube_url) + '" data-title="' + esc(v.title) + '" data-desc="' + esc(v.descr) + '" tabindex="0" role="button" aria-label="Play video: ' + esc(v.title) + '" data-cursor="Play">' +
+            '<div class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="' + (land ? 640 : 360) + '" height="' + (land ? 360 : 640) + '" draggable="false">' + PLAY + '</div>' +
+            '<div class="vmeta"><span class="n">' + String(n).padStart(2, '0') + '</span><div><h3>' + esc(v.title) + '</h3><p>' + esc(v.descr) + '</p></div></div></article>';
+    }
+    function pitemHTML(v) {
+        const land = v.orient === 'landscape';
+        return '<div class="pitem' + (land ? ' wide' : '') + '" data-fp="' + fpVideo(v) + '" data-type="video" data-cat="video" data-cat-label="Video" data-ratio="' + (land ? 0.5625 : 1.7778) + '" data-yt="' + esc(v.youtube_url) + '" data-title="' + esc(v.title) + '" data-desc="' + esc(v.descr) + '">' +
+            '<button class="pcard" data-cursor="Play" aria-label="Play video: ' + esc(v.title) + '"><img src="' + esc(thumbOf(v)) + '" alt="Video thumbnail: ' + esc(v.title) + '" loading="lazy" decoding="async" width="' + (land ? 640 : 360) + '" height="' + (land ? 360 : 640) + '" draggable="false">' +
+            '<span class="badge">' + (land ? 'Edit' : 'Reel') + '</span>' + PLAY + '<span class="cap"><span>' + esc(v.title) + '</span><small>' + esc(v.descr) + '</small></span></button></div>';
+    }
+
+    const sig = (nodes) => nodes.map(n => n.dataset.fp || '').join('\n');
+    const setN = (key, n) => $$('[data-n="' + key + '"]').forEach(e => { e.textContent = n; if (e.dataset.count !== undefined) e.dataset.count = n; });
+
+    function applyContent(vids, web) {
+        const featured = list => list.filter(x => x.featured);
+        // ----- web projects
+        const homeWeb = $('.web-grid--home');
+        if (homeWeb) {
+            const want = featured(web);
+            if (sig($$('.wcard', homeWeb)) !== want.map(fpWeb).join('\n')) homeWeb.innerHTML = want.map(wcardHTML).join('');
+        }
+        const sysGrid = $('.web-grid--systems'), tplGrid = $('.web-grid--templates');
+        const systems = web.filter(p => p.kind === 'system'), templates = web.filter(p => p.kind !== 'system');
+        if (sysGrid && sig($$('.wcard', sysGrid)) !== systems.map(fpWeb).join('\n')) sysGrid.innerHTML = systems.map(wcardHTML).join('');
+        if (tplGrid) {
+            const cta = $('.wcard--cta', tplGrid);
+            if (sig($$('.wcard:not(.wcard--cta)', tplGrid)) !== templates.map(fpWeb).join('\n')) {
+                tplGrid.innerHTML = templates.map(wcardHTML).join('');
+                if (cta) tplGrid.appendChild(cta);
+            }
+        }
+        setN('web', web.length); setN('systems', systems.length); setN('templates', templates.length);
+        // ----- videos: home rails
+        $$('.rail[data-rail]').forEach(rail => {
+            const land = rail.dataset.rail === 'landscape';
+            const want = featured(vids).filter(v => (v.orient === 'landscape') === land);
+            if (sig($$('.vcard', rail)) !== want.map(fpVideo).join('\n')) rail.innerHTML = want.map((v, i) => vcardHTML(v, i + 1, land)).join('');
+            const wrap = rail.closest('.rail-wrap');
+            if (wrap) { wrap.hidden = !want.length; const lab = wrap.previousElementSibling; if (lab && lab.classList.contains('rail-sub')) lab.hidden = !want.length; }
+        });
+        // ----- videos: projects gallery (mixed with the pictures, round-robin like the built-in order)
+        const grid = $('.pgrid');
+        if (grid) {
+            const cur = $$('.pitem[data-type="video"]', grid);
+            if (sig(cur) !== vids.map(fpVideo).join('\n')) {
+                const lists = { video: vids.map(pitemHTML) };
+                $$('.pitem', grid).filter(n => n.dataset.type !== 'video').forEach(n => { (lists[n.dataset.cat] = lists[n.dataset.cat] || []).push(n.outerHTML); });
+                const order = ['video', 'art', 'photo', 'graphic', 'logo', 'cert'], out = [];
+                while (order.some(k => (lists[k] || []).length)) order.forEach(k => { if ((lists[k] || []).length) out.push(lists[k].shift()); });
+                grid.innerHTML = out.join('\n');
+            }
+            setN('pieces', $$('.pitem', grid).length);
+        }
+        setN('videos', vids.length);
+    }
+
+    function loadContent() {
+        const cfg = window.SITE_CONFIG;
+        if (!cfg || !cfg.supabaseUrl || (page !== 'home' && page !== 'projects') || !window.fetch) return Promise.resolve();
+        const get = t => fetch(cfg.supabaseUrl + '/rest/v1/' + t + '?select=*&published=eq.true&order=sort.asc', { headers: { apikey: cfg.supabaseKey } })
+            .then(r => { if (!r.ok) throw new Error(t); return r.json(); });
+        let late = false;
+        const work = Promise.all([get('videos'), get('web_projects')]).then(res => {
+            // an empty answer for both lists is treated as "something is wrong": keep the built-in content
+            if (late || (!res[0].length && !res[1].length)) return;
+            applyContent(res[0], res[1]);
+        }).catch(e => { console.warn('Portfolio content: using the built-in version', e); });
+        return Promise.race([work, new Promise(r => setTimeout(() => { late = true; r(); }, 1500))]);
+    }
+
+    /* =========================================================
        Boot
        ========================================================= */
     function boot() {
@@ -1086,7 +1191,8 @@
         setupTransitions();
         setupCursor();
         setupMagnetic();
-        setupTilt();
+        const contentReady = loadContent();
+        contentReady.then(() => setupTilt());
 
         const intro = runPreloader();
         if (hasGSAP && !reduced && navEl) gsap.set(navEl, { yPercent: -110 });
@@ -1100,13 +1206,13 @@
         } else if (page !== 'home') {
             Promise.all([intro, fontsReady]).then(() => { showNav(); innerHeroIntro(); });
         }
-        fontsReady.then(() => {
+        Promise.all([fontsReady, contentReady]).then(() => {
             if (hasGSAP) { setupReveals(); setupMarquees(); }
             if (page === 'home') initHome(intro);
             if (page === 'about') initAbout();
             if (hasGSAP) ScrollTrigger.refresh();
         });
-        if (page === 'projects') initProjects(intro);
+        if (page === 'projects') contentReady.then(() => initProjects(intro));
         if (page === 'contact') initContact();
         if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 300);
     }
