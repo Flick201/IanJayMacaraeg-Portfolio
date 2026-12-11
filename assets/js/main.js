@@ -1020,16 +1020,44 @@
             if (form.website.value || Date.now() - loadedAt < MIN_FILL_MS) { form.reset(); showMsg(okEl); return; }
             if (Date.now() - lastSentAt() < COOLDOWN_MS) { showMsg(waitEl); return; }
             if (TURNSTILE_SITE_KEY && !turnstileToken) { showMsg(errEl, 6000); return; }
-            if (typeof emailjs === 'undefined') { showMsg(errEl, 8000); return; }
             setLoading(true);
-            emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
-                .then(() => {
-                    markSent();
-                    if (TURNSTILE_SITE_KEY && window.turnstile) { turnstile.reset(); turnstileToken = ''; }
-                    form.reset(); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
-                    setLoading(false); showMsg(okEl); sparkle(); toast('Message sent — talk soon!');
-                })
-                .catch(err => { console.error('EmailJS error:', err); setLoading(false); showMsg(errEl, 8000); });
+            const cfg = window.SITE_CONFIG || {};
+            const resetCheck = () => { if (TURNSTILE_SITE_KEY && window.turnstile) { try { turnstile.reset(); } catch (e) {} turnstileToken = ''; } };
+            const done = () => {
+                markSent(); resetCheck();
+                form.reset(); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
+                setLoading(false); showMsg(okEl); sparkle(); toast('Message sent — talk soon!');
+            };
+            const failed = err => { console.error('Contact form error:', err); resetCheck(); setLoading(false); showMsg(errEl, 8000); };
+            // e-mail alert through EmailJS (also the fallback if the inbox is unreachable)
+            const emailAlert = () => (typeof emailjs !== 'undefined')
+                ? emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+                : Promise.reject(new Error('emailjs not loaded'));
+            // 1) save to the Supabase inbox (server checks the Turnstile token)
+            const saveToInbox = () => {
+                if (!cfg.supabaseUrl) return Promise.reject(Object.assign(new Error('inbox not configured'), { fallback: true }));
+                const payload = {
+                    name: form.name.value, email: form.email.value, subject: form.subject.value, message: form.message.value,
+                    website: form.website.value, turnstileToken: turnstileToken
+                };
+                return fetch(cfg.supabaseUrl + '/functions/v1/submit-message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey },
+                    body: JSON.stringify(payload)
+                }).then(r => r.json().catch(() => ({})).then(j => {
+                    if (r.ok && j.ok) return;
+                    const err = new Error(j.error || ('http_' + r.status));
+                    err.code = j.error; err.status = r.status;
+                    // definite refusals are shown to the visitor; outages fall back to e-mail only
+                    err.fallback = r.status >= 500 || r.status === 404 || j.error === 'not_configured';
+                    throw err;
+                }), netErr => { netErr.fallback = true; throw netErr; });
+            };
+            saveToInbox().then(() => { emailAlert().catch(() => {}); done(); }).catch(err => {
+                if (err.fallback) { emailAlert().then(done).catch(failed); return; }
+                if (err.code === 'rate_limited') { resetCheck(); setLoading(false); showMsg(waitEl); return; }
+                failed(err);
+            });
         });
         if (hasGSAP && !reduced) {
             gsap.from('.field', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.9 });

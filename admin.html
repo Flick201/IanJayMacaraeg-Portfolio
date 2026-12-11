@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0d0c0b">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script>
+(function(){var d=document.documentElement;d.classList.add('js');
+try{var t=localStorage.getItem('theme');d.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){d.dataset.theme='dark';}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduced');
+try{if(sessionStorage.getItem('pt')==='1')d.classList.add('pt-in');
+else if(!sessionStorage.getItem('seen')&&!d.classList.contains('reduced'))d.classList.add('pre');
+sessionStorage.setItem('seen','1');}catch(e){}
+})();
+</script>
+    <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/main.min.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin" data-page="admin">
+
+<main id="login" class="adm-center adm-hidden">
+    <div class="adm-card">
+        <span class="label">Private</span>
+        <h1>Inbox</h1>
+        <p>Sign in to read the messages from your portfolio.</p>
+        <form id="login-form" novalidate>
+            <div class="adm-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+            <div class="adm-field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+            <p id="login-error" class="adm-error" role="alert"></p>
+            <button class="btn btn--solid" id="login-btn" type="submit"><span>Sign in</span></button>
+        </form>
+        <a class="adm-back-link" href="index.html">&larr; Back to the portfolio</a>
+    </div>
+</main>
+
+<main id="denied" class="adm-center adm-hidden">
+    <div class="adm-card">
+        <span class="label">No access</span>
+        <h1>Not authorised</h1>
+        <p id="denied-msg">This account is not allowed to read the inbox.</p>
+        <button class="btn" id="denied-signout" type="button"><span>Sign out</span></button>
+    </div>
+</main>
+
+<div id="app" class="adm-app adm-hidden">
+    <header class="adm-top">
+        <h1>Inbox <a href="index.html">&larr; Site</a></h1>
+        <div class="adm-tools">
+            <span class="who" id="who"></span>
+            <button class="btn btn--sm" id="export" type="button"><span>Export CSV</span></button>
+            <button class="btn btn--sm" id="theme" type="button" aria-label="Toggle light and dark theme"><span>Theme</span></button>
+            <button class="btn btn--sm" id="signout" type="button"><span>Sign out</span></button>
+        </div>
+    </header>
+    <div class="adm-body">
+        <aside class="adm-side" aria-label="Filters">
+            <div class="adm-search"><input id="search" type="search" placeholder="Search messages…" aria-label="Search messages" autocomplete="off"></div>
+            <button class="adm-filter active" data-filter="all" type="button">All <b>0</b></button>
+            <button class="adm-filter" data-filter="new" type="button">New <b>0</b></button>
+            <button class="adm-filter" data-filter="read" type="button">Read <b>0</b></button>
+            <button class="adm-filter" data-filter="replied" type="button">Replied <b>0</b></button>
+            <button class="adm-filter" data-filter="archived" type="button">Archived <b>0</b></button>
+        </aside>
+        <section class="adm-list" id="list" aria-label="Messages"></section>
+        <section class="adm-detail" id="detail" aria-live="polite"></section>
+    </div>
+</div>
+
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/supabase.min.js"></script>
+<script defer src="assets/js/admin.js"></script>
+</body>
+</html>
