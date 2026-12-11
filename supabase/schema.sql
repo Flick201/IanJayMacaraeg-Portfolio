@@ -98,6 +98,17 @@ exception
 end
 $$;
 
+-- ---------- keep-awake ping ----------
+-- Called twice a week by .github/workflows/keep-supabase-awake.yml so the free project is not paused.
+create or replace function public.ping()
+returns timestamptz
+language sql
+stable
+as $$ select now(); $$;
+
+revoke all on function public.ping() from public;
+grant execute on function public.ping() to anon, authenticated;
+
 -- =====================================================================
 --  AFTER you have created your admin user (Authentication > Users > Add user),
 --  run this once, with your admin e-mail:
