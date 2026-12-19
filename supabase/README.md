@@ -66,3 +66,11 @@ on conflict do nothing;
 ## Moving to another Supabase project
 
 Run `schema.sql`, deploy the function, set the secrets, create the admin user and run the insert above, then update `assets/js/config.js` and the `ALLOWED_ORIGINS` list in the function if the site address changes.
+
+## Credentials
+
+Run `credentials.sql` after the base `schema.sql` in the same Supabase project. This creates a private `portfolio-credentials` bucket and a `credentials` table, but uploads nothing and publishes no entries. Do not use the existing public images bucket for certificates.
+
+In Admin → Credentials, enter a title and issuer, plus a PDF/JPG/PNG file (up to 5 MB) and/or an HTTPS issuer verification link. An issue date is optional. Save private draft, review the file for private information, then use Publish. About shows the section only when at least one published entry has a usable download or issuer link. Unpublish blocks new downloads but cannot retrieve copies visitors already saved.
+
+Release QA: separately verify that a logged-out visitor sees no section when empty, cannot fetch a draft file, can download a deliberately published test file, and cannot start a fresh download after unpublishing. Use a disposable fixture, not personal records. A verification link opens the issuer page; the portfolio does not attest to authenticity.
