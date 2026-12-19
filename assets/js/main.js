@@ -172,26 +172,59 @@
 
         // mobile menu
         const btn = $('.menu-btn');
-        const menu = $('.mobile-menu');
-        if (btn && menu) {
-            const items = $$('.mobile-menu a.big span');
-            const toggle = open => {
-                menuOpen = open;
-                btn.setAttribute('aria-expanded', open);
-                menu.setAttribute('aria-hidden', !open);
-                lockScroll(open);
-                if (!hasGSAP || reduced) { menu.style.visibility = open ? 'visible' : 'hidden'; menu.style.clipPath = open ? 'none' : ''; return; }
-                if (open) {
-                    menu.style.visibility = 'visible';
-                    gsap.to(menu, { clipPath: 'circle(150% at calc(100% - 2.2rem) 2.2rem)', duration: 0.9, ease: 'power3.inOut' });
-                    gsap.fromTo(items, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'power4.out', stagger: 0.07, delay: 0.25 });
-                } else {
-                    gsap.to(menu, { clipPath: 'circle(0% at calc(100% - 2.2rem) 2.2rem)', duration: 0.7, ease: 'power3.inOut', onComplete: () => { menu.style.visibility = 'hidden'; } });
-                }
+        const overlay = $('.mobile-menu');
+        if (btn && overlay) {
+            const menu = document.createElement('dialog');
+            menu.className = overlay.className;
+            menu.id = 'mobile-navigation';
+            menu.setAttribute('aria-label', 'Mobile navigation');
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.className = 'btn btn--sm mobile-menu-close';
+            closeButton.textContent = 'Close menu';
+            menu.append(closeButton, ...overlay.childNodes);
+            overlay.replaceWith(menu);
+            btn.setAttribute('aria-controls', menu.id);
+            const mobile = window.matchMedia('(max-width: 860px)');
+            const menuLinks = [...menu.querySelectorAll('a[href]')];
+            const focus = (target) => target?.focus({ preventScroll: true });
+            const restore = () => focus(mobile.matches ? btn : (active || links[0] || navEl.querySelector('.nav-logo')));
+            const closeMenu = () => {
+                if (!menuOpen) return;
+                menuOpen = false;
+                btn.setAttribute('aria-expanded', 'false');
+                if (menu.open) menu.close();
+                lockScroll(false);
+                restore();
             };
-            btn.addEventListener('click', () => toggle(!menuOpen));
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) toggle(false); });
-            $$('a', menu).forEach(a => a.addEventListener('click', () => { if (menuOpen) { menuOpen = false; lockScroll(false); } }));
+            btn.addEventListener('click', () => {
+                if (menuOpen) { closeMenu(); return; }
+                if (!mobile.matches) return;
+                menu.showModal();
+                menuOpen = true;
+                btn.setAttribute('aria-expanded', 'true');
+                lockScroll(true);
+                focus(menuLinks[0] || closeButton);
+            });
+            closeButton.addEventListener('click', closeMenu);
+            menu.addEventListener('cancel', (event) => { event.preventDefault(); closeMenu(); });
+            menu.addEventListener('close', () => { if (!menu.open) closeMenu(); });
+            mobile.addEventListener('change', () => { if (!mobile.matches) closeMenu(); });
+            document.addEventListener('keydown', (event) => {
+                if (!menuOpen) return;
+                if (event.key === 'Escape' || ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k')) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    if (event.key === 'Escape') closeMenu();
+                    return;
+                }
+                if (event.key !== 'Tab') return;
+                const first = closeButton;
+                const last = menuLinks[menuLinks.length - 1] || first;
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); focus(last); }
+                if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); focus(first); }
+            }, true);
+            menuLinks.forEach((link) => link.addEventListener('click', closeMenu));
         }
     }
 
