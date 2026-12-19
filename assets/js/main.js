@@ -114,6 +114,12 @@
             const target = $(a.getAttribute('href'));
             if (!target) return;
             e.preventDefault();
+            if (a.classList.contains("skip-link")) {
+                target.focus({ preventScroll: true });
+                if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+                else target.scrollIntoView({ block: "start", behavior: "instant" });
+                return;
+            }
             scrollToEl(target);
         });
     }

@@ -5,3 +5,5 @@ dialog.mobile-menu:not([open]){display:none}
 dialog.mobile-menu .mobile-menu-close{position:absolute;top:1rem;right:var(--gutter);min-height:44px}
 dialog.mobile-menu .big{overflow:visible}
 @media(max-height:550px){dialog.mobile-menu{justify-content:flex-start;padding-bottom:1rem}}
+
+.contact-hero .hero-bg{overflow:hidden}.info-row .v{min-width:0;max-width:100%;flex-wrap:wrap}.info-row .v a{min-width:0;overflow-wrap:anywhere}
