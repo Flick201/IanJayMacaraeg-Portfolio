@@ -1153,7 +1153,7 @@
             '<div class="wbody"><span class="tag">' + esc(p.niche) + '</span><h3>' + name + '</h3>' + (p.stack ? '<span class="stack">' + esc(p.stack) + '</span>' : '') +
             '<p>' + esc(p.blurb) + '</p><ul class="chips">' + chips + '</ul><div class="doc-actions">' +
             (ext ? '' : '<button class="btn btn--sm" data-preview="' + esc(live) + '" data-title="' + name + '">Preview</button>') +
-            '<a class="btn btn--sm" href="' + esc(live) + '" target="_blank" rel="noopener">Open live</a>' +
+            '<a class="btn btn--sm" href="' + esc(live) + '" target="_blank" rel="noopener"' + (/^(?:\.\/)?systems\/(?:trabahofinder|learnpath)\/?$/i.test(live) ? ' aria-label="Open interactive demo: ' + name + '">Open interactive demo' : '>Open live') + '</a>' +
             (src ? '<a class="link-underline src" href="' + esc(src) + '" target="_blank" rel="noopener">Source</a>' : '') + '</div></div></article>';
     }
     function vcardHTML(v, n, land) {
