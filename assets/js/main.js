@@ -329,7 +329,7 @@
         lightbox = document.createElement('div');
         lightbox.className = 'lightbox'; lightbox.setAttribute('role', 'dialog'); lightbox.setAttribute('aria-modal', 'true'); lightbox.setAttribute('aria-label', 'Image viewer');
         lightbox.innerHTML = '<div class="lb-top"><span class="lb-count"></span><button class="modal-close lb-close" aria-label="Close viewer">' + ICON.close + '</button></div><button class="lb-nav lb-prev" aria-label="Previous image">' + ICON.prev + '</button><div class="lb-stage"><img alt=""></div><button class="lb-nav lb-next" aria-label="Next image">' + ICON.next + '</button><div class="lb-bottom"><h4></h4><p></p></div>';
-        previewModal = document.createElement('div');
+        previewModal = document.createElement('dialog'); previewModal.style.cssText = 'margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;box-sizing:border-box;color:inherit'; previewModal.addEventListener('cancel', e => { e.preventDefault(); closePreview(); });
         previewModal.className = 'modal'; previewModal.setAttribute('role', 'dialog'); previewModal.setAttribute('aria-modal', 'true'); previewModal.setAttribute('aria-label', 'Website preview');
         previewModal.innerHTML = '<div class="modal-backdrop"></div><div class="preview-box"><div class="pv-bar"><span class="pv-title"></span><div class="pv-devices" role="group" aria-label="Preview size"><button class="active" data-device="desktop">Desktop</button><button data-device="tablet">Tablet</button><button data-device="mobile">Mobile</button></div><div class="pv-actions"><a class="btn btn--sm pv-open" target="_blank" rel="noopener">Open in new tab</a><button class="modal-close" aria-label="Close preview">' + ICON.close + '</button></div></div><div class="pv-stage" data-device="desktop"><div class="pv-frame"></div></div></div>';
         document.body.append(videoModal, pdfModal, lightbox, previewModal);
@@ -394,7 +394,7 @@
         ifr.addEventListener('load', () => {
             try {
                 const d = ifr.contentDocument; const st = d.createElement('style');
-                st.textContent = '.demo-chip{display:none!important}'; d.head.appendChild(st);
+                st.textContent = '.demo-chip{display:none!important}'; d.head.appendChild(st); d.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); closePreview(); } });
             } catch (e) {}
         });
         ifr.src = url;
@@ -403,10 +403,10 @@
         $('.pv-open', previewModal).href = url;
         $$('.pv-devices button', previewModal).forEach(x => x.classList.toggle('active', x.dataset.device === 'desktop'));
         $('.pv-stage', previewModal).dataset.device = 'desktop';
-        openModal(previewModal);
+        openModal(previewModal); previewModal.showModal();
         $('.modal-close', previewModal).focus({ preventScroll: true });
     }
-    function closePreview() { if (previewModal && closeModal(previewModal)) $('.pv-frame', previewModal).innerHTML = ''; }
+    function closePreview() { if (previewModal?.open) previewModal.close(); if (previewModal && closeModal(previewModal)) $('.pv-frame', previewModal).innerHTML = ''; }
     function openPdf(src) { $('iframe', pdfModal).src = src; openModal(pdfModal); }
     function closePdf() { if (closeModal(pdfModal)) $('iframe', pdfModal).removeAttribute('src'); }
 
