@@ -981,7 +981,7 @@
         const form = $('#contactForm'); if (!form) return;
         if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: 'GK8QR_6OKXOpZha_A' });
         const submitBtn = $('#submitBtn'), submitText = $('.submit-text', submitBtn);
-        const okEl = $('#formSuccess'), errEl = $('#formError'), waitEl = $('#formWait');
+        const okEl = $('#formSuccess'), errEl = $('#formError'), waitEl = $('#formWait'), earlyEl = $('#formEarly');
         // spam protection (honeypot, fill-time, cooldown, optional Turnstile)
         const TURNSTILE_SITE_KEY = '0x4AAAAAAFbJBI_gZfSlPYk9';
         const EMAILJS_SERVICE_ID = 'service_1d2bn0s';
@@ -1032,9 +1032,12 @@
 
         form.addEventListener('submit', e => {
             e.preventDefault();
-            [okEl, errEl, waitEl].forEach(x => x.classList.remove('show'));
+            [okEl, errEl, waitEl, earlyEl].filter(Boolean).forEach(x => x.classList.remove('show'));
             const sparkle = () => { const r = submitBtn.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top, 140); };
-            if (form.website.value || Date.now() - loadedAt < MIN_FILL_MS) { form.reset(); showMsg(okEl); return; }
+            if (submitBtn.disabled) return;
+            if (form.website.value) { showMsg(errEl); return; }
+            if (!form.reportValidity()) return;
+            if (Date.now() - loadedAt < MIN_FILL_MS) { showMsg(earlyEl || errEl); return; }
             if (Date.now() - lastSentAt() < COOLDOWN_MS) { showMsg(waitEl); return; }
             if (TURNSTILE_SITE_KEY && !turnstileToken) { showMsg(errEl, 6000); return; }
             if (kind === 'testimonial') form.subject.value = 'Testimonial' + (form.role.value.trim() ? ' | ' + form.role.value.trim() : '');
