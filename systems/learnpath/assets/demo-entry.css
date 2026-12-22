@@ -1,0 +1,4 @@
+.demo-entry .demo-badge{letter-spacing:.13em;font-weight:800;font-size:.75rem;color:#4338ca;margin:0 0 .45rem}
+.demo-entry .demo-roles{margin:1rem 0}.demo-entry .quick-card{min-height:96px;text-align:left;justify-items:start}.demo-entry .quick-card:focus-visible,.demo-entry .demo-help summary:focus-visible{outline:3px solid #4338ca;outline-offset:3px}
+.demo-entry .quick-card small{line-height:1.4}.demo-entry .demo-help{border-top:1px solid #dbe1ec;margin-top:1rem;padding-top:.75rem;font-size:.9rem}.demo-entry .demo-help summary{cursor:pointer;font-weight:700;min-height:32px}.demo-entry .demo-help p{margin:.3rem 0 0}
+@media(max-width:760px){.demo-entry .login-panel{order:-1;padding:1rem}.demo-entry .demo-roles{grid-template-columns:1fr}.demo-entry .quick-card{min-height:72px}.demo-entry .login-hero{min-height:0}}
