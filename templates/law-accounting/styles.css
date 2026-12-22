@@ -1580,3 +1580,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus); outline-off
   .js .label__rule { transform: none; }
   .js .steps__fill { --p: 1; }
 }
+
+/* Portfolio-only demo notice; not for production client sites. */
+.portfolio-demo { display: block; padding: .65rem 1rem; background: var(--ink); color: var(--paper); text-align: center; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.portfolio-demo strong { color: inherit; }

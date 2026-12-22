@@ -4,14 +4,14 @@
   <meta charset="utf-8">
 <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ashcombe &amp; Rowe | Attorneys and Certified Public Accountants</title>
-  <meta name="description" content="Ashcombe &amp; Rowe is a combined law and accounting practice for owner-managed businesses and families. Contracts, estates, tax, payroll and advisory from one coordinated team.">
+  <title>Ashcombe &amp; Rowe | Fictional Law &amp; Accounting Demo</title>
+  <meta name="description" content="A fictional law and accounting portfolio demo. Explore sample intake, scheduling and deadline reminders.">
   <meta name="theme-color" content="#0e2a25">
 
   <!-- Open Graph basics (replace the image URL with a real 1200x630 file when the site goes live) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ashcombe &amp; Rowe | Attorneys and Certified Public Accountants">
-  <meta property="og:description" content="Legal judgment and financial discipline, working from the same file.">
+  <meta property="og:title" content="Ashcombe &amp; Rowe | Fictional Portfolio Demo">
+  <meta property="og:description" content="Explore sample workflows. No inquiries, bookings or reminders are sent.">
   <meta property="og:site_name" content="Ashcombe &amp; Rowe">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -25,37 +25,12 @@
 
   <!-- Flags that JS is available, so reveal-on-scroll styles never hide content for no-JS visitors -->
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=portfolio-demo-20261222">
 
-  <!-- Structured data: replace every value with the real firm's details -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["LegalService", "AccountingService"],
-    "name": "Ashcombe & Rowe",
-    "description": "A combined law and accounting practice advising owner-managed businesses, families and their advisers.",
-    "url": "https://ashcombe-rowe.example/",
-    "telephone": "+1-555-014-2290",
-    "email": "hello@ashcombe-rowe.example",
-    "foundingDate": "1998",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "48 Alder Court, Suite 1200",
-      "addressLocality": "Carrow Heights",
-      "addressRegion": "ST",
-      "postalCode": "55012",
-      "addressCountry": "US"
-    },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:30", "closes": "17:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "16:30" }
-    ],
-    "knowsAbout": ["Business law", "Estate planning", "Employment law", "Tax planning", "Payroll", "Audit and assurance"]
-  }
-  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
+  <aside class="portfolio-demo" aria-label="Portfolio demo notice"><strong>Fictional law &amp; accounting demo.</strong> No inquiries, bookings or reminders are sent. Use sample details only.</aside>
 
   <!-- DEMO-ONLY: remove for client sites -->
   <a class="demo-chip" href="../../projects.html#web">&larr; Back to portfolio</a>
@@ -138,7 +113,7 @@
           <li><a class="ul-link" href="#insights">Insights</a></li>
           <li><a class="ul-link" href="#contact">Contact</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm nav__cta" href="#schedule">Book a consultation</a>
+        <a class="btn btn--primary btn--sm nav__cta" href="#schedule">Try consultation demo</a>
       </nav>
     </div>
   </header>
@@ -155,9 +130,9 @@
           <p class="hero__lede reveal">Ashcombe &amp; Rowe is a combined law and accounting practice for owner-managed businesses, families and the advisers who work with them. One team reads your contracts and your books, so nothing falls between the two.</p>
           <div class="hero__cta reveal">
             <a class="btn btn--primary" href="#intake">Start a matter <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="#schedule">Book a consultation</a>
+            <a class="btn btn--ghost" href="#schedule">Try consultation demo</a>
           </div>
-          <p class="hero__note reveal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> Response within one business day</p>
+          <p class="hero__note reveal"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg> Sample workflows only</p>
         </div>
 
         <!-- Art-directed composition: colonnade, document stack, ledger and seal. Swap for a photo by replacing the <svg> inside .media. -->
@@ -430,13 +405,12 @@
       <div class="wrap sec__grid">
         <div class="sec__rail">
           <p class="label"><span class="label__num">03</span><span class="label__rule" aria-hidden="true"></span><span class="label__txt">Your matter</span></p>
-          <p class="margin-note">Please keep names, account numbers and privileged detail out of this form. We ask for those after we have confirmed there is no conflict.</p>
+          <p class="margin-note">This fictional example does not accept real matter details, documents or personal information.</p>
         </div>
         <div class="sec__main">
-          <h2 class="h2 reveal" id="intake-h">Tell us about <em>your matter.</em></h2>
-          <p class="lede reveal">Five short steps, about three minutes. A member of the team replies within one business day to confirm what happens next.</p>
+          <h2 class="h2 reveal" id="intake-h">Try a <em>sample matter.</em></h2>
+          <p class="lede reveal">Try five steps using a fictional scenario. No inquiry is sent and no one will contact you.</p>
 
-          <!-- FRONT-END ONLY: replace the submit handler in script.js (section "Intake wizard") with a fetch() to your endpoint or CRM. -->
           <form class="wiz reveal" id="intake-form" data-wizard novalidate aria-labelledby="intake-h">
             <div class="wiz__head">
               <p class="wiz__status"><span class="wiz__count" data-wiz-count>Step 1 of 5</span><span class="wiz__name" data-wiz-name>Area</span></p>
@@ -479,8 +453,8 @@
                 <label class="choice"><input type="radio" name="situation" value="Planning ahead"><span class="choice__body"><span class="choice__title">Planning ahead</span><span class="choice__sub">Nothing is urgent, but you want it done properly.</span></span></label>
               </div>
               <div class="field">
-                <label for="f-brief">In a sentence or two, what is going on? <span class="opt">Optional</span></label>
-                <textarea id="f-brief" name="brief" rows="3" maxlength="500" placeholder="For example: two partners are buying out a third and want to understand the tax effect."></textarea>
+                <label for="f-brief">Sample matter details</label>
+                <textarea id="f-brief" name="brief" rows="3" readonly>Two fictional partners want to review a sample agreement.</textarea>
               </div>
               <p class="err" id="err-situation" data-err="situation"></p>
             </fieldset>
@@ -494,23 +468,19 @@
                 <label class="seg__opt"><input type="radio" name="urgency" value="Within two weeks"><span><b>Soon</b><i>Within two weeks</i></span></label>
                 <label class="seg__opt"><input type="radio" name="urgency" value="Time-sensitive"><span><b>Urgent</b><i>A matter of days</i></span></label>
               </div>
-              <div class="field field--narrow">
-                <label for="f-deadline">Is there a hard deadline or notice date? <span class="opt">Optional</span></label>
-                <input type="date" id="f-deadline" name="deadline">
-              </div>
               <p class="err" id="err-urgency" data-err="urgency"></p>
             </fieldset>
 
             <!-- Step 4: contact -->
             <fieldset class="wstep" data-step="4">
-              <legend class="wstep__legend"><span class="wstep__title" tabindex="-1">How should we reach you?</span></legend>
+              <legend class="wstep__legend"><span class="wstep__title" tabindex="-1">How would the fictional team respond?</span></legend>
               <div class="fields">
-                <div class="field"><label for="f-name">Full name</label><input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="err-name"><p class="err" id="err-name" data-err="name"></p></div>
-                <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required aria-describedby="err-email"><p class="err" id="err-email" data-err="email"></p></div>
-                <div class="field"><label for="f-phone">Phone <span class="opt" data-phone-opt>Optional</span></label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="err-phone"><p class="err" id="err-phone" data-err="phone"></p></div>
+                <div class="field"><label for="f-name">Sample name</label><input type="text" id="f-name" name="name" value="Demo Visitor" readonly aria-describedby="err-name"><p class="err" id="err-name" data-err="name"></p></div>
+                <div class="field"><label for="f-email">Sample email</label><input type="email" id="f-email" name="email" value="visitor@example.test" readonly aria-describedby="err-email"><p class="err" id="err-email" data-err="email"></p></div>
+                <div class="field"><label for="f-phone">Sample phone</label><input type="tel" id="f-phone" name="phone" value="+1 202-555-0104" readonly aria-describedby="err-phone"><p class="err" id="err-phone" data-err="phone"></p></div>
               </div>
               <fieldset class="sub">
-                <legend class="mini-h">Preferred way to hear from us</legend>
+                <legend class="mini-h">Sample response method</legend>
                 <div class="seg seg--three">
                   <label class="seg__opt"><input type="radio" name="contactMethod" value="Email" checked><span><b>Email</b></span></label>
                   <label class="seg__opt"><input type="radio" name="contactMethod" value="Phone"><span><b>Phone</b></span></label>
@@ -521,10 +491,10 @@
 
             <!-- Step 5: review -->
             <fieldset class="wstep" data-step="5">
-              <legend class="wstep__legend"><span class="wstep__title" tabindex="-1">Review and send</span></legend>
+              <legend class="wstep__legend"><span class="wstep__title" tabindex="-1">Review the sample</span></legend>
               <dl class="review" data-review></dl>
               <div class="consent">
-                <label class="check"><input type="checkbox" id="f-consent" name="consent" required aria-describedby="err-consent consent-text"><span class="check__box" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-check"/></svg></span><span id="consent-text">I understand that sending this form does not create an attorney-client or accountant-client relationship. That only begins when I sign an engagement letter. I agree to be contacted about this enquiry.</span></label>
+                <label class="check"><input type="checkbox" id="f-consent" name="consent" required aria-describedby="err-consent consent-text"><span class="check__box" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-check"/></svg></span><span id="consent-text">I understand this is a fictional demo. No inquiry will be sent.</span></label>
                 <p class="err" id="err-consent" data-err="consent"></p>
               </div>
             </fieldset>
@@ -532,21 +502,15 @@
             <div class="wiz__nav">
               <button class="btn btn--ghost" type="button" data-wiz-back hidden><svg class="ico ico--flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg> Back</button>
               <button class="btn btn--primary" type="button" data-wiz-next>Continue <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
-              <button class="btn btn--primary" type="submit" data-wiz-submit hidden>Send my matter</button>
+              <button class="btn btn--primary" type="submit" data-wiz-submit hidden>Finish sample intake</button>
             </div>
 
             <!-- Success state -->
             <div class="done" data-wiz-done hidden>
               <span class="done__badge" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-check"/></svg></span>
-              <h3 class="h3" tabindex="-1" data-done-title>Thank you. Your matter is with us.</h3>
-              <p>Your reference is <strong class="ref" data-wiz-ref></strong>. Please quote it if you call or write. <span data-wiz-reply></span></p>
-              <p class="mini-h">What happens next</p>
-              <ol class="next">
-                <li><b>Within one business day.</b> A member of the team replies to confirm who will lead and what we need.</li>
-                <li><b>Conflict check.</b> We confirm we are free to act before you share anything sensitive.</li>
-                <li><b>Consultation and engagement letter.</b> We meet, agree the scope and fees in writing, and then begin.</li>
-              </ol>
-              <button class="btn btn--ghost btn--sm" type="button" data-wiz-reset>Start another matter</button>
+              <h3 class="h3" tabindex="-1" data-done-title>Sample intake complete</h3>
+              <p>No inquiry was sent and no reply is scheduled. Sample reference: <strong class="ref" data-wiz-ref></strong>.</p>
+              <button class="btn btn--ghost btn--sm" type="button" data-wiz-reset>Restart sample intake</button>
             </div>
           </form>
         </div>
@@ -558,11 +522,11 @@
       <div class="wrap sec__grid">
         <div class="sec__rail">
           <p class="label"><span class="label__num">04</span><span class="label__rule" aria-hidden="true"></span><span class="label__txt">Key dates</span></p>
-          <p class="margin-note">Sample dates for illustration, counted from today. Your own dates depend on your year-end, your entity and your jurisdiction, so confirm them with us.</p>
+          <p class="margin-note">Example dates only. Do not rely on this calendar for tax, legal or filing deadlines.</p>
         </div>
         <div class="sec__main">
-          <h2 class="h2 reveal" id="deadlines-h">The next five dates <em>worth putting in a diary.</em></h2>
-          <p class="lede reveal">Filter by who you are filing for. The strip shows the next twelve months; the list shows what is closest.</p>
+          <h2 class="h2 reveal" id="deadlines-h">Explore a <em>sample deadline calendar.</em></h2>
+          <p class="lede reveal">Filter the illustrative dates by category. These are examples, not confirmed deadlines.</p>
 
           <div class="dl reveal">
             <div class="chips" role="group" aria-label="Show deadlines for">
@@ -579,21 +543,18 @@
             <p class="dl__pick" data-dl-pick aria-live="polite">Select a marker on the strip for details.</p>
 
             <ol class="dl__list" data-dl-list aria-live="polite"><li class="dl__empty">Loading the next five dates.</li></ol>
-            <noscript><p>Turn on JavaScript to see deadlines calculated from today&rsquo;s date, or call us on (555) 014-2290.</p></noscript>
+            <noscript><p>Turn on JavaScript to try the example calendar.</p></noscript>
 
-            <!-- FRONT-END ONLY: wire to your mailing list or CRM in script.js (section "Key dates"). -->
-            <form class="remind" data-remind novalidate>
+            <div class="remind" data-remind>
               <div class="remind__copy">
-                <p class="remind__title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> Remind me</p>
-                <p class="remind__sub">One short email a week before each date for <b data-remind-for>everyone</b>. No marketing.</p>
+                <p class="remind__title"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> Preview a reminder</p>
+                <p class="remind__sub">See how a reminder for <b data-remind-for>everyone</b> would look. No email address is needed.</p>
               </div>
               <div class="remind__form">
-                <label class="sr-only" for="remind-email">Email address for reminders</label>
-                <input type="email" id="remind-email" name="email" placeholder="you@company.example" autocomplete="email" required aria-describedby="remind-msg">
-                <button class="btn btn--primary btn--sm" type="submit">Remind me</button>
+                <button class="btn btn--primary btn--sm" type="button" data-remind-preview>Preview reminder</button>
               </div>
-              <p class="remind__msg" id="remind-msg" aria-live="polite"></p>
-            </form>
+              <p class="remind__msg" id="remind-msg" role="status"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -814,14 +775,13 @@
       <div class="wrap sec__grid">
         <div class="sec__rail">
           <p class="label"><span class="label__num">07</span><span class="label__rule" aria-hidden="true"></span><span class="label__txt">Consultation</span></p>
-          <p class="margin-note">The first 30 minutes are complimentary and confidential in intent, but not privileged. Please share the outline, not the detail.</p>
+          <p class="margin-note">Fictional slots and contact details. No one will call or email you.</p>
         </div>
         <div class="sec__main">
-          <h2 class="h2 reveal" id="schedule-h">Book a consultation, <em>on a day that suits you.</em></h2>
-          <p class="lede reveal">Choose how you would like to meet, then pick from the next ten business days. Times shown are office local time.</p>
+          <h2 class="h2 reveal" id="schedule-h">Try a <em>sample consultation.</em></h2>
+          <p class="lede reveal">Choose a sample meeting type and time. No consultation is booked and no confirmation is sent.</p>
 
           <div class="sched reveal" data-scheduler>
-            <!-- FRONT-END ONLY: replace the confirm handler in script.js (section "Scheduler") with a call to your booking system. -->
             <form class="sched__form" data-sched-form novalidate aria-labelledby="schedule-h">
               <div class="sched__pick">
                 <fieldset class="sub">
@@ -860,7 +820,7 @@
                   <div class="slots" data-slots></div>
                   <p class="slots__note" data-slots-note>Choose a day to see open times.</p>
                 </fieldset>
-                <noscript><p>Turn on JavaScript to see live availability, or call us on (555) 014-2290 to book.</p></noscript>
+                <noscript><p>Turn on JavaScript to try choosing an example time.</p></noscript>
               </div>
 
               <div class="sched__side">
@@ -870,9 +830,9 @@
                   <p class="sum__sub" data-sum-sub>Phone, 30 minutes</p>
                 </div>
                 <div class="fields">
-                  <div class="field"><label for="s-name">Full name</label><input type="text" id="s-name" name="name" autocomplete="name" required aria-describedby="err-s-name"><p class="err" id="err-s-name" data-err="name"></p></div>
-                  <div class="field"><label for="s-email">Email</label><input type="email" id="s-email" name="email" autocomplete="email" required aria-describedby="err-s-email"><p class="err" id="err-s-email" data-err="email"></p></div>
-                  <div class="field"><label for="s-phone">Phone <span class="opt" data-sphone-opt>Optional</span></label><input type="tel" id="s-phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="err-s-phone"><p class="err" id="err-s-phone" data-err="phone"></p></div>
+                  <div class="field"><label for="s-name">Sample name</label><input type="text" id="s-name" name="name" value="Demo Visitor" readonly aria-describedby="err-s-name"><p class="err" id="err-s-name" data-err="name"></p></div>
+                  <div class="field"><label for="s-email">Sample email</label><input type="email" id="s-email" name="email" value="visitor@example.test" readonly aria-describedby="err-s-email"><p class="err" id="err-s-email" data-err="email"></p></div>
+                  <div class="field"><label for="s-phone">Sample phone</label><input type="tel" id="s-phone" name="phone" value="+1 202-555-0104" readonly aria-describedby="err-s-phone"><p class="err" id="err-s-phone" data-err="phone"></p></div>
                   <div class="field">
                     <label for="s-topic">Topic</label>
                     <select id="s-topic" name="topic" required aria-describedby="err-s-topic">
@@ -889,16 +849,16 @@
                   </div>
                 </div>
                 <p class="err err--block" id="err-s-pick" data-err="pick"></p>
-                <button class="btn btn--primary" type="submit">Confirm consultation</button>
-                <p class="fineprint">Booking a consultation does not create an attorney-client or accountant-client relationship.</p>
+                <button class="btn btn--primary" type="submit" data-sched-confirm disabled>Finish sample booking</button>
+                <p class="fineprint">The names and times in this demo are fictional.</p>
               </div>
             </form>
 
             <!-- Confirmation card -->
             <div class="conf" data-conf hidden>
               <span class="done__badge" aria-hidden="true"><svg class="ico" focusable="false"><use href="#i-check"/></svg></span>
-              <h3 class="h3" tabindex="-1" data-conf-title>You are booked in.</h3>
-              <p>Reference <strong class="ref" data-conf-ref></strong>. A confirmation goes to <b data-conf-email></b>.</p>
+              <h3 class="h3" tabindex="-1" data-conf-title>Sample consultation complete</h3>
+              <p>No consultation was booked, and no email or callback was sent. Sample reference: <strong class="ref" data-conf-ref></strong>.</p>
               <dl class="conf__list">
                 <div><dt>When</dt><dd data-conf-when></dd></div>
                 <div><dt>How</dt><dd data-conf-how></dd></div>
@@ -907,8 +867,7 @@
               </dl>
               <p class="conf__note" data-conf-note></p>
               <div class="conf__act">
-                <button class="btn btn--primary btn--sm" type="button" data-conf-ics><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Add to calendar (.ics)</button>
-                <button class="btn btn--ghost btn--sm" type="button" data-conf-reset>Book another</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-conf-reset>Try another sample time</button>
               </div>
             </div>
           </div>
@@ -1120,7 +1079,7 @@
             </div>
             <div class="faq__item">
               <h3 class="row__h"><button class="acc__btn acc__btn--faq" type="button" id="q2-b" aria-expanded="false" aria-controls="q2"><span class="faq__cat">Confidentiality</span><span class="row__name">Is what I tell you confidential?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
-              <div class="acc__panel" id="q2" aria-labelledby="q2-b"><div class="acc__inner"><p>Once you are a client, our attorneys owe you the duty of confidentiality and privilege that applies in their jurisdiction, and our accountants are bound by professional confidentiality standards. Before an engagement letter is signed, please share only an outline of your situation. Messages sent through this website are not privileged.</p></div></div>
+              <div class="acc__panel" id="q2" aria-labelledby="q2-b"><div class="acc__inner"><p>Please do not provide personal or confidential information. This fictional demo does not accept or send messages and is not a professional service.</p></div></div>
             </div>
             <div class="faq__item">
               <h3 class="row__h"><button class="acc__btn acc__btn--faq" type="button" id="q3-b" aria-expanded="false" aria-controls="q3"><span class="faq__cat">First meeting</span><span class="row__name">What should I bring to the first meeting?</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
@@ -1144,17 +1103,17 @@
       <div class="wrap sec__grid">
         <div class="sec__rail">
           <p class="label"><span class="label__num">12</span><span class="label__rule" aria-hidden="true"></span><span class="label__txt">Contact</span></p>
-          <p class="margin-note">Our building has step-free access, and we are happy to meet at your premises if travel is difficult.</p>
+          <p class="margin-note">Sample address, phone and office hours. These are not real contact details.</p>
         </div>
         <div class="sec__main">
-          <h2 class="h2 reveal" id="contact-h">Visit, call or write. <em>We answer the phone.</em></h2>
+          <h2 class="h2 reveal" id="contact-h">Contact layout <em>with fictional details.</em></h2>
 
           <div class="contact">
             <div class="contact__info reveal">
               <ul class="clist">
                 <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><address>48 Alder Court, Suite 1200<br>Carrow Heights, ST 55012</address></li>
-                <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a class="ul-link" href="tel:+15550142290">(555) 014-2290</a></li>
-                <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><a class="ul-link" href="mailto:hello@ashcombe-rowe.example">hello@ashcombe-rowe.example</a></li>
+                <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>(555) 014-2290</span></li>
+                <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>hello@ashcombe-rowe.example</span></li>
               </ul>
 
               <p class="status" data-open-status><span class="status__dot" aria-hidden="true"></span><span data-open-text>See office hours below</span></p>
@@ -1200,9 +1159,8 @@
           <!-- Full disclaimer -->
           <div class="disclaimer reveal" id="disclaimer">
             <h3 class="disclaimer__h"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg> Important information</h3>
-            <p>The content of this website is general information only. It is not legal, tax or accounting advice and should not be relied on as such. Using this website, sending a form, booking a consultation or contacting us does not create an attorney-client or accountant-client relationship. That relationship begins only when we have confirmed that we are free to act and you have signed a written engagement letter.</p>
-            <p>Please do not send confidential or time-critical information through this website. Messages are not privileged, and we cannot guarantee that a message will reach the right person before a deadline. If a deadline is close, call the office.</p>
-            <p>Case studies are composite and anonymised. Past results do not guarantee future outcomes, and every matter depends on its own facts. Fee figures and key dates shown on this page are indicative or sample information, not quotes or advice. Attorneys are admitted only in the jurisdictions stated in their profiles. This is attorney advertising in some jurisdictions.</p>
+            <p>This portfolio demo depicts a fictional firm. Its services, examples, fees and dates are illustrative only, not legal, tax or accounting advice.</p>
+            <p>Do not provide confidential, personal or time-sensitive information. No inquiries, consultations or reminders are sent through this page.</p>
           </div>
         </div>
       </div>
@@ -1241,9 +1199,9 @@
       <div class="ftr__col">
         <p class="ftr__h">Get in touch</p>
         <ul>
-          <li><a class="ul-link" href="tel:+15550142290">(555) 014-2290</a></li>
-          <li><a class="ul-link" href="mailto:hello@ashcombe-rowe.example">hello@ashcombe-rowe.example</a></li>
-          <li><a class="ul-link" href="#schedule">Book a consultation</a></li>
+          <li><span>(555) 014-2290</span></li>
+          <li><span>hello@ashcombe-rowe.example</span></li>
+          <li><a class="ul-link" href="#schedule">Try consultation demo</a></li>
           <li><a class="ul-link" href="#disclaimer">Important information</a></li>
         </ul>
       </div>
@@ -1255,10 +1213,9 @@
 
   <!-- Sticky mobile bottom bar -->
   <div class="mbar" data-mbar>
-    <a class="btn btn--primary" href="#schedule">Book consultation</a>
-    <a class="btn btn--ghost mbar__call" href="tel:+15550142290" aria-label="Call the office"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
+    <a class="btn btn--primary" href="#schedule">Try consultation demo</a>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=portfolio-demo-20261222" defer></script>
 </body>
 </html>

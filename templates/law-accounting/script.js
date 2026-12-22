@@ -16,11 +16,6 @@
      ------------------------------------------------------------------ */
   const CURRENCY = '$';            // Defined once. Every price on the page is formatted through money().
   const LOCALE = 'en-US';
-  const FIRM = {
-    name: 'Ashcombe & Rowe',
-    address: '48 Alder Court, Suite 1200, Carrow Heights, ST 55012',
-    domain: 'ashcombe-rowe.example'
-  };
   // Office hours by weekday (0 = Sunday), as [open, close] in minutes after midnight. null = closed.
   const OFFICE_HOURS = { 0: null, 1: [510, 1050], 2: [510, 1050], 3: [510, 1050], 4: [510, 1050], 5: [510, 990], 6: null };
 
@@ -52,8 +47,6 @@
     return `${prefix}-${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}-${tail}`;
   }
 
-  const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-  const validPhone = (v) => v.replace(/\D/g, '').length >= 7;
 
   /** Show or clear an inline error for a field name inside a form. */
   function setError(form, key, message) {
@@ -330,13 +323,9 @@
     const submit = $('[data-wiz-submit]', form);
     const done = $('[data-wiz-done]', form);
     const review = $('[data-review]', form);
-    const phoneOpt = $('[data-phone-opt]', form);
     const radioVal = (name) => { const el = $(`input[name="${name}"]:checked`, form); return el ? el.value : ''; };
     const field = (id) => $(`#${id}`, form);
     let current = 1;
-
-    // Deadline cannot be in the past
-    field('f-deadline').min = isoDate(new Date());
 
     function show(n, focusTitle) {
       current = n;
@@ -363,18 +352,8 @@
       1: () => (radioVal('area') ? {} : { area: 'Choose the area that fits best, or "Not sure yet".' }),
       2: () => (radioVal('situation') ? {} : { situation: 'Choose the option closest to your situation.' }),
       3: () => (radioVal('urgency') ? {} : { urgency: 'Tell us how soon you need to move.' }),
-      4: () => {
-        const errs = {};
-        const name = field('f-name').value.trim();
-        const email = field('f-email').value;
-        const phone = field('f-phone').value;
-        if (name.length < 2) errs.name = 'Enter your full name.';
-        if (!validEmail(email)) errs.email = 'Enter an email address such as name@company.example.';
-        if (radioVal('contactMethod') === 'Phone' && !validPhone(phone)) errs.phone = 'Enter a phone number so we can call you.';
-        else if (phone && !validPhone(phone)) errs.phone = 'Enter a phone number with at least seven digits.';
-        return errs;
-      },
-      5: () => (field('f-consent').checked ? {} : { consent: 'Please confirm you have read and agree before sending.' })
+      4: () => ({}),
+      5: () => (field('f-consent').checked ? {} : { consent: 'Confirm you understand this is a demo before continuing.' })
     };
     const KEYS = { 1: ['area'], 2: ['situation'], 3: ['urgency'], 4: ['name', 'email', 'phone'], 5: ['consent'] };
 
@@ -410,8 +389,6 @@
       const brief = field('f-brief').value.trim();
       if (brief) addRow('Details', brief, 2);
       addRow('Urgency', radioVal('urgency') || 'Not chosen', 3);
-      const dl = field('f-deadline').value;
-      if (dl) addRow('Deadline', fmtLong(new Date(`${dl}T00:00:00`)), 3);
       addRow('Name', field('f-name').value.trim(), 4);
       addRow('Email', field('f-email').value.trim(), 4);
       if (field('f-phone').value.trim()) addRow('Phone', field('f-phone').value.trim(), 4);
@@ -425,7 +402,6 @@
     form.addEventListener('input', (e) => { if (e.target.name) setError(form, e.target.name, ''); });
     form.addEventListener('change', (e) => {
       if (e.target.name) setError(form, e.target.name, '');
-      if (e.target.name === 'contactMethod') phoneOpt.textContent = e.target.value === 'Phone' ? 'Required' : 'Optional';
     });
 
     // Enter moves forward instead of submitting early
@@ -437,18 +413,8 @@
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!validate(TOTAL)) return;
-      /* FRONT-END ONLY: nothing is sent. To go live, POST the values below to your endpoint or CRM, e.g.
-         fetch('/api/intake', { method: 'POST', body: new FormData(form) }), and show the success state on a 2xx reply. */
-      const data = Object.fromEntries(new FormData(form).entries());
-      const method = data.contactMethod;
-      const reply = method === 'Phone'
-        ? `We will call you on ${data.phone} within one business day.`
-        : method === 'Video call'
-          ? `We will email ${data.email} within one business day to arrange a video call.`
-          : `We will email ${data.email} within one business day.`;
-      $('[data-wiz-ref]', form).textContent = refCode('MTR');
-      $('[data-wiz-reply]', form).textContent = reply;
+      if (current !== TOTAL || !validate(TOTAL)) return;
+      $('[data-wiz-ref]', form).textContent = refCode('DEMO-MTR');
       steps.forEach((s) => { s.hidden = true; });
       head.hidden = true;
       nav.hidden = true;
@@ -459,7 +425,6 @@
 
     $('[data-wiz-reset]', form).addEventListener('click', () => {
       form.reset();
-      phoneOpt.textContent = 'Optional';
       clearErrors(form, ['area', 'situation', 'urgency', 'name', 'email', 'phone', 'consent']);
       done.hidden = true;
       head.hidden = false;
@@ -546,8 +511,8 @@
     const monthIndex = (d) => (d.getFullYear() - today.getFullYear()) * 12 + d.getMonth() - today.getMonth();
 
     function describe(item) {
-      const parts = [`${CATS[item.t]}. ${item.note}`];
-      if (item.moved) parts.push(`The date falls on a ${item.moved}, so the working deadline moves to Monday.`);
+      const parts = ['Example for ' + CATS[item.t].toLowerCase() + '. ' + item.note];
+      if (item.moved) parts.push(`The date falls on a ${item.moved}, so this example moves to Monday.`);
       return parts.join(' ');
     }
 
@@ -670,27 +635,12 @@
       $$('.dl__item', listEl).forEach((li) => li.classList.toggle('is-picked', Number(li.dataset.id) === picked));
     });
 
-    // Reminder mini-form
-    const remind = $('[data-remind]', section);
-    const remindMsg = $('#remind-msg', section);
-    const remindEmail = $('#remind-email', section);
-    remind.addEventListener('submit', (e) => {
-      e.preventDefault();
-      remindMsg.className = 'remind__msg';
-      if (!validEmail(remindEmail.value)) {
-        remindEmail.setAttribute('aria-invalid', 'true');
-        remindMsg.classList.add('is-err');
-        remindMsg.textContent = 'Enter an email address such as name@company.example.';
-        remindEmail.focus();
-        return;
-      }
-      remindEmail.removeAttribute('aria-invalid');
-      /* FRONT-END ONLY: send remindEmail.value and the current filter to your mailing list or CRM here. */
-      $('.remind__form', remind).hidden = true;
-      remindMsg.classList.add('is-ok');
-      remindMsg.textContent = `Done. We will email ${remindEmail.value.trim()} a week before each date for ${FOR_LABEL[filter]}.`;
+    // Show a fictional reminder without requesting an address.
+    $('[data-remind-preview]', section).addEventListener('click', () => {
+      const message = $('#remind-msg', section);
+      message.classList.add('is-ok');
+      message.textContent = 'Sample reminder for ' + FOR_LABEL[filter] + '. No reminder was scheduled and no email was sent.';
     });
-    remindEmail.addEventListener('input', () => remindEmail.removeAttribute('aria-invalid'));
 
     render();
   })();
@@ -786,7 +736,7 @@
   })();
 
   /* ------------------------------------------------------------------
-     12 SCHEDULER: type, person, ten business days, time slots, confirmation and .ics
+     12 SCHEDULER: type, person, ten business days, time slots and fictional confirmation
      ------------------------------------------------------------------ */
   scheduler = (() => {
     const root = $('[data-scheduler]');
@@ -799,7 +749,6 @@
     const withSel = $('[data-sched-with]', root);
     const sumMain = $('[data-sum-main]', root);
     const sumSub = $('[data-sum-sub]', root);
-    const phoneOpt = $('[data-sphone-opt]', root);
 
     const TYPES = {
       phone: { label: 'Phone call', mins: 30 },
@@ -821,7 +770,6 @@
     }
 
     const state = { type: 'phone', who: 'any', day: '', slot: '' };
-    let booking = null;
 
     // Deterministic pseudo-availability so slots differ by day, person and meeting type.
     // Replace availability() with a call to your calendar or booking system.
@@ -890,7 +838,7 @@
         input.checked = String(s.t) === state.slot;
         const span = document.createElement('span');
         span.textContent = fmtMinutes(s.t);
-        if (!s.free) span.title = 'Booked';
+        if (!s.free) span.title = 'Unavailable in demo';
         label.append(input, span);
         slotsEl.append(label);
       });
@@ -903,7 +851,6 @@
         ? `${date.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })} at ${fmtMinutes(Number(state.slot))}`
         : date ? `${date.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' })}, choose a time` : 'Choose a day and time';
       sumSub.textContent = `${type.label}, ${type.mins} minutes, with ${PEOPLE[state.who]}`;
-      phoneOpt.textContent = state.type === 'phone' ? 'Required' : 'Optional';
     }
 
     function refresh() { renderDays(); renderSlots(); renderSummary(); }
@@ -923,85 +870,41 @@
       if (input) input.focus({ preventScroll: true });
     }
 
-    function buildICS(b) {
-      const end = new Date(b.start.getTime() + TYPES[b.type].mins * 60000);
-      const stamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-      const utc = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-      const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-      const where = b.type === 'office' ? FIRM.address : b.type === 'video' ? 'Video call (link sent by email)' : 'Phone call';
-      // Floating local time (no time zone) so it lands at the same wall-clock time in the viewer's calendar.
-      return [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${FIRM.name}//Consultation//EN`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-        'BEGIN:VEVENT', `UID:${b.ref}@${FIRM.domain}`, `DTSTAMP:${utc}`, `DTSTART:${stamp(b.start)}`, `DTEND:${stamp(end)}`,
-        `SUMMARY:${esc(`Consultation with ${FIRM.name}`)}`, `LOCATION:${esc(where)}`,
-        `DESCRIPTION:${esc(`Reference ${b.ref}. Topic: ${b.topic}. With ${PEOPLE[b.who]}.`)}`,
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-    }
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const keys = ['name', 'email', 'phone', 'topic', 'pick'];
+      const keys = ['topic', 'pick'];
       clearErrors(form, keys);
       const errs = {};
       const v = (n) => form.elements[n].value;
       if (!state.day || !state.slot) errs.pick = 'Choose a day and a time above.';
-      if (v('name').trim().length < 2) errs.name = 'Enter your full name.';
-      if (!validEmail(v('email'))) errs.email = 'Enter an email address such as name@company.example.';
-      if (state.type === 'phone' && !validPhone(v('phone'))) errs.phone = 'Enter a phone number so we can call you.';
-      else if (v('phone') && !validPhone(v('phone'))) errs.phone = 'Enter a phone number with at least seven digits.';
       if (!v('topic')) errs.topic = 'Choose the closest topic.';
       const bad = Object.keys(errs);
       bad.forEach((k) => setError(form, k, errs[k]));
       if (bad.length) {
-        const first = ['pick', 'name', 'email', 'phone', 'topic'].find((k) => errs[k]);
+        const first = ['pick', 'topic'].find((k) => errs[k]);
         if (first === 'pick') { const target = $('input[name="day"]:checked', daysEl) || $('input[name="day"]', daysEl); target.focus(); }
         else focusField(form, first);
         return;
       }
-      /* FRONT-END ONLY: nothing is sent. To go live, POST the booking below to your calendar or CRM
-         and show the confirmation once it replies. */
       const date = selectedDate();
-      const start = new Date(date);
-      start.setHours(0, Number(state.slot), 0, 0);
-      booking = { ref: refCode('CNS'), type: state.type, who: state.who, start, topic: v('topic') };
       const type = TYPES[state.type];
       const endMin = Number(state.slot) + type.mins;
-      $('[data-conf-ref]', conf).textContent = booking.ref;
-      $('[data-conf-email]', conf).textContent = v('email').trim();
+      $('[data-conf-ref]', conf).textContent = refCode('DEMO-CNS');
       $('[data-conf-when]', conf).textContent = `${fmtLong(date)}, ${fmtMinutes(Number(state.slot))} to ${fmtMinutes(endMin)}`;
-      $('[data-conf-how]', conf).textContent = state.type === 'phone'
-        ? `Phone call. We will call you on ${v('phone').trim()}.`
-        : state.type === 'video' ? 'Video call. A secure link will be emailed to you.' : `In office, ${FIRM.address}.`;
+      $('[data-conf-how]', conf).textContent = type.label + ' (sample only)';
       $('[data-conf-who]', conf).textContent = PEOPLE[state.who].charAt(0).toUpperCase() + PEOPLE[state.who].slice(1);
       $('[data-conf-topic]', conf).textContent = v('topic');
-      $('[data-conf-note]', conf).textContent = state.type === 'office'
-        ? 'Please arrive ten minutes early. To change or cancel, call the office or reply to your confirmation email.'
-        : 'To change or cancel, call the office or reply to your confirmation email.';
+      $('[data-conf-note]', conf).textContent = 'This example is not a calendar event.';
       form.hidden = true;
       conf.hidden = false;
       $('[data-conf-title]', conf).focus({ preventScroll: true });
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: smooth(), block: 'start' });
     });
 
-    $('[data-conf-ics]', conf).addEventListener('click', () => {
-      if (!booking) return;
-      const blob = new Blob([buildICS(booking)], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `consultation-${booking.ref}.ics`;
-      document.body.append(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
-
     $('[data-conf-reset]', conf).addEventListener('click', () => {
       form.reset();
       Object.assign(state, { type: 'phone', who: 'any', day: '', slot: '' });
-      booking = null;
-      clearErrors(form, ['name', 'email', 'phone', 'topic', 'pick']);
+      clearErrors(form, ['topic', 'pick']);
       conf.hidden = true;
       form.hidden = false;
       refresh();
@@ -1009,6 +912,7 @@
     });
 
     refresh();
+    $('[data-sched-confirm]', form).disabled = false;
 
     return {
       /** Called by "Book with X" on the team cards. */
