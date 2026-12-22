@@ -426,9 +426,7 @@
     const calGrid = $('#calGrid');
     const slotList = $('#slotList');
     const slotTitle = $('#slotTitle');
-    const detailInputs = ['#pName', '#pEmail', '#pPhone', '#pConsent'].map((s) => $(s));
     const TOTAL = panels.length;
-    let icsUrl = null;
 
     const state = { step: 1, service: null, doctor: null, date: null, slot: null, ref: null };
     slotTitle.setAttribute('aria-live', 'polite');
@@ -590,7 +588,7 @@
     function updateControls() {
       controls.hidden = state.step === TOTAL;
       backBtn.style.visibility = state.step === 1 ? 'hidden' : '';
-      nextBtn.textContent = state.step === 4 ? 'Confirm booking' : 'Continue';
+      nextBtn.textContent = state.step === 4 ? 'Preview sample booking' : 'Continue';
       nextBtn.disabled = state.step < 4 && !canAdvance(state.step);
       hint.classList.remove('is-error');
       hint.textContent = nextBtn.disabled ? HINTS[state.step] : '';
@@ -634,16 +632,10 @@
       e.preventDefault();
       if (state.step < 4) { if (canAdvance(state.step)) goTo(state.step + 1); return; }
       if (state.step !== 4) return;
-      if (!validateAll(detailInputs)) {
-        hint.textContent = 'Please fix the highlighted fields.';
-        hint.classList.add('is-error');
-        return;
-      }
       confirmBooking();
     });
-    watchFields(detailInputs);
 
-    /* ---- Step 5: confirmation + .ics download ---- */
+    /* ---- Step 5: fictional booking preview ---- */
     function newReference() {
       const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
       const bytes = new Uint8Array(6);
@@ -652,58 +644,23 @@
       return `${CONFIG.refPrefix}-${Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('')}`;
     }
 
-    const icsEscape = (text) => String(text).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-    const icsStamp = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-
-    function buildIcs(service, doctor) {
-      const start = new Date(state.date.getFullYear(), state.date.getMonth(), state.date.getDate(), 0, state.slot.time);
-      const end = new Date(start.getTime() + service.duration * 60000);
-      const lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${CONFIG.clinicName}//Booking//EN`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-        'BEGIN:VEVENT',
-        `UID:${state.ref}@${location.hostname || 'clinic.example'}`,
-        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-        `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`,
-        `SUMMARY:${icsEscape(`${service.name} at ${CONFIG.clinicName}`)}`,
-        `LOCATION:${icsEscape(CONFIG.address)}`,
-        `DESCRIPTION:${icsEscape(`${service.name} with ${doctor.name}. Booking reference ${state.ref}. Please arrive 10 minutes early.`)}`,
-        'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:Appointment reminder', 'END:VALARM',
-        'END:VEVENT', 'END:VCALENDAR'
-      ];
-      return lines.join('\r\n');
-    }
-
     function confirmBooking() {
       const service = serviceByKey(state.service);
       const doctor = doctorById(state.doctor === 'any' ? state.slot.doctorId : state.doctor);
       state.ref = newReference();
 
-      /* BACKEND HOOK: this template makes no network calls. To go live, POST the booking here, e.g.
-         fetch('https://your-endpoint.example/book', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify({ ref: state.ref, service: service.key, doctor: doctor.id,
-             date: dateKey(state.date), minutes: state.slot.time, name: $('#pName').value, email: $('#pEmail').value,
-             phone: $('#pPhone').value, patientType: form.patientType.value, reason: $('#pReason').value }) })
-         and only call goTo(5) once the request succeeds. */
-
-      $('#cfEmail').textContent = $('#pEmail').value.trim();
       $('#cfRef').textContent = state.ref;
       $('#cfService').textContent = service.name;
       $('#cfDoctor').textContent = doctor.name;
       $('#cfDate').textContent = fmtDate(state.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
       $('#cfTime').textContent = fmtTime(state.slot.time);
 
-      if (icsUrl) URL.revokeObjectURL(icsUrl);
-      icsUrl = URL.createObjectURL(new Blob([buildIcs(service, doctor)], { type: 'text/calendar;charset=utf-8' }));
-      const link = $('#icsLink');
-      link.href = icsUrl;
-      link.download = `appointment-${state.ref}.ics`;
       goTo(5);
     }
 
     function reset() {
       Object.assign(state, { step: 1, service: null, doctor: null, date: null, slot: null, ref: null });
       form.reset();
-      detailInputs.forEach((i) => { i.removeAttribute('aria-invalid'); const e = document.getElementById(`${i.id}-err`); if (e) e.textContent = ''; });
       renderServices();
       goTo(1);
     }
@@ -738,25 +695,17 @@
   function initContactForm() {
     const form = $('#contactForm');
     const success = $('#contactSuccess');
-    const inputs = ['#cName', '#cEmail', '#cMessage'].map((s) => $(s));
-    watchFields(inputs);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!validateAll(inputs)) return;
-      /* BACKEND HOOK: send the message here, e.g.
-         fetch('https://your-endpoint.example/contact', { method: 'POST', body: new FormData(form) })
-         then show the success state once the request succeeds. */
-      $('#contactName').textContent = $('#cName').value.trim().split(' ')[0];
       form.hidden = true;
       success.hidden = false;
       success.focus();
     });
     $('#contactReset').addEventListener('click', () => {
       form.reset();
-      inputs.forEach((i) => { i.removeAttribute('aria-invalid'); $(`#${i.id}-err`).textContent = ''; });
       success.hidden = true;
       form.hidden = false;
-      $('#cName').focus();
+      $('#cTopic').focus();
     });
   }
 

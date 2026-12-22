@@ -25,7 +25,7 @@
 
   <!-- Gate hidden-until-reveal styles: if JS fails, content stays visible -->
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=clinic-demo-20261222">
 
   <!-- Structured data: update name, address, phone, hours and URL for each client -->
   <script type="application/ld+json">
@@ -176,7 +176,7 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="nav__actions">
-          <a class="nav__phone" href="tel:+15550102468">
+          <a class="nav__phone" aria-disabled="true">
             <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
             (555) 010-2468
           </a>
@@ -191,6 +191,7 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
+      <p class="container clinic-demo-banner"><strong>Fictional clinic demo. No appointments, messages, or emails are sent. Do not enter personal or medical details.</strong></p>
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
@@ -206,7 +207,7 @@
               Book appointment
               <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn--ghost btn--lg" href="tel:+15550102468">
+            <a class="btn btn--ghost btn--lg" aria-disabled="true">
               <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>
               Call (555) 010-2468
             </a>
@@ -309,7 +310,7 @@
           <span class="qa__ico qa__ico--coral"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg></span>
           <span class="qa__text"><strong>Book online</strong><span>Pick a time in 2 minutes</span></span>
         </a></li>
-        <li class="reveal"><a class="qa" href="tel:+15550102468">
+        <li class="reveal"><a class="qa" aria-disabled="true">
           <span class="qa__ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
           <span class="qa__text"><strong>Call us</strong><span>(555) 010-2468</span></span>
         </a></li>
@@ -760,8 +761,8 @@
     <section class="section section--book" id="book" aria-labelledby="book-title">
       <div class="container">
         <header class="section-head reveal">
-          <h2 id="book-title">Book your visit in five easy steps</h2>
-          <p>Pick a service, choose a doctor and grab a time that suits you. You can go back at any point and nothing is lost.</p>
+          <h2 id="book-title">Preview a clinic booking</h2>
+          <p>Choose a fictional service, doctor and time. No appointment will be booked.</p>
         </header>
 
         <div class="booking reveal" id="booking">
@@ -771,14 +772,15 @@
               <li><button type="button" class="step" data-step="1"><span class="step__n" aria-hidden="true">1</span><span class="step__label">Service</span></button></li>
               <li><button type="button" class="step" data-step="2"><span class="step__n" aria-hidden="true">2</span><span class="step__label">Doctor</span></button></li>
               <li><button type="button" class="step" data-step="3"><span class="step__n" aria-hidden="true">3</span><span class="step__label">Date and time</span></button></li>
-              <li><button type="button" class="step" data-step="4"><span class="step__n" aria-hidden="true">4</span><span class="step__label">Your details</span></button></li>
-              <li><button type="button" class="step" data-step="5"><span class="step__n" aria-hidden="true">5</span><span class="step__label">Confirmed</span></button></li>
+              <li><button type="button" class="step" data-step="4"><span class="step__n" aria-hidden="true">4</span><span class="step__label">Sample details</span></button></li>
+              <li><button type="button" class="step" data-step="5"><span class="step__n" aria-hidden="true">5</span><span class="step__label">Preview</span></button></li>
             </ol>
             <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
-            <noscript><p class="notice">Online booking needs JavaScript. Please call <a href="tel:+15550102468">(555) 010-2468</a> to book.</p></noscript>
+            <noscript><p class="notice">The booking demo needs JavaScript. No real appointments are available.</p></noscript>
 
-            <form id="bookingForm" novalidate>
+            <p class="notice" id="bookingDemoNotice">Fictional clinic demo. No appointments, messages, or emails are sent. Do not enter personal or medical details.</p>
+            <form id="bookingForm" aria-describedby="bookingDemoNotice" novalidate>
               <!-- Step 1 -->
               <div class="bk-panel" data-panel="1" role="group" aria-labelledby="bk-h1">
                 <h3 id="bk-h1" tabindex="-1">What do you need help with?</h3>
@@ -812,40 +814,13 @@
 
               <!-- Step 4 -->
               <div class="bk-panel" data-panel="4" role="group" aria-labelledby="bk-h4" hidden>
-                <h3 id="bk-h4" tabindex="-1">A few details about you</h3>
-                <div class="fields">
-                  <div class="field">
-                    <label for="pName">Full name</label>
-                    <input id="pName" name="name" type="text" autocomplete="name" required aria-describedby="pName-err">
-                    <p class="field__err" id="pName-err" aria-live="polite"></p>
-                  </div>
-                  <div class="field">
-                    <label for="pEmail">Email</label>
-                    <input id="pEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="pEmail-err">
-                    <p class="field__err" id="pEmail-err" aria-live="polite"></p>
-                  </div>
-                  <div class="field">
-                    <label for="pPhone">Mobile phone</label>
-                    <input id="pPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="pPhone-err">
-                    <p class="field__err" id="pPhone-err" aria-live="polite"></p>
-                  </div>
-                  <fieldset class="field field--radios">
-                    <legend>Have you visited us before?</legend>
-                    <label class="pill-radio"><input type="radio" name="patientType" value="New patient" checked><span>I'm a new patient</span></label>
-                    <label class="pill-radio"><input type="radio" name="patientType" value="Existing patient"><span>I'm an existing patient</span></label>
-                  </fieldset>
-                  <div class="field field--wide">
-                    <label for="pReason">Reason for visit <span class="optional">(optional)</span></label>
-                    <textarea id="pReason" name="reason" rows="3" placeholder="A short note helps us prepare. Please don't include urgent symptoms."></textarea>
-                  </div>
-                  <div class="field field--wide">
-                    <label class="check">
-                      <input id="pConsent" type="checkbox" name="consent" required aria-describedby="pConsent-err">
-                      <span>I agree to be contacted about this appointment by phone, text or email.</span>
-                    </label>
-                    <p class="field__err" id="pConsent-err" aria-live="polite"></p>
-                  </div>
-                </div>
+                <h3 id="bk-h4" tabindex="-1">Review the sample patient</h3>
+                <p>These details are fictional and cannot be edited. No personal information is needed.</p>
+                <dl class="summary">
+                  <div><dt>Name</dt><dd>Alex Example</dd></div>
+                  <div><dt>Email</dt><dd>patient@example.com</dd></div>
+                  <div><dt>Visit type</dt><dd>New patient (sample)</dd></div>
+                </dl>
               </div>
 
               <!-- Step 5 -->
@@ -853,9 +828,9 @@
                 <div class="done__badge" aria-hidden="true">
                   <svg viewBox="0 0 72 72" focusable="false"><circle class="done__ring" cx="36" cy="36" r="32" fill="none" stroke-width="5"/><path class="done__tick" d="m22 37 10 10 18-21" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
-                <h3 id="bk-h5" tabindex="-1">You're booked in</h3>
-                <p class="done__lead">A confirmation will be sent to <strong id="cfEmail">your email</strong>. Please arrive 10 minutes early for check-in.</p>
-                <p class="done__ref">Booking reference <strong id="cfRef">CBC-000000</strong></p>
+                <h3 id="bk-h5" tabindex="-1">Booking preview complete</h3>
+                <p class="done__lead">No appointment was booked and no email was sent.</p>
+                <p class="done__ref">Sample reference <strong id="cfRef">DEMO-000000</strong></p>
                 <dl class="summary summary--done" id="cfSummary">
                   <div><dt>Service</dt><dd id="cfService"></dd></div>
                   <div><dt>Doctor</dt><dd id="cfDoctor"></dd></div>
@@ -864,11 +839,7 @@
                   <div><dt>Where</dt><dd>214 Willow Lane, Brookfield</dd></div>
                 </dl>
                 <div class="done__actions">
-                  <a class="btn btn--primary" id="icsLink" href="#book" download="appointment.ics">
-                    <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>
-                    Add to calendar
-                  </a>
-                  <button class="btn btn--ghost" type="button" id="bkReset">Book another visit</button>
+                  <button class="btn btn--ghost" type="button" id="bkReset">Try another sample booking</button>
                 </div>
               </div>
 
@@ -892,8 +863,8 @@
               <div><dt>Time</dt><dd id="sumTime">Not chosen yet</dd></div>
             </dl>
             <p class="summary__price"><span>Self-pay from</span><strong id="sumPrice">&ndash;</strong></p>
-            <p class="summary__note">Have insurance? Bring your card to check-in and we will take care of the rest.</p>
-            <a class="summary__call" href="tel:+15550102468"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Prefer to talk? (555) 010-2468</a>
+            <p class="summary__note">Sample pricing and availability only. This demo does not book visits or process insurance.</p>
+            <a class="summary__call" aria-disabled="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Prefer to talk? (555) 010-2468</a>
           </aside>
         </div>
       </div>
@@ -911,7 +882,7 @@
           <li class="j-step">
             <span class="j-dot" aria-hidden="true">1</span>
             <h3>Book in minutes</h3>
-            <p>Choose a service, a doctor and a time online or by phone. You will get a reminder before your visit.</p>
+            <p>In this example, a patient chooses a service, doctor and time. The demo does not send reminders.</p>
           </li>
           <li class="j-step">
             <span class="j-dot" aria-hidden="true">2</span>
@@ -1086,7 +1057,7 @@
       <div class="container faq-wrap">
         <header class="section-head reveal">
           <h2 id="faq-title">Questions we hear a lot</h2>
-          <p>Cannot find your answer? Call us on <a href="tel:+15550102468">(555) 010-2468</a> or send a message below.</p>
+          <p>Sample clinic number: <a aria-disabled="true">(555) 010-2468</a>. The contact form below is also a demo.</p>
         </header>
         <div class="faq" id="faqList">
           <div class="faq__item reveal">
@@ -1103,7 +1074,7 @@
           </div>
           <div class="faq__item reveal">
             <h3><button class="faq__q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span>Can I book for my child or a family member?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Yes. Choose the service and doctor, then enter your own contact details so we can reach you. Let us know in the reason box who the visit is for. Children under 16 need a parent or guardian with them.</p></div></div>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>The demo lets you preview a fictional booking with fixed sample details. It cannot book care for anyone.</p></div></div>
           </div>
           <div class="faq__item reveal">
             <h3><button class="faq__q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span>How do I change or cancel an appointment?</span><span class="faq__icon" aria-hidden="true"></span></button></h3>
@@ -1121,14 +1092,11 @@
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head reveal">
-          <h2 id="contact-title">Visit us or send a message</h2>
-          <p>We are a short walk from Brookfield Station, with free parking behind the building.</p>
+          <h2 id="contact-title">Preview the clinic contact form</h2>
+          <p>The location and contact details below are illustrative.</p>
         </header>
 
-        <div class="emergency reveal" role="note">
-          <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>
-          <p><strong>In an emergency, call 911</strong> (or your local emergency number) or go to the nearest emergency department. Please do not use this form for urgent medical concerns.</p>
-        </div>
+        <p class="notice" id="contactDemoNotice">Fictional clinic demo. No appointments, messages, or emails are sent. Do not enter personal or medical details.</p>
 
         <div class="contact">
           <div class="contact__info">
@@ -1153,8 +1121,8 @@
 
             <ul class="contact__cards reveal">
               <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>214 Willow Lane<br>Brookfield, CA 90210</span></li>
-              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a href="tel:+15550102468">(555) 010-2468</a></li>
-              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><a href="mailto:hello@clearbrook-clinic.example">hello@clearbrook-clinic.example</a></li>
+              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a aria-disabled="true">(555) 010-2468</a></li>
+              <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><a aria-disabled="true">hello@clearbrook-clinic.example</a></li>
             </ul>
 
             <div class="hours reveal">
@@ -1177,23 +1145,12 @@
           </div>
 
           <div class="contact__form reveal" style="--d:120ms">
-            <form id="contactForm" novalidate>
-              <h3>Send us a message</h3>
-              <p class="form-lead">For general questions, billing or records. We reply within one business day.</p>
+            <form id="contactForm" aria-describedby="contactDemoNotice" novalidate>
+              <h3>Try a sample message</h3>
+              <p class="form-lead">Choose an example topic. The sample message is not sent.</p>
               <div class="fields">
-                <div class="field">
-                  <label for="cName">Full name</label>
-                  <input id="cName" name="name" type="text" autocomplete="name" required aria-describedby="cName-err">
-                  <p class="field__err" id="cName-err" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label for="cEmail">Email</label>
-                  <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cEmail-err">
-                  <p class="field__err" id="cEmail-err" aria-live="polite"></p>
-                </div>
-                <div class="field">
-                  <label for="cPhone">Phone <span class="optional">(optional)</span></label>
-                  <input id="cPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+                <div class="field field--wide">
+                  <p><strong>Sample sender:</strong> Alex Example, visitor@example.com</p>
                 </div>
                 <div class="field">
                   <label for="cTopic">Topic</label>
@@ -1205,20 +1162,19 @@
                   </select>
                 </div>
                 <div class="field field--wide">
-                  <label for="cMessage">Message</label>
-                  <textarea id="cMessage" name="message" rows="5" required aria-describedby="cMessage-err"></textarea>
-                  <p class="field__err" id="cMessage-err" aria-live="polite"></p>
+                  <label for="cMessage">Sample message</label>
+                  <textarea id="cMessage" rows="3" readonly>Could you tell me more about your sample services?</textarea>
                 </div>
               </div>
-              <button class="btn btn--primary btn--lg" type="submit">Send message</button>
+              <button class="btn btn--primary btn--lg" type="submit">Preview sample message</button>
             </form>
             <div class="form-success" id="contactSuccess" role="status" hidden tabindex="-1">
               <div class="done__badge" aria-hidden="true">
                 <svg viewBox="0 0 72 72" focusable="false"><circle class="done__ring" cx="36" cy="36" r="32" fill="none" stroke-width="5"/><path class="done__tick" d="m22 37 10 10 18-21" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <h3>Message sent</h3>
-              <p>Thank you, <span id="contactName">friend</span>. A member of our team will reply within one business day.</p>
-              <button class="btn btn--ghost" type="button" id="contactReset">Send another message</button>
+              <h3>Message preview complete</h3>
+              <p>No message was sent and no one will contact you.</p>
+              <button class="btn btn--ghost" type="button" id="contactReset">Try another sample message</button>
             </div>
           </div>
         </div>
@@ -1253,8 +1209,8 @@
       <div>
         <h3>Get in touch</h3>
         <ul>
-          <li><a href="tel:+15550102468">(555) 010-2468</a></li>
-          <li><a href="mailto:hello@clearbrook-clinic.example">hello@clearbrook-clinic.example</a></li>
+          <li><a aria-disabled="true">(555) 010-2468</a></li>
+          <li><a aria-disabled="true">hello@clearbrook-clinic.example</a></li>
           <li><a href="https://portal.clearbrook-clinic.example" target="_blank" rel="noopener">Patient portal<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
@@ -1268,9 +1224,9 @@
   <!-- Sticky mobile action bar -->
   <div class="mobile-bar" id="mobileBar">
     <a class="btn btn--primary" href="#book">Book appointment</a>
-    <a class="btn btn--ghost btn--icon" href="tel:+15550102468" aria-label="Call the clinic"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
+    <a class="btn btn--ghost btn--icon" aria-disabled="true" aria-label="Call the clinic"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></a>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=clinic-demo-20261222" defer></script>
 </body>
 </html>

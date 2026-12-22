@@ -917,3 +917,6 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; visibility: visible; }
   .doc__back { transform: none; }
   .carousel__pause { display: none; }
 }
+
+/* Portfolio demo disclosure */
+.clinic-demo-banner{position:relative;z-index:2;margin-block:0 20px;padding-block:12px;background:var(--peach-100);border-radius:var(--r-md);color:#14283c;overflow-wrap:anywhere}
