@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnPath case study | Ian Jay Macaraeg</title>
+<meta name="description" content="A school learning portal where lessons unlock in order, with quizzes, exams, certificates and a teacher gradebook.">
+<link rel="canonical" href="https://macaraegianjay.dpdns.org/work/learnpath.html">
+<meta name="author" content="Ian Jay Macaraeg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ian Jay Macaraeg">
+<meta property="og:title" content="LearnPath case study | Ian Jay Macaraeg">
+<meta property="og:description" content="A school learning portal where lessons unlock in order, with quizzes, exams, certificates and a teacher gradebook.">
+<meta property="og:url" content="https://macaraegianjay.dpdns.org/work/learnpath.html">
+<meta property="og:image" content="https://macaraegianjay.dpdns.org/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement)</script>
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.min.css?v=ad28f0d4">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/"]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="work/learnpath" data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="../">Ian Jay Macaraeg</a><nav aria-label="Main"><a href="../projects.html" aria-current="page">Work</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+<button type="button" class="theme" aria-label="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></div></header>
+<main id="main" tabindex="-1">
+<article class="wrap" style="--c:var(--systems)"><header class="page-head"><h1>LearnPath</h1><p class="lead">A school learning portal where each lesson opens only after the one before it is understood.</p></header>
+<dl class="facts"><div><dt>Role</dt><dd>Design and front end</dd></div><div><dt>Date</dt><dd>November 2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Vite</dd></div><div><dt>Status</dt><dd>Demo with sample students</dd></div></dl>
+<div class="scrub" data-scrub="[[&quot;../assets/img/frames/lp-1.webp&quot;,&quot;../assets/img/frames/lp-1-sm.webp&quot;,&quot;Student home&quot;],[&quot;../assets/img/frames/lp-2.webp&quot;,&quot;../assets/img/frames/lp-2-sm.webp&quot;,&quot;Lesson page&quot;],[&quot;../assets/img/frames/lp-3.webp&quot;,&quot;../assets/img/frames/lp-3-sm.webp&quot;,&quot;Class leaderboard&quot;],[&quot;../assets/img/frames/lp-4.webp&quot;,&quot;../assets/img/frames/lp-4-sm.webp&quot;,&quot;Progress and certificate&quot;],[&quot;../assets/img/frames/lp-5.webp&quot;,&quot;../assets/img/frames/lp-5-sm.webp&quot;,&quot;Teacher dashboard&quot;],[&quot;../assets/img/frames/lp-6.webp&quot;,&quot;../assets/img/frames/lp-6-sm.webp&quot;,&quot;Gradebook&quot;]]"><a class="scrub-view" href="../systems/learnpath/"><img src="../assets/img/frames/lp-1-sm.webp" srcset="../assets/img/frames/lp-1-sm.webp 640w, ../assets/img/frames/lp-1.webp 1280w" sizes="(max-width: 1340px) 94vw, 1250px" width="1280" height="800" alt="LearnPath: Student home" decoding="async"></a><div class="scrub-bar"><div class="scrub-ticks" role="group" aria-label="Screens of LearnPath"><button type="button" aria-label="Student home" aria-pressed="true"></button><button type="button" aria-label="Lesson page" aria-pressed="false"></button><button type="button" aria-label="Class leaderboard" aria-pressed="false"></button><button type="button" aria-label="Progress and certificate" aria-pressed="false"></button><button type="button" aria-label="Teacher dashboard" aria-pressed="false"></button><button type="button" aria-label="Gradebook" aria-pressed="false"></button></div><p class="scrub-cap">Student home</p></div></div>
+<p class="links" style="margin-top:1rem"><a class="btn solid" href="../systems/learnpath/" data-open="LearnPath">Try the demo</a><a class="link" href="https://github.com/Flick201/system-templates/tree/main/learning-template" rel="noopener">Source code</a></p>
+<section class="case"><h2>The idea</h2><div class="case-body"><p>LearnPath is based on an existing PHP and MySQL courseware system. I kept its rules, redesigned the screens around them, and made it a template any school can put its own name and subject on.</p></div></section>
+<section class="case"><h2>The rules students follow</h2><div class="case-body"><ul><li>Passing a lesson’s quiz unlocks the next lesson.</li><li>The quarterly exam opens once every lesson in that quarter is passed.</li><li>The second quarter opens after the first exam.</li><li>The certificate appears only when both exams are passed.</li></ul></div></section>
+<section class="case"><h2>Decisions</h2><div class="case-body"><ul><li><strong>One question at a time.</strong> Quizzes show a single question, then a review of the answers and a chance to retry.</li><li><strong>Always show the next step.</strong> The student home opens with the lesson to continue, and locked lessons say what unlocks them.</li><li><strong>A gradebook that reads at a glance.</strong> Teachers see each student’s best scores as a coloured grid, and can export it as a spreadsheet.</li></ul></div></section>
+<section class="case"><h2>For teachers</h2><div class="case-body"><p>Teachers manage students, edit lessons, build quizzes and exams, set pass marks and change the school’s colours, all from the same place.</p></div></section>
+<section class="case"><h2>Checks and limits</h2><div class="case-body"><p>Six automated tests cover unlocking, grading, ranking and certificates.</p><p>It is a front-end demo. The login accepts anything, and data stays in your browser. For real classes, grading and accounts would need to move to a server.</p></div></section>
+<p class="next"><a class="link" href="../projects.html">All work</a><a class="link" href="../work/inquiry-tracker.html">Next: Client Inquiry Tracker</a></p></article>
+</main>
+<footer class="foot"><div class="wrap"><p>Ian Jay Macaraeg, Pangasinan, Philippines</p><ul><li><a href="mailto:macaraegianjay2003@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/ian-jay-macaraeg-761606292/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/Flick201" rel="noopener">GitHub</a></li><li><a href="https://www.facebook.com/jayiannnn" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/_yanjeiii/" rel="noopener">Instagram</a></li></ul></div></footer>
+<script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/site.min.js?v=702091f3"></script>
+</body>
+</html>

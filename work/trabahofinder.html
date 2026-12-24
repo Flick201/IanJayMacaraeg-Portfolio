@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrabahoFinder case study | Ian Jay Macaraeg</title>
+<meta name="description" content="How a Pangasinan job portal that reloaded on every search became a live, responsive job board for seekers, employers and admins.">
+<link rel="canonical" href="https://macaraegianjay.dpdns.org/work/trabahofinder.html">
+<meta name="author" content="Ian Jay Macaraeg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ian Jay Macaraeg">
+<meta property="og:title" content="TrabahoFinder case study | Ian Jay Macaraeg">
+<meta property="og:description" content="How a Pangasinan job portal that reloaded on every search became a live, responsive job board for seekers, employers and admins.">
+<meta property="og:url" content="https://macaraegianjay.dpdns.org/work/trabahofinder.html">
+<meta property="og:image" content="https://macaraegianjay.dpdns.org/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script>(function(d){var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement)</script>
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.min.css?v=ad28f0d4">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/*.html","/"]},"eagerness":"moderate"}]}</script>
+</head>
+<body data-page="work/trabahofinder" data-base="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="../">Ian Jay Macaraeg</a><nav aria-label="Main"><a href="../projects.html" aria-current="page">Work</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+<button type="button" class="theme" aria-label="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></div></header>
+<main id="main" tabindex="-1">
+<article class="wrap" style="--c:var(--systems)"><header class="page-head"><h1>TrabahoFinder</h1><p class="lead">A job portal for Pangasinan, rebuilt so that searching, applying and hiring each happen without leaving the page.</p></header>
+<dl class="facts"><div><dt>Role</dt><dd>Design and front end</dd></div><div><dt>Date</dt><dd>November 2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Vite</dd></div><div><dt>Status</dt><dd>Demo with fictional data</dd></div></dl>
+<div class="scrub" data-scrub="[[&quot;../assets/img/frames/tf-1.webp&quot;,&quot;../assets/img/frames/tf-1-sm.webp&quot;,&quot;Landing page&quot;],[&quot;../assets/img/frames/tf-3.webp&quot;,&quot;../assets/img/frames/tf-3-sm.webp&quot;,&quot;Job search with live filters&quot;],[&quot;../assets/img/frames/tf-4.webp&quot;,&quot;../assets/img/frames/tf-4-sm.webp&quot;,&quot;Job seeker dashboard&quot;],[&quot;../assets/img/frames/tf-5.webp&quot;,&quot;../assets/img/frames/tf-5-sm.webp&quot;,&quot;Employer dashboard&quot;],[&quot;../assets/img/frames/tf-7.webp&quot;,&quot;../assets/img/frames/tf-7-sm.webp&quot;,&quot;Applications list&quot;],[&quot;../assets/img/frames/tf-6.webp&quot;,&quot;../assets/img/frames/tf-6-sm.webp&quot;,&quot;Admin approvals&quot;]]"><a class="scrub-view" href="../systems/trabahofinder/"><img src="../assets/img/frames/tf-1-sm.webp" srcset="../assets/img/frames/tf-1-sm.webp 640w, ../assets/img/frames/tf-1.webp 1280w" sizes="(max-width: 1340px) 94vw, 1250px" width="1280" height="800" alt="TrabahoFinder: Landing page" decoding="async"></a><div class="scrub-bar"><div class="scrub-ticks" role="group" aria-label="Screens of TrabahoFinder"><button type="button" aria-label="Landing page" aria-pressed="true"></button><button type="button" aria-label="Job search with live filters" aria-pressed="false"></button><button type="button" aria-label="Job seeker dashboard" aria-pressed="false"></button><button type="button" aria-label="Employer dashboard" aria-pressed="false"></button><button type="button" aria-label="Applications list" aria-pressed="false"></button><button type="button" aria-label="Admin approvals" aria-pressed="false"></button></div><p class="scrub-cap">Landing page</p></div></div>
+<p class="links" style="margin-top:1rem"><a class="btn solid" href="../systems/trabahofinder/" data-open="TRABAHOFINDER">Try the demo</a><a class="link" href="https://github.com/Flick201/system-templates/tree/main/trabahofinder-template" rel="noopener">Source code</a></p>
+<section class="case"><h2>The starting point</h2><div class="case-body"><p>The original portal was written in PHP and MySQL. Every search reloaded the page, sign-up was one very long pop-up, and applications were a plain table. The pages had a fixed width, so they did not adapt to phones.</p></div></section>
+<section class="case"><h2>What changed</h2><div class="case-body"><table class="compare"><thead><tr><th scope="col">Part</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Job search</th><td data-l="Before:">A page reload for each search</td><td data-l="After:">Results change as you type or filter, and the filtered view has its own link to share</td></tr><tr><th scope="row">Sign-up</th><td data-l="Before:">One long pop-up</td><td data-l="After:">Four steps, each checked before the next</td></tr><tr><th scope="row">Applications</th><td data-l="Before:">A table</td><td data-l="After:">A status pipeline for applicants, and a review panel with resume and history for employers</td></tr><tr><th scope="row">Approvals</th><td data-l="Before:">Job posts only</td><td data-l="After:">Job posts and employers, with a note when something is sent back</td></tr><tr><th scope="row">Phones</th><td data-l="Before:">Fixed-width pages</td><td data-l="After:">Bottom tab bar, cards in place of tables</td></tr></tbody></table></div></section>
+<section class="case"><h2>Decisions</h2><div class="case-body"><ul><li><strong>Keep its identity.</strong> The charcoal and forest green, the magnifier logo and the “Search, Apply, Succeed” line stayed, so people who knew the old site would recognise it.</li><li><strong>Explain every match.</strong> Recommended jobs show a match percentage together with the reasons behind it.</li><li><strong>Separate the screens from the server.</strong> The whole interface talks to one backend layer. Today that is sample data in the browser, and a real server can take its place without redrawing the screens.</li></ul></div></section>
+<section class="case"><h2>Three people, one system</h2><div class="case-body"><ul><li><strong>Job seekers</strong> search, save and apply, build a resume and follow each application.</li><li><strong>Employers</strong> post jobs, review applicants, send interview invitations and chat.</li><li><strong>Admins</strong> approve employers and job posts, and change the site’s colours and features.</li></ul></div></section>
+<section class="case"><h2>Checks and limits</h2><div class="case-body"><p>28 automated tests cover the search, matching, approval and application rules.</p><p>It is a front-end demo. Accounts and data stay in your browser, and no emails are sent. A live version would need its own server for logins, files and email.</p></div></section>
+<p class="next"><a class="link" href="../projects.html">All work</a><a class="link" href="../work/learnpath.html">Next: LearnPath</a></p></article>
+</main>
+<footer class="foot"><div class="wrap"><p>Ian Jay Macaraeg, Pangasinan, Philippines</p><ul><li><a href="mailto:macaraegianjay2003@gmail.com">Email</a></li><li><a href="https://www.linkedin.com/in/ian-jay-macaraeg-761606292/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/Flick201" rel="noopener">GitHub</a></li><li><a href="https://www.facebook.com/jayiannnn" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/_yanjeiii/" rel="noopener">Instagram</a></li></ul></div></footer>
+<script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/site.min.js?v=702091f3"></script>
+</body>
+</html>

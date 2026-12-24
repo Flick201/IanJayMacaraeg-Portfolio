@@ -88,7 +88,7 @@ as $$
 declare ok boolean := false;
 begin
     if p_kind is null or p_label is null or char_length(p_label) not between 1 and 120 then return; end if;
-    if p_kind = 'page' then ok := p_label in ('home', 'projects', 'about', 'contact');
+    if p_kind = 'page' then ok := p_label in ('home', 'projects', 'about', 'contact', 'work/trabahofinder', 'work/learnpath', 'work/inquiry-tracker', 'work/ascendyx');
     elsif p_kind = 'video' then ok := exists (select 1 from public.videos where title = p_label);
     elsif p_kind = 'preview' then ok := exists (select 1 from public.web_projects where name = p_label);
     end if;
