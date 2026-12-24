@@ -461,7 +461,6 @@
             { g: 'Work', t: 'Slides & documents', k: 'Projects', run: nav('projects.html#documents') },
             { g: 'Actions', t: 'Toggle light / dark theme', k: 'Theme', run: toggleTheme },
             { g: 'Actions', t: 'Copy email address', k: 'Copy', run: copyEmail },
-            { g: 'Actions', t: 'Open my resume (PDF)', k: 'Open', run: () => window.open('uploads/docs/MacaraegIanJayP.pdf', '_blank', 'noopener') },
             { g: 'Actions', t: 'Send me a message', k: 'Contact', run: nav('contact.html') },
             { g: 'Social', t: 'LinkedIn', k: 'Open', run: () => window.open('https://www.linkedin.com/in/ian-jay-macaraeg-761606292/', '_blank', 'noopener') },
             { g: 'Social', t: 'Facebook', k: 'Open', run: () => window.open('https://www.facebook.com/jayiannnn', '_blank', 'noopener') },
@@ -1030,7 +1029,7 @@
         let turnstileToken = '';
         if (TURNSTILE_SITE_KEY) {
             window.onTurnstileLoad = function () {
-                turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITE_KEY, callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; } });
+                turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITE_KEY, size: 'flexible', theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; } });
             };
             let tsLoaded = false;
             const loadTurnstile = () => {
