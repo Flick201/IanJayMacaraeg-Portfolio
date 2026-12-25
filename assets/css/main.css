@@ -400,6 +400,7 @@ html.pre .preloader { display: flex; }
 .hero-note { margin-top: 0.4rem; color: var(--muted); font-size: clamp(1rem, 1.2vw, 1.13rem); line-height: 1.55; }
 .hero-cta { display: flex; align-items: center; gap: 0.9rem; }
 .hero-cta .btn { white-space: nowrap; }
+@media (max-width: 1180px) { .hero-cta { gap: 0.6rem; } .hero-cta .btn { padding-inline: 1.15rem; } .foot-row { column-gap: 2rem; } }
 /* the running highlight */
 .hl-word { position: relative; display: inline-block; white-space: nowrap; color: inherit; text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 0.07em no-repeat; }
 .hl-word .ink { position: absolute; inset: 0 -0.03em 0 -0.1em; padding: 0 0.03em 0 0.1em; background: var(--accent); color: var(--on-accent); visibility: hidden; }
