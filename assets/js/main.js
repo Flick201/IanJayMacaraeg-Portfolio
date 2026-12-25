@@ -765,6 +765,153 @@
     /* =========================================================
        Page: HOME
        ========================================================= */
+    /* ---------- the guide: his own drawing cut into parts and posed every frame ---------- */
+    function setupPuppet(el) {
+        const body = $$('.pt-body', el), shadow = $('.pup-sh', el), P = {};
+        ['arm', 'wave', 'swingl', 'swingr', 'legl', 'legr', 'head', 'open'].forEach(n => { P[n] = $('.pt-' + n, el).style; });
+        const st = { walk: 0, want: 0, ph: 0, to: 0, talk: 0, until: 0, wave: 0 }, sin = Math.sin;
+        let on = false, u = 1, beat = 0, shape = 0, off;
+        const cls = (n, v) => el.classList.toggle(n, v);
+        const size = () => { u = el.offsetHeight / 928; };
+        size(); window.addEventListener('resize', size);
+        new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; size(); }).observe(el);
+        gsap.ticker.add((t, dt) => {
+            if (!on) return;
+            const e = Math.min(1, dt / 110), talking = t < st.until;
+            st.walk += (st.want - st.walk) * e;
+            st.talk += ((talking ? 1 : 0) - st.talk) * e;
+            st.ph += clamp(st.to - st.ph, -0.34, 0.34);
+            const w = st.walk, k = st.talk, a = st.ph, wv = st.wave;
+            const up = -(Math.abs(sin(a)) * 7 * w + (1 + sin(t * 2.1)) * 1.6 + Math.abs(sin(t * 7)) * 1.6 * k);
+            if (w > 0.22) cls('walks', true); else if (w < 0.1) cls('walks', false);
+            cls('waves', wv > 0.04);
+            cls('looks', t < st.until + 0.5 && t % 2.1 > 0.13);            // eyes open while he talks, with a blink
+            body.forEach(b => { b.style.transform = `translateY(${up * u}px)`; });
+            P.head.transform = `translateY(${sin(t * 2.1 - 0.7) * 0.9 * u}px) rotate(${sin(a) * 2.4 * w + sin(t * 1.05) * 1.3 + sin(t * 5.3) * 1.5 * k - wv * 2}deg)`;
+            P.arm.transform = `rotate(${sin(t * 1.7) * 1.5 + (sin(t * 4.4) * 5 + 4) * k}deg)`;
+            P.wave.transform = `rotate(${-26 * (1 - wv) + sin(t * 11) * 13 * wv}deg)`;
+            P.swingl.transform = `rotate(${3 + sin(a) * 17 * w}deg)`;
+            P.swingr.transform = `rotate(${-3 + sin(a) * 17 * w}deg)`;
+            P.legl.transform = `translateY(${-Math.max(0, Math.cos(a)) * 21 * w * u}px) rotate(${sin(a) * 11 * w}deg)`;
+            P.legr.transform = `translateY(${-Math.max(0, -Math.cos(a)) * 21 * w * u}px) rotate(${sin(a) * 11 * w}deg)`;
+            shadow.style.transform = `scale(${1 - Math.abs(sin(a)) * 0.06 * w})`;
+            /* the mouth steps between shapes like drawn frames, never the same one twice in a row */
+            if (!talking) shape = 0;
+            else if (t > beat) { beat = t + 0.085 + Math.random() * 0.05; shape = (shape + 1 + Math.floor(Math.random() * 3)) % 4; }
+            cls('says', shape > 0);
+            const m = [1, 0.5, 0.78, 1.08][shape];
+            P.open.transform = `scale(${0.72 + m * 0.28}, ${m})`;
+        });
+        return {
+            talk: sec => { st.until = gsap.ticker.time + sec; },
+            wave: () => { gsap.killTweensOf(st, 'wave'); gsap.timeline().to(st, { wave: 1, duration: 0.25 }).to(st, { wave: 0, duration: 0.4 }, 1.35); },
+            step: ph => {
+                const d = ph - st.to; if (Math.abs(d) < 0.01) return;
+                if (Math.abs(d) > 7) st.ph = ph - Math.sign(d) * 6;        // after a long jump he only takes the last steps
+                st.to = ph; st.want = 1; clearTimeout(off); off = setTimeout(() => { st.want = 0; }, 150);
+            }
+        };
+    }
+    function setupGuide() {
+        const sec = $('.guide'); if (!sec) return;
+        const still = reduced || !hasGSAP;
+        setupAsk(sec, still); setupWalk(sec, still);
+    }
+    function setupAsk(sec, still) {
+        const asks = $$('.ask', sec), ans = $$('.ans', sec), me = $('.me', sec), bubble = $('.bubble', sec), doll = still ? null : setupPuppet(me);
+        let typed = null, hop = null;
+        const say = (i, first) => {
+            asks.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+            ans.forEach((a, n) => { a.hidden = n !== i; });
+            if (still) return;
+            if (typed) typed.revert();
+            const p = $('p', ans[i]), act = $('.act', ans[i]), time = p.textContent.length * 0.014;
+            typed = gsap.context(() => {
+                if (typeof SplitText !== 'undefined') gsap.from(SplitText.create(p, { type: 'words,chars', aria: 'none' }).chars, { opacity: 0, duration: 0.01, stagger: { amount: time } });
+                gsap.from(act, { opacity: 0, y: 10, duration: 0.5, delay: time });
+            });
+            doll.talk(time + 0.25);
+            if (first || i > 2) doll.wave();
+            if (hop) hop.kill();
+            hop = gsap.timeline().set(me, { y: 0, scaleX: 1, scaleY: 1 })
+                .to(me, { scaleY: 0.93, scaleX: 1.05, duration: 0.1 })
+                .to(me, { y: -34, scaleY: 1.03, scaleX: 0.98, duration: 0.24, ease: 'power2.out' })
+                .to(me, { y: 0, duration: 0.22, ease: 'power2.in' })
+                .to(me, { scaleY: 0.95, scaleX: 1.04, duration: 0.08 })
+                .to(me, { scaleX: 1, scaleY: 1, duration: 0.4, ease: 'elastic.out(1,.5)' });
+        };
+        let asked = false;
+        asks.forEach((b, i) => b.addEventListener('click', () => { asked = true; say(i); }));
+        if (still) return;
+        gsap.from($('.booth .arch', sec), { clipPath: 'inset(100% 0 0 0)', duration: 1.2, ease: 'power4.inOut', scrollTrigger: { trigger: sec, start: 'top 60%', once: true } });
+        gsap.from(asks, { y: 20, opacity: 0, stagger: 0.07, duration: 0.6, clearProps: 'opacity,transform', scrollTrigger: { trigger: sec, start: 'top 45%', once: true } });
+        gsap.set(me, { autoAlpha: 0 }); gsap.set(bubble, { opacity: 0, scale: 0.9, transformOrigin: '0% 85%' });
+        ScrollTrigger.create({ trigger: sec, start: 'top 45%', once: true, onEnter: () => {
+            if (!sec.classList.contains('is-away')) gsap.set(me, { autoAlpha: 1 });
+            gsap.to(bubble, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)' });
+            if (!asked) say(0, true);
+        } });
+    }
+    /* he leaves his arch and walks the line; each stop speaks when he gets there */
+    function setupWalk(sec, still) {
+        const trail = $('.trail', sec), svg = $('.way', trail), ink = $('.ink2', svg), arch = $('.booth .arch', sec), me = $('.me', sec), man = $('.walker', trail), stops = $$('.stop', trail);
+        const H = 1000, told = new Set();
+        let y0 = 0, len = 1, gap = 0, box, ys = [];
+        const build = () => {
+            const t = trail.getBoundingClientRect(), a = arch.getBoundingClientRect(), s = svg.getBoundingClientRect();
+            const phone = innerWidth <= 600, narrow = innerWidth <= 860;
+            box = { left: s.left - t.left, w: s.width, h: t.height };
+            /* on wide screens the line starts at the foot of the arch, otherwise below the questions */
+            gap = narrow ? 0 : t.top - a.bottom; y0 = -gap / t.height * H;
+            ys = stops.map(el => { const r = el.getBoundingClientRect(); return (r.top - t.top + r.height / 2) / t.height * H; });
+            let x = phone ? 50 : (a.left + a.width / 2 - s.left) / s.width * 100, y = y0, d = `M${x} ${y}`;
+            const to = (nx, ny) => { const m = (ny - y) / 2; d += `C${x} ${y + m} ${nx} ${ny - m} ${nx} ${ny}`; x = nx; y = ny; };
+            ys.forEach((v, i) => to(phone ? (i % 2 ? 92 : 8) : (i % 2 ? 77 : 23), v)); to(50, H);
+            $$('path', svg).forEach(p => p.setAttribute('d', d));
+            len = ink.getTotalLength();
+        };
+        build();
+        if (still) { window.addEventListener('resize', build); window.addEventListener('load', build); return; }
+
+        const doll = setupPuppet($('.pup', man)), NS = 'http://www.w3.org/2000/svg';
+        const cp = document.createElementNS(NS, 'clipPath'), clip = document.createElementNS(NS, 'rect');
+        cp.id = 'walked'; clip.setAttribute('x', -400); clip.setAttribute('width', 900); cp.append(clip); svg.prepend(cp); ink.setAttribute('clip-path', 'url(#walked)');
+        const at = y => { let a = 0, b = len, p; for (let i = 0; i < 18; i++) { const q = (a + b) / 2; p = ink.getPointAtLength(q); if (p.y < y) a = q; else b = q; } return p; };
+        let away = false, lastX = null, side = 1, rest;
+        const leave = v => {
+            if (v === away) return; away = v; sec.classList.toggle('is-away', v);
+            gsap.to(me, { autoAlpha: v ? 0 : 1, duration: 0.2 }); gsap.to(man, { opacity: v ? 1 : 0, duration: 0.2 });
+            if (v) gsap.fromTo($('.pup', man), { scale: 1.5 }, { scale: 1, duration: 0.5, ease: 'back.out(1.6)' });
+        };
+        const speak = i => {
+            if (told.has(i)) return; told.add(i); doll.wave(); doll.talk(1.6);
+            const b = $('.txt', stops[i]);
+            gsap.timeline().to(b, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.7)' }).fromTo(b.children, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.07 }, 0.12);
+        };
+        gsap.set(man, { opacity: 0 });
+        const lean = gsap.quickTo(man, 'rotation', { duration: 0.3 });
+        stops.forEach((s, i) => {
+            gsap.set($('.txt', s), { opacity: 0, scale: 0.82, transformOrigin: innerWidth > 600 && i % 2 ? '100% 50%' : '0% 50%' });
+            gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 82%', once: true } })
+                .from($('.pic', s), { clipPath: 'inset(100% 0 0 0)', duration: 1.1, ease: 'power4.inOut' })
+                .from($('.pic img', s), { scale: 1.35, duration: 1.4, ease: 'power4.out' }, 0.1);
+        });
+        const draw = k => {
+            const y = y0 + (H - y0) * k, p = at(y), x = box.left + p.x / 100 * box.w, py = p.y / H * box.h, dx = lastX === null ? 0 : x - lastX;
+            clip.setAttribute('y', y0); clip.setAttribute('height', Math.max(0, p.y - y0 + 0.5));
+            if (Math.abs(dx) > 0.6) side = Math.sign(dx);
+            lastX = x;
+            gsap.set(man, { x, y: py });
+            lean(Math.abs(dx) > 0.6 ? side * 3 : 0);       // leans into the turn
+            clearTimeout(rest); rest = setTimeout(() => lean(0), 150);
+            doll.step(py / 30); leave(k > 0.004);
+            ys.forEach((v, i) => { if (y > v - 26) speak(i); });
+        };
+        const redraw = self => draw(self.progress);
+        ScrollTrigger.addEventListener('refreshInit', build);
+        ScrollTrigger.create({ trigger: trail, start: () => `top-=${gap} 60%`, end: 'bottom 60%', invalidateOnRefresh: true, onUpdate: redraw, onRefresh: redraw });
+    }
+
     function initHome(introDone) {
         const hero = $('.hero');
         if (!hero) return;
@@ -808,18 +955,7 @@
         /* hero scroll-out */
         $$('.bay', hero).forEach((b, i) => gsap.to(b, { y: [0, -20, -40, -20, 0][i], ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } }));
 
-        /* statement: scrubbed words + drawn line */
-        const st = $('.statement-text');
-        if (st && typeof SplitText !== 'undefined') {
-            const s = SplitText.create(st, { type: 'words', wordsClass: 'w' });
-            gsap.fromTo(s.words, { opacity: 0.16 }, { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: st, start: 'top 82%', end: 'bottom 48%', scrub: true } });
-        }
-        const path = $('.statement-line path');
-        if (path) {
-            const len = path.getTotalLength();
-            gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-            gsap.to(path, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 70%', end: 'bottom 30%', scrub: 1 } });
-        }
+        setupGuide();
 
         /* services: pinned horizontal scroll (desktop only) */
         const mm = gsap.matchMedia();
@@ -847,7 +983,7 @@
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
         /* tools marquee rows are handled by setupMarquees */
     }
-    function initHomeStatic() { setupRails(); }
+    function initHomeStatic() { setupGuide(); setupRails(); }
 
     /* video rails (drag to scroll, arrows, progress, modal) */
     function setupRails() {
