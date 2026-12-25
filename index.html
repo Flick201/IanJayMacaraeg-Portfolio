@@ -30,9 +30,10 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </script>
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/main.min.css?v=privacy-20261225">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=arcade-20261226">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ian Jay Macaraeg", "url": "https://macaraegianjay.dpdns.org/", "image": "https://macaraegianjay.dpdns.org/assets/img/profile-lg.webp", "jobTitle": "Web Developer, Video Editor and Graphic Designer", "alumniOf": "Pangasinan State University", "sameAs": ["https://www.linkedin.com/in/ian-jay-macaraeg-761606292/", "https://www.facebook.com/jayiannnn", "https://www.instagram.com/_yanjeiii/"]}</script>
-    <link rel="preload" as="image" href="assets/img/profile-md.webp" imagesrcset="assets/img/profile-sm.webp 480w, assets/img/profile-md.webp 900w" imagesizes="(max-width: 980px) 70vw, 420px" fetchpriority="high">
+    <link rel="preload" href="assets/fonts/playfair-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="assets/img/me.webp" fetchpriority="high">
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -61,28 +62,52 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </div>
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="hero-word">CREATE</div></div>
-    <div class="container hero-grid">
-        <div class="hero-copy">
-            <p class="label hero-eyebrow" data-hero>BS Information Technology &middot; Pangasinan State University</p>
-            <h1 class="display hero-title"><span class="ln">Ian <em>Jay</em></span> <span class="ln">Macaraeg</span></h1>
-            <p class="hero-roles" data-hero style="align-items:baseline;letter-spacing:.025em;text-transform:none;color:var(--text);font-family:var(--font-display);font-size:clamp(1.3rem,3.2vw,2.2rem);line-height:1.15"><span class="slash" aria-hidden="true">/</span><strong>I build web systems and automate workflows.</strong></p>
-            <p class="hero-sub" data-hero>I design and build responsive web apps, from job portals to learning systems. I also create video and graphic design work.</p>
-            <div class="hero-cta" data-hero>
-                <a class="btn btn--solid" href="projects.html" data-magnetic="0.3">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                <a class="btn" href="contact.html" data-magnetic="0.3">Get in touch</a>
-            </div>
-        </div>
-        <div class="hero-portrait">
-            <div class="portrait-frame"><img src="assets/img/profile-md.webp" srcset="assets/img/profile-sm.webp 480w, assets/img/profile-md.webp 900w" sizes="(max-width: 980px) 70vw, 420px" alt="Portrait of Ian Jay Macaraeg" width="750" height="750" fetchpriority="high"></div>
-            <div class="portrait-ring" aria-hidden="true"></div>
-            <span class="chip-float c1"><span class="pulse-dot"></span>Available for projects</span>
-            <span class="chip-float c2">Philippines &middot; Worldwide</span>
-            <span class="chip-float c3">Video &middot; Web &middot; Design</span>
-            <div class="spin-badge" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#circ">Let&rsquo;s create &middot; Let&rsquo;s collaborate &middot; </textPath></text></svg><div class="core"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></i></div></div>
-        </div>
-    </div>
-    <a class="scroll-hint" href="#intro" aria-label="Scroll to content"><span class="bar"></span>Scroll</a>
+    <div class="arcade">
+        <div class="bay vid"><a href="projects.html#video" aria-label="See my videos" data-cursor="View"><span class="strip">
+                <img src="assets/img/videos/iI2Cw093OE4.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/_1fWlj9ZymU.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/CjQAw2PhC3k.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/1Q_fj8CnpZw.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/lhv-zWRpmmY.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/ZDreJcNNh48.webp" width="360" height="640" alt="" decoding="async">
+                <img src="assets/img/videos/FU_GdECTLIU.webp" width="360" height="640" alt="" decoding="async">
+            </span></a><span class="arch-label" aria-hidden="true">Videos</span></div>
+        <div class="bay web"><a href="projects.html#web" aria-label="See my websites and systems" data-cursor="View"><span class="strip">
+                <img src="assets/img/systems/trabahofinder-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/restaurant-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/gym-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/systems/learnpath-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/clinic-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/salon-spa-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/construction-sm.webp" width="640" height="360" alt="" decoding="async">
+                <img src="assets/img/templates/real-estate-sm.webp" width="640" height="360" alt="" decoding="async">
+            </span></a><span class="arch-label" aria-hidden="true">Web systems</span></div>
+        <div class="bay me"><div class="arch"></div><div class="cut"><img class="person" src="assets/img/me.webp" width="728" height="653" alt="Ian Jay Macaraeg" fetchpriority="high"></div><span class="arch-label"><span class="pulse-dot"></span>Available for projects</span></div>
+        <div class="bay gfx"><a href="projects.html#graphics" aria-label="See my graphics" data-cursor="View"><span class="strip">
+                <img src="assets/img/eat-o-clock-banner-sm.webp" width="480" height="240" alt="" decoding="async">
+                <img src="assets/img/9-sm.webp" width="480" height="600" alt="" decoding="async">
+                <img src="assets/img/logo-sm.webp" width="480" height="480" alt="" decoding="async">
+                <img src="assets/img/1-sm.webp" width="480" height="480" alt="" decoding="async">
+                <img src="assets/img/eat-o-clock-brochure-back-sm.webp" width="480" height="371" alt="" decoding="async">
+                <img src="assets/img/2-sm.webp" width="480" height="480" alt="" decoding="async">
+                <img src="assets/img/landscape-poster-centered-revised-2-sm.webp" width="480" height="270" alt="" decoding="async">
+                <img src="assets/img/7-sm.webp" width="480" height="480" alt="" decoding="async">
+            </span></a><span class="arch-label" aria-hidden="true">Graphics</span></div>
+        <div class="bay art"><a href="projects.html#art" aria-label="See my illustrations" data-cursor="View"><span class="strip">
+                <img src="assets/img/character3-sm.webp" width="480" height="659" alt="" decoding="async" class=fig>
+                <img src="assets/img/portrait1-sm.webp" width="480" height="672" alt="" decoding="async">
+                <img src="assets/img/character1-sm.webp" width="480" height="658" alt="" decoding="async" class=fig>
+                <img src="assets/img/vexel-art-pc-sm.webp" width="480" height="343" alt="" decoding="async">
+                <img src="assets/img/portrait2-sm.webp" width="480" height="672" alt="" decoding="async">
+                <img src="assets/img/character4-sm.webp" width="480" height="658" alt="" decoding="async" class=fig>
+                <img src="assets/img/portrait3-sm.webp" width="480" height="731" alt="" decoding="async">
+                <img src="assets/img/character2-sm.webp" width="480" height="658" alt="" decoding="async" class=fig>
+            </span></a><span class="arch-label" aria-hidden="true">Characters</span></div></div>
+    <h1 class="display hero-title"><span class="sr-only">Ian Jay Macaraeg</span><span class="ln" aria-hidden="true"><span class="split">Ian</span> <svg class="jay" viewBox="-2 -78 172 118" aria-hidden="true"><defs><mask id="pen" maskUnits="userSpaceOnUse" x="-20" y="-100" width="220" height="150">
+<path stroke-width="25" d="M30 -47C6 -44 4 -72 25 -68C40 -65 45 -54 62 -61C70 -64 74 -67 80 -73"/><path stroke-width="25" d="M74 -68C54 -56 46 -40 42 -22C36 4 32 18 16 15C4 14 2 6 12 8"/><path stroke-width="5" d="M23 -35.5H66"/>
+<path stroke-width="24" d="M101 -46C88 -60 66 -30 68 -8C71 6 88 -2 101 -44"/><path stroke-width="24" d="M110 -54L98 -10C95 4 108 2 115 -18"/>
+<path stroke-width="24" d="M118 -34C124 -56 134 -50 136 -36L141 2"/><path stroke-width="25" d="M156 -56C170 -36 152 -2 128 12C112 20 104 12 114 8"/></mask></defs><g><text x="0" y="0">Jay</text></g></svg></span> <span class="ln split" aria-hidden="true">Macaraeg</span></h1>
+    <div class="container foot-row"><div><p class="hero-line" data-hero>I build <span class="nb"><a class="hl-word" href="projects.html#web">web systems<span class="ink" aria-hidden="true">web systems</span></a>,</span> edit <span class="nb"><a class="hl-word" href="projects.html#video">videos<span class="ink" aria-hidden="true">videos</span></a>,</span> design <a class="hl-word" href="projects.html#graphics">graphics<span class="ink" aria-hidden="true">graphics</span></a> and draw <span class="nb"><a class="hl-word" href="projects.html#art">characters<span class="ink" aria-hidden="true">characters</span></a>.</span></p><p class="hero-note" data-hero>I also automate workflows. I’m an IT graduate from Pangasinan State University.</p></div><div class="hero-cta" data-hero><a class="btn btn--solid" href="projects.html" data-magnetic="0.3">View my work</a><a class="btn" href="contact.html" data-magnetic="0.3">Get in touch</a><button type="button" class="hold" aria-pressed="false" aria-label="Pause the moving work"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5.5 3l11 7-11 7z"/></svg></button></div></div>
 </section>
 
 <div class="marquee" data-speed="1" data-follow aria-label="Skills"><div class="marquee-track"><div class="marquee-item-group" style="display:flex"><span class="marquee-item">Web Development<i></i></span><span class="marquee-item"><span class=o>Video Editing</span><i></i></span><span class="marquee-item">Graphic Design<i></i></span><span class="marquee-item"><span class=o>Digital Marketing</span><i></i></span><span class="marquee-item">GHL Automation<i></i></span><span class="marquee-item"><span class=o>Data Management</span><i></i></span></div></div></div>
@@ -203,6 +228,6 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </footer>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/vendor.min.js"></script>
-<script defer src="assets/js/main.min.js?v=privacy-20261225"></script>
+<script defer src="assets/js/main.min.js?v=arcade-20261226"></script>
 </body>
 </html>

@@ -723,6 +723,45 @@
         gsap.to($$('.blob', hero), { y: 80, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     }
 
+    /* the work travels through the arches without stopping, and the highlight runs along the sentence with it */
+    function setupArcade(hero) {
+        const row = $('.arcade', hero), marks = $$('.hl-word', hero), hold = $('.hold', hero);
+        const bays = marks.map(m => $('.bay a[href="' + m.getAttribute('href') + '"]', hero).parentElement); // in sentence order, wherever each arch stands
+        const SPEED = 26, STAY = 1.7; let cur = -1, next = null, paused = false, seen = true, held = false, ready = false;
+        /* two identical halves: moving by exactly one half loops without a seam; neighbours travel in opposite directions */
+        const runs = bays.map((b, i) => {
+            const s = $('.strip', b);
+            [...s.children].forEach(m => s.appendChild(m.cloneNode()));
+            const up = [{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }];
+            const a = s.animate(i % 2 ? up.reverse() : up, { duration: 60000, iterations: Infinity });
+            const pace = () => { if (s.offsetHeight) a.effect.updateTiming({ duration: s.offsetHeight / 2 / SPEED * 1000 }); };
+            const imgs = [...s.children]; let left = imgs.length; pace();
+            imgs.forEach(m => m.complete ? left-- : ['load', 'error'].forEach(e => m.addEventListener(e, () => { if (!--left) pace(); }, { once: true })));
+            if (!left) pace();
+            return a;
+        });
+        const light = i => {
+            if (i === cur) return;
+            const inks = marks.map(m => $('.ink', m));
+            if (cur >= 0) gsap.to(inks[cur], { clipPath: 'inset(0% 0% 0% 100%)', onComplete() { gsap.set(this.targets(), { visibility: 'hidden' }); }, duration: .6, ease: 'power3.inOut', overwrite: true });
+            gsap.fromTo(inks[i], { clipPath: 'inset(0% 100% 0% 0%)', visibility: 'visible' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .6, ease: 'power3.inOut', overwrite: true });
+            bays.forEach((b, n) => b.classList.toggle('on', n === i)); row.classList.add('lit'); cur = i;
+        };
+        const step = () => { light((cur + 1) % marks.length); queue(); };
+        const queue = () => { if (next) next.kill(); next = ready && !paused && seen && !held ? gsap.delayedCall(STAY + .6, step) : null; };
+        const sync = () => { runs.forEach(a => paused || !seen ? a.pause() : a.play()); queue(); };
+        /* pointing at a word or an arch keeps the light there, and slows that arch so the work can be seen */
+        [marks, bays.map(b => b.firstElementChild)].forEach(set => set.forEach((el, i) => {
+            const on = () => { if (!ready) return; held = true; light(i); runs[i].updatePlaybackRate(.35); queue(); };
+            const off = () => { held = false; runs[i].updatePlaybackRate(1); queue(); };
+            el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); }); el.addEventListener('pointerleave', off);
+            el.addEventListener('focus', () => { if (el.matches(':focus-visible')) on(); }); el.addEventListener('blur', off);
+        }));
+        hold.addEventListener('click', () => { paused = !paused; hold.setAttribute('aria-pressed', paused); hold.setAttribute('aria-label', paused ? 'Play the moving work' : 'Pause the moving work'); sync(); });
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(hero);
+        return { start() { ready = true; step(); } };
+    }
+
     /* =========================================================
        Page: HOME
        ========================================================= */
@@ -731,53 +770,43 @@
         if (!hero) return;
         if (!hasGSAP || reduced) return initHomeStatic();
 
-        /* hero intro */
-        const h1 = $('.hero-title', hero);
-        const sp = typeof SplitText !== 'undefined' ? SplitText.create(h1, { type: 'chars,lines', mask: 'lines' }) : null;
-        gsap.set(h1, { visibility: 'visible' });
-        if (sp) gsap.set(sp.chars, { yPercent: 125, rotate: 8 });
-        const portraitImg = $('.portrait-frame img', hero);
-        gsap.set('.portrait-frame', { clipPath: 'inset(100% 0 0 0)' });
-        gsap.set('[data-hero]', { opacity: 0, y: 30 });
-        gsap.set(['.chip-float', '.spin-badge'], { scale: 0, opacity: 0 });
+        /* hero intro: the arches rise from the centre, Ian steps in, "Jay" is written by hand */
+        const letters = $$('.split', hero).map(el => SplitText.create(el, { type: 'chars', mask: 'chars', aria: 'none' }).chars).flat();
+        const pens = $$('.jay mask path', hero), jay = $('.jay g', hero), arch = $('.arch', hero), person = $('.person', hero);
+        const sides = $$('.bay a', hero), labels = $$('.arch-label', hero), lines = $$('[data-hero]', hero);
+        const arcade = setupArcade(hero);
+        jay.setAttribute('mask', 'url(#pen)');
+        pens.forEach(p => { const l = p.getTotalLength() + 1; gsap.set(p, { strokeDasharray: l + ' ' + (l + 40), strokeDashoffset: l }); });
+        gsap.set(letters, { yPercent: 120 });
+        gsap.set(lines, { opacity: 0, y: 24 });
+        gsap.set([$('.hero-title', hero), $('.arcade', hero)], { visibility: 'visible' });
+        gsap.set(arch, { clipPath: 'inset(100% 0 0 0)' });
+        gsap.set(sides.map(a => a.parentElement), { clipPath: 'inset(-60px -80px 0px -80px)' });
+        gsap.set(sides, { yPercent: 101 });
+        gsap.set(labels, { scale: 0, opacity: 0 });
+        gsap.set(person, { yPercent: 108, xPercent: -50, x: 0 });
         introDone.then(() => {
-            const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
             showNav();
-            if (sp) tl.to(sp.chars, { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.035 }, 0.1);
-            tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5)
-              .to('.portrait-frame', { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power4.inOut' }, 0.3)
-              .fromTo(portraitImg, { scale: 1.45 }, { scale: 1.12, duration: 1.8, ease: 'power3.out' }, 0.3)
-              .to(['.chip-float', '.spin-badge'], { scale: 1, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'back.out(1.8)' }, 1.1);
+            const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+            tl.to(arch, { clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'power4.inOut', clearProps: 'clipPath' }, 0)
+              .to(letters, { yPercent: 0, duration: 1.1, stagger: 0.035 }, 0.25)
+              .to(sides, { yPercent: 0, duration: 1.1, stagger: { each: 0.1, from: 'center' } }, 0.35)
+              .to(person, { yPercent: 0, duration: 1.25 }, 0.6)
+              .to(lines, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 1.2)
+              .to(labels, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.8)', stagger: { each: 0.09, from: 'center' } }, 1.35);
+            /* the pen strokes, with a short lift between them */
+            const time = [0.42, 0.5, 0.16, 0.42, 0.26, 0.26, 0.46]; let at = 1;
+            pens.forEach((p, i) => { tl.to(p, { strokeDashoffset: 0, duration: time[i], ease: i === 2 ? 'power2.out' : 'sine.inOut' }, at); at += time[i] * 0.86; });
+            tl.call(() => jay.removeAttribute('mask'), null, at + 0.3);
+            tl.call(arcade.start, null, 2.3);
         });
-
-        /* role rotator */
-        const win = $('.role-window');
-        if (win) {
-            const spans = $$('span', win);
-            if (spans.length > 1) {
-                spans.forEach(s => win.appendChild(s.cloneNode(true)));
-                const h = () => spans[0].offsetHeight;
-                const total = spans.length;
-                const loop = gsap.timeline({ repeat: -1 });
-                for (let i = 1; i <= total; i++) loop.to(win.children, { y: () => -h() * i, duration: 0.8, ease: 'power4.inOut' }, '+=1.6');
-                loop.eventCallback('onRepeat', () => gsap.set(win.children, { y: 0 }));
-            }
-        }
-
-        /* mouse parallax in hero */
+        /* depth: Ian follows the pointer a little more than the arch behind him */
         if (fine) {
-            const layers = [
-                { el: '.hero-word', k: -0.012 }, { el: '.blob.b1', k: 0.03 }, { el: '.blob.b2', k: -0.03 },
-                { el: '.portrait-frame', k: 0.012 }, { el: '.chip-float.c1', k: 0.03 }, { el: '.chip-float.c2', k: -0.025 }, { el: '.chip-float.c3', k: 0.04 }, { el: '.spin-badge', k: -0.035 }
-            ].map(l => { const el = $(l.el, hero); return el ? { k: l.k, xTo: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3' }), yTo: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3' }) } : null; }).filter(Boolean);
-            hero.addEventListener('pointermove', e => {
-                const dx = e.clientX - innerWidth / 2, dy = e.clientY - innerHeight / 2;
-                layers.forEach(l => { l.xTo(dx * l.k * 3); l.yTo(dy * l.k * 3); });
-            });
+            const layers = [[arch, 0.004], [person, 0.012]].map(([el, k]) => ({ k, x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3' }) }));
+            hero.addEventListener('pointermove', e => { const d = e.clientX - innerWidth / 2; layers.forEach(l => l.x(d * l.k)); });
         }
         /* hero scroll-out */
-        gsap.to('.hero-word', { scale: 1.25, xPercent: -8, opacity: 0.5, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to('.hero-grid', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: '20% top', end: 'bottom top', scrub: true } });
+        $$('.bay', hero).forEach((b, i) => gsap.to(b, { y: [0, -20, -40, -20, 0][i], ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } }));
 
         /* statement: scrubbed words + drawn line */
         const st = $('.statement-text');
