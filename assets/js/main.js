@@ -453,6 +453,7 @@
             { g: 'Pages', t: 'Home', k: 'Go to', run: nav('index.html') },
             { g: 'Pages', t: 'Projects', k: 'Go to', run: nav('projects.html') },
             { g: 'Pages', t: 'About', k: 'Go to', run: nav('about.html') },
+            { g: 'Pages', t: 'My full stack', k: 'Tools', run: nav('stack.html') },
             { g: 'Pages', t: 'Contact', k: 'Go to', run: nav('contact.html') },
             { g: 'Work', t: 'Watch videos', k: 'Projects', run: nav('projects.html#videos') },
             { g: 'Work', t: 'Photography', k: 'Projects', run: nav('projects.html#photography') },
@@ -511,7 +512,7 @@
     function setupTransitions() {
         const curtain = $('.curtain'), word = $('.curtain-word');
         if (!curtain) return;
-        const labels = { 'index.html': 'Home', '': 'Home', 'projects.html': 'Projects', 'about.html': 'About', 'contact.html': 'Contact' };
+        const labels = { 'index.html': 'Home', '': 'Home', 'projects.html': 'Projects', 'about.html': 'About', 'stack.html': 'My stack', 'contact.html': 'Contact' };
         if (html.classList.contains('pt-in') && hasGSAP && !reduced) {
             try { word.textContent = sessionStorage.getItem('ptLabel') || ''; } catch (e) {}
             gsap.set(curtain, { yPercent: 0 });
@@ -912,6 +913,83 @@
         ScrollTrigger.create({ trigger: trail, start: () => `top-=${gap} 60%`, end: 'bottom 60%', invalidateOnRefresh: true, onUpdate: redraw, onRefresh: redraw });
     }
 
+    /* buttons that show one group of tools; run gets the group, or an empty string for all of them */
+    function groupButtons(box, run) {
+        const all = $$('button', box);
+        all.forEach(b => b.addEventListener('click', () => {
+            const none = b.getAttribute('aria-pressed') === 'true' && !all.some(x => !x.dataset.c);   // press again to clear, where there is no "All"
+            all.forEach(x => x.setAttribute('aria-pressed', x === b && !none));
+            run(none ? '' : b.dataset.c);
+        }));
+    }
+
+    /* ---------- tools: a keyboard that types the name of the tool, also from the visitor's own keys ---------- */
+    function setupKeyboard() {
+        const sec = $('.toolset'); if (!sec) return;
+        const board = $('.board', sec), keys = $$('button.key', sec), out = $('.out', sec), nm = $('.nm', sec), say = $('.say', sec);
+        const by = {}; keys.forEach(b => { by[$('kbd', b).textContent] = b; });
+        let typing, lift, last = 0, seen = false, turn = 0;
+        const press = b => {
+            clearInterval(typing); clearTimeout(lift);
+            keys.forEach(x => x.classList.toggle('down', x === b));
+            lift = setTimeout(() => b.classList.remove('down'), 900);
+            const name = b.dataset.n; say.textContent = b.dataset.s;
+            if (reduced) { nm.textContent = name; return; }
+            let n = 1; nm.textContent = name[0];
+            typing = setInterval(() => { nm.textContent = name.slice(0, ++n); if (n >= name.length) clearInterval(typing); }, 32);
+        };
+        const user = b => { last = Date.now(); press(b); };
+        keys.forEach(b => b.addEventListener('click', () => user(b)));
+        document.addEventListener('keydown', e => {
+            if (!seen || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.length !== 1) return;
+            if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+            if ($('[aria-modal="true"].open')) return;
+            const b = by[e.key.toUpperCase()]; if (b) user(b);
+        });
+        groupButtons($('.cats', sec), c => {
+            last = Date.now();
+            keys.forEach(b => { b.classList.toggle('lit', !!c && b.dataset.c === c); b.classList.toggle('dim', !!c && b.dataset.c !== c); });
+        });
+        if (!('IntersectionObserver' in window)) return;
+        if (!reduced) board.classList.add('wait');
+        new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) board.classList.remove('wait'); }, { threshold: 0.12 }).observe($('.desk', sec));
+        new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.3 }).observe($('.desk', sec));
+        /* plays by itself until the visitor takes over, and again when they stop */
+        if (!reduced) setInterval(() => { if (seen && !document.hidden && Date.now() - last > 9000 && !board.matches(':hover, :focus-within')) press(by['PSHAWVJYFEUGC'[turn++ % 13]]); }, 2200);
+    }
+
+    /* ---------- full stack page: one big key shows the tool being read ---------- */
+    function setupStack() {
+        const root = $('.stackp'); if (!root) return;
+        const rows = $$('.row', root), cap = $('.cap', root), slot = $('.slot', root), letter = $('.capw kbd', root);
+        let cur = null, lift, held = false, queued = false;
+        const show = r => {
+            if (!r || r === cur) return;
+            if (cur) cur.classList.remove('on');
+            cur = r; r.classList.add('on');
+            cap.classList.add('hit'); clearTimeout(lift); lift = setTimeout(() => cap.classList.remove('hit'), 130);
+            letter.textContent = r.dataset.k; slot.replaceChildren($('.ic', r).cloneNode(true));
+        };
+        const pick = () => {
+            queued = false; if (held) return;
+            const mid = innerHeight / 2; let best = null, d = Infinity;
+            rows.forEach(r => { const b = r.getBoundingClientRect(), e = Math.abs(b.top + b.height / 2 - mid); if (b.height && e < d) { d = e; best = r; } });
+            show(best);
+        };
+        const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+        window.addEventListener('scroll', () => { held = false; ask(); }, { passive: true });
+        window.addEventListener('resize', ask);
+        rows.forEach(r => {
+            r.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { held = true; show(r); } });
+            r.addEventListener('focusin', () => { held = true; show(r); });
+        });
+        groupButtons($('.stack-hero .cats'), c => {
+            $$('.grp', root).forEach(g => { g.hidden = !!c && g.dataset.g !== c; });
+            held = false; if (hasGSAP) ScrollTrigger.refresh(); pick();
+        });
+        pick();
+    }
+
     /* ---------- skills: a 3D laptop and phone that turn with the scroll and show each skill at work ---------- */
     function setupDevices() {
         const sec = $('.devices'); if (!sec) return;
@@ -1027,6 +1105,7 @@
         setupGuide();
 
         setupDevices();
+        setupKeyboard();
 
         /* video rail */
         setupRails();
@@ -1036,9 +1115,8 @@
         });
         /* CTA scrub */
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
-        /* tools marquee rows are handled by setupMarquees */
     }
-    function initHomeStatic() { setupGuide(); setupDevices(); setupRails(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupRails(); }
 
     /* video rails (drag to scroll, arrows, progress, modal) */
     function setupRails() {
@@ -1201,21 +1279,7 @@
             });
             if (idx === 0) open(true, false);
         });
-        // tool filter with Flip
-        const tabs = $$('.tool-tabs .filter'), cards = $$('.tool-card');
-        tabs.forEach(t => t.addEventListener('click', () => {
-            tabs.forEach(x => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t); });
-            const cat = t.dataset.filter;
-            const canFlip = hasGSAP && !reduced && typeof Flip !== 'undefined';
-            const state = canFlip ? Flip.getState(cards.filter(c => !c.classList.contains('is-hidden'))) : null;
-            cards.forEach(c => c.classList.toggle('is-hidden', cat !== 'all' && c.dataset.cat !== cat));
-            if (canFlip) Flip.from(state, { duration: 0.7, ease: 'power3.inOut', stagger: 0.02,
-                onEnter: els => els.length && gsap.fromTo(els, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.03 }),
-                onLeave: els => els.length && gsap.to(els, { opacity: 0, scale: 0.7, duration: 0.3 }) });
-        }));
         if (!hasGSAP || reduced) return;
-        // stagger tool cards in
-        ScrollTrigger.batch('.tool-card', { start: 'top 92%', once: true, onEnter: b => gsap.from(b, { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.05, clearProps: 'all' }) });
         // journey line + items
         const jl = $('.journey-line');
         if (jl) gsap.to(jl, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top 70%', end: 'bottom 60%', scrub: true } });
@@ -1537,6 +1601,7 @@
             if (hasGSAP) { setupReveals(); setupMarquees(); }
             if (page === 'home') initHome(intro);
             if (page === 'about') initAbout();
+            if (page === 'stack') setupStack();
             if (hasGSAP) ScrollTrigger.refresh();
             if (y) {
                 const nav = performance.getEntriesByType('navigation')[0], target = (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));

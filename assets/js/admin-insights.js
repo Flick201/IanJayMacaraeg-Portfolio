@@ -6,7 +6,7 @@
 
     var range = 30, metric = 'page', rows = null, error = null, msgCounts = null;
     var view = { id: 'insights', title: 'Insights', icon: 'chart', order: 70 };
-    var PAGE_NAME = { home: 'Home', projects: 'Projects', about: 'About', contact: 'Contact' };
+    var PAGE_NAME = { home: 'Home', projects: 'Projects', about: 'About', stack: 'My full stack', contact: 'Contact' };
 
     function pad(n) { return String(n).padStart(2, '0'); }
     function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
