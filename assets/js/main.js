@@ -1474,10 +1474,19 @@
             Promise.all([intro, fontsReady]).then(() => { showNav(); innerHeroIntro(); });
         }
         Promise.all([fontsReady, contentReady]).then(() => {
+            /* set up from the top of the page: one-time triggers that fire while the pinned
+               section is still being created break ScrollTrigger (refresh or link mid-page) */
+            const y = hasGSAP && page === 'home' ? window.scrollY : 0;
+            const jump = to => { window.scrollTo({ top: to, behavior: 'instant' }); if (lenis) lenis.scrollTo(to, { immediate: true, force: true }); };
+            if (y) jump(0);
             if (hasGSAP) { setupReveals(); setupMarquees(); }
             if (page === 'home') initHome(intro);
             if (page === 'about') initAbout();
             if (hasGSAP) ScrollTrigger.refresh();
+            if (y) {
+                const nav = performance.getEntriesByType('navigation')[0], target = (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
+                jump(target ? target.getBoundingClientRect().top + window.scrollY : y);
+            }
         });
         if (page === 'projects') contentReady.then(() => initProjects(intro));
         if (page === 'contact') initContact();
