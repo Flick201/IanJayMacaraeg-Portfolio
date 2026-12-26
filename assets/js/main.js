@@ -278,7 +278,7 @@
             const lab = e.target.closest('[data-cursor]');
             if (lab) { label.textContent = lab.dataset.cursor; ring.classList.add('has-label'); ring.classList.remove('is-link'); return; }
             ring.classList.remove('has-label');
-            ring.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea, .filter, .acc-head'));
+            ring.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea, .acc-head'));
         });
     }
 
@@ -1407,110 +1407,163 @@
     /* =========================================================
        Page: PROJECTS
        ========================================================= */
-    function initProjects(introDone) {
-        const grid = $('.pgrid'); if (!grid) return;
-        const items = $$('.pitem', grid);
-        const filters = $$('.filter');
-        const docs = $('#documents');
-        const webSec = $('#web');
-        const empty = $('.empty-note');
-        const GAP_ROW = 8;
+    // hash used in links -> shelf (older links from other pages use several spellings)
+    const SHELVES = [['web', 'Websites & systems', 'web'], ['video', 'Videos', 'videos'], ['graphic', 'Graphics', 'graphics'], ['logo', 'Logos', 'logos'], ['art', '2D art', '2d-art'], ['photo', 'Photos', 'photography'], ['cert', 'Certificates', 'certificates'], ['doc', 'Slides & documents', 'documents']];
+    const SHELF_HASH = { video: 'video', cert: 'cert', logo: 'logo', graphic: 'graphic', art: 'art', photo: 'photo', systems: 'web', 'web-systems': 'web', docs: 'doc' };
+    SHELVES.forEach(s => { SHELF_HASH[s[2]] = s[0]; });
 
-        function layout() {
-            items.forEach(it => {
-                if (it.classList.contains('is-hidden')) return;
-                const w = it.getBoundingClientRect().width;
-                if (!w) return;
-                const gap = parseFloat(getComputedStyle(it).marginBottom) || 0;
-                const ratio = parseFloat(it.dataset.ratio) || 1;
-                it.style.gridRowEnd = 'span ' + Math.ceil((w * ratio + gap) / GAP_ROW);
-            });
-        }
-        // counts
-        const cats = { all: items.length, web: $$('.wcard:not(.wcard--cta)').length, documents: $$('.doc').length };
-        items.forEach(it => { cats[it.dataset.cat] = (cats[it.dataset.cat] || 0) + 1; });
-        filters.forEach(f => { const c = f.dataset.filter; const s = $('sup', f); if (s && cats[c] !== undefined) s.textContent = cats[c]; });
-
-        // make everything inside a section visible now (used when a filter jumps straight to it)
-        function revealNow(root) {
-            const els = $$('[data-reveal], .doc, .wcard, .web-meta, .web-sub', root);
-            if (!hasGSAP || reduced) { els.forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; }); return; }
-            gsap.to(els, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04, overwrite: 'auto' });
-        }
-
-        function applyFilter(cat, animate) {
-            filters.forEach(f => { const on = f.dataset.filter === cat; f.classList.toggle('active', on); f.setAttribute('aria-pressed', on); });
-            if (cat === 'documents' || cat === 'web') {
-                items.forEach(it => it.classList.add('is-hidden'));
-                layout();
-                if (empty) empty.style.display = 'none';
-                const target = cat === 'web' ? webSec : docs;
-                // hiding the gallery makes the page much shorter: re-measure so the section's
-                // scroll animations use the new positions instead of waiting for a scroll that never comes
-                if (hasGSAP) ScrollTrigger.refresh();
-                if (target) {
-                    // start fetching its pictures right away and show its content instantly
-                    $$('img[loading="lazy"]', target).forEach(img => { img.loading = 'eager'; });
-                    revealNow(target);
-                    // on first load the intro locks scrolling: wait for it to finish
-                    const ready = animate ? Promise.resolve() : (introDone || Promise.resolve()).then(() => new Promise(r => setTimeout(r, 450)));
-                    ready.then(() => scrollToEl(target, -90));
-                }
-                return;
-            }
-            const canFlip = animate && hasGSAP && !reduced && typeof Flip !== 'undefined';
-            const state = canFlip ? Flip.getState(items.filter(i => !i.classList.contains('is-hidden'))) : null;
-            let n = 0;
-            items.forEach(it => { const show = cat === 'all' || it.dataset.cat === cat; it.classList.toggle('is-hidden', !show); if (show) { it.classList.add('in'); n++; } });
-            layout();
-            if (empty) empty.style.display = n ? 'none' : 'block';
-            if (canFlip) {
-                gsap.set(items, { clearProps: 'opacity,transform' });
-                Flip.from(state, { duration: 0.8, ease: 'power3.inOut', stagger: 0.015, absolute: false, scale: false,
-                    onEnter: els => els.length && gsap.fromTo(els, { opacity: 0, scale: 0.8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.02 }),
-                    onLeave: els => els.length && gsap.to(els, { opacity: 0, scale: 0.8, duration: 0.3 }) });
-            }
-            if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 900);
-            try { history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); } catch (e) {}
-        }
-        filters.forEach(f => f.addEventListener('click', () => applyFilter(f.dataset.filter, true)));
-
-        // initial
-        items.forEach(it => { if (reduced || !hasGSAP) it.classList.add('in'); });
-        const hashMap = { video: 'video', cert: 'cert', logo: 'logo', graphic: 'graphic', videos: 'video', web: 'web', systems: 'web', 'web-systems': 'web', '2d-art': 'art', art: 'art', photography: 'photo', photo: 'photo', certificates: 'cert', logos: 'logo', graphics: 'graphic', documents: 'documents' };
-        const h = (location.hash || '').slice(1).toLowerCase();
-        const startCat = hashMap[h] || 'all';
-        layout();
-        window.addEventListener('resize', layout);
-        window.addEventListener('load', layout);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-        grid.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', layout, { once: true }); });
-        if (startCat !== 'all') applyFilter(startCat, false);
-        window.addEventListener('hashchange', () => applyFilter(hashMap[(location.hash || '').slice(1).toLowerCase()] || 'all', true));
-
-        // reveal as they scroll in
-        if (hasGSAP && !reduced) {
-            ScrollTrigger.batch(items, {
-                start: 'top 94%', once: true,
-                onEnter: b => gsap.fromTo(b, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.07, overwrite: true, onComplete: () => b.forEach(el => el.classList.add('in')), clearProps: 'transform' })
-            });
-        }
-        // open
-        const visibleImages = () => items.filter(it => it.dataset.type === 'image' && !it.classList.contains('is-hidden'));
-        items.forEach(it => {
-            const card = $('.pcard', it);
-            card.addEventListener('click', () => {
-                if (it.dataset.type === 'video') return openVideo(it.dataset.yt, it.dataset.title, it.dataset.desc);
-                const list = visibleImages();
-                openLightbox(list.map(x => ({ src: x.dataset.lg, title: x.dataset.title, cat: x.dataset.catLabel, alt: $('img', x).alt })), list.indexOf(it));
-            });
+    function readStock(list) {
+        const stock = {}; SHELVES.forEach(s => { stock[s[0]] = []; });
+        const small = im => im ? (im.getAttribute('srcset') || im.getAttribute('src') || '').trim().split(/\s+/)[0] : '';
+        const base = u => (u || '').replace(/[#?].*$/, '').replace(/^\.\//, '').replace(/\/+$/, '');
+        $$('.wcard:not(.wcard--cta)', list).forEach(c => {
+            const im = $('img', c), pv = $('[data-preview]', c), a = $('.doc-actions a', c);
+            stock.web.push({ title: $('h3', c).textContent, tag: ($('.tag', c) || {}).textContent, text: ($('.wbody p', c) || {}).textContent, chips: $$('.chips li', c).map(l => l.textContent), img: small(im), big: im && im.getAttribute('src'), url: base(pv ? pv.dataset.preview : a && a.getAttribute('href')), acts: $('.doc-actions', c) });
         });
-        // docs
-        $$('[data-pdf]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openPdf(b.dataset.pdf); }));
-        // hero count-up of total works
-        if (hasGSAP && !reduced) {
-            $$('.doc').forEach(d => gsap.from(d, { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: d, start: 'top 90%', once: true } }));
+        // case studies join their project; one without a project card becomes an item of its own
+        let last = 0;
+        $$('.trabaho-case', list).forEach(c => {
+            const a = $('.case-demo a', c), url = base(a.getAttribute('href')), full = $('h3', c).textContent;
+            let d = stock.web.find(x => x.url === url);
+            if (!d) { d = { title: full.split(':')[0], img: c.dataset.shot + '-sm.webp', big: c.dataset.shot + '.webp', url: url, chips: [] }; stock.web.splice(last, 0, d); }
+            last = stock.web.indexOf(d) + 1;
+            Object.assign(d, { id: c.id, tag: $('.label', c).textContent, full: full, text: $('p', c).textContent, demo: $('.case-demo', c) });
+        });
+        $$('.pitem', list).forEach(p => {
+            const im = $('img', p), s = p.dataset, arr = stock[s.cat] || (stock[s.cat] = []);
+            arr.push(s.type === 'video' ? { title: s.title, yt: s.yt, desc: s.desc, img: im.getAttribute('src') } : { title: s.title, pic: s.lg, cat: s.catLabel, alt: im.alt, img: small(im) });
+        });
+        $$('.doc', list).forEach(c => { const im = $('img', c); stock.doc.push({ title: $('h3', c).textContent, tag: $('.tag', c).textContent, text: $('.doc-body p', c).textContent, chips: [], img: small(im), big: im && im.getAttribute('src'), ext: $('.tag', c).textContent, acts: $('.doc-actions', c) }); });
+        return stock;
+    }
+
+    function initProjects() {
+        const root = $('.vend'), list = $('.plist'); if (!root || !list) return;
+        const stock = readStock(list), shelves = SHELVES.filter(s => stock[s[0]].length); if (!shelves.length) return;
+        const glass = $('.v-glass', root), disp = $('.v-disp', root), pager = $('.v-page', root), keys = $('.v-keys', root), groups = $('.v-groups', root), tray = $('.v-tray', root), status = $('[role=status]', root);
+        const small = window.matchMedia('(max-width: 760px)');
+        let cols, rows, cur = shelves[0][0], at = 0, typed = '', busy = false, shown = [];
+        const code = i => 'ABCDE'[Math.floor(i / cols)] + (i % cols + 1);
+        const say = (a, b, aloud) => { disp.children[0].textContent = a; disp.children[1].textContent = b; if (aloud) status.textContent = b; };
+        const idle = () => say('- -', 'Pick a code');
+
+        // the detail card for websites, systems and documents
+        const card = document.createElement('dialog');
+        card.className = 'modal v-card';
+        card.innerHTML = '<div class="modal-backdrop"></div><div class="modal-box" data-lenis-prevent><button class="modal-close" aria-label="Close">' + ICON.close + '</button><div class="v-in"></div></div>';
+        document.body.append(card);
+        const closeCard = () => { if (card.open) card.close(); closeModal(card); };
+        card.addEventListener('cancel', e => { e.preventDefault(); closeCard(); });
+        card.addEventListener('close', () => closeModal(card));
+        card.addEventListener('click', e => {
+            const pdf = e.target.closest('[data-pdf]');
+            if (e.target.closest('.modal-backdrop, .modal-close, [data-preview], [data-pdf]')) closeCard();
+            if (pdf) { e.preventDefault(); openPdf(pdf.dataset.pdf); }
+        });
+        function openCard(d) {
+            const box = $('.v-in', card), acts = d.acts ? d.acts.cloneNode(true) : document.createElement('div');
+            acts.className = 'doc-actions';
+            box.innerHTML = (d.big ? '<img src="' + esc(d.big) + '" alt="" width="960" height="540">' : '') + '<div class="v-text"><span class="tag">' + esc(d.tag || '') + '</span><h2>' + esc(d.full || d.title) + '</h2><p>' + esc(d.text || '') + '</p>' +
+                (d.chips.length ? '<ul class="chips">' + d.chips.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' : '') + '<div class="v-demo"></div></div>';
+            const demo = $('.v-demo', box);
+            if (d.demo) {
+                const go = $('a', d.demo).cloneNode(true), old = $('a.btn--solid', acts); if (old) old.remove();
+                go.target = '_blank'; go.rel = 'noopener'; go.classList.add('btn--sm'); acts.prepend(go);
+                if (!$('[data-preview]', acts)) go.insertAdjacentHTML('afterend', '<button type="button" class="btn btn--sm" data-preview="' + esc(d.url) + '/" data-title="' + esc(d.title) + '">Preview screen sizes</button>');
+                [...d.demo.children].forEach(n => demo.append(n.tagName === 'A' ? acts : n.cloneNode(true)));
+            } else demo.append(acts);
+            card.setAttribute('aria-label', d.full || d.title);
+            openModal(card); card.showModal(); $('.modal-box', card).scrollTop = 0;
+            $('.modal-close', card).focus({ preventScroll: true });
         }
+        function open(d) {
+            if (d.yt) return openVideo(d.yt, d.title, d.desc);
+            if (!d.pic) return openCard(d);
+            const all = stock[cur];
+            openLightbox(all.map(x => ({ src: x.pic, title: x.title, cat: x.cat, alt: x.alt })), all.indexOf(d));
+        }
+
+        function fill(animate) {
+            const all = stock[cur], size = cols * rows, pages = Math.ceil(all.length / size);
+            at = clamp(at, 0, pages - 1); shown = all.slice(at * size, at * size + size); typed = '';
+            glass.innerHTML = shown.map((d, i) => '<button type="button" class="v-slot" data-i="' + i + '" data-cursor="' + (d.yt ? 'Play' : 'View') + '" aria-label="' + code(i) + ', ' + esc(d.title) + '"><span class="v-item">' +
+                (d.img ? '<img src="' + esc(d.img) + '" alt="" decoding="async" draggable="false">' : '<i>' + esc(d.ext || '') + '</i>') + '</span><span class="v-coil"></span><span class="v-tag"><b>' + code(i) + '</b><span>' + esc(d.title) + '</span></span></button>').join('');
+            pager.classList.toggle('is-off', pages < 2); $('span', pager).textContent = pages < 2 ? all.length + (all.length === 1 ? ' item' : ' items') + ' on this shelf' : 'Shelf ' + (at + 1) + ' of ' + pages;
+            const [prev, next] = $$('button', pager); prev.disabled = !at; next.disabled = at >= pages - 1;
+            $$('button', groups).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
+            idle();
+            if (animate && !reduced) $$('.v-item', glass).forEach((e, i) => e.animate([{ transform: 'translateY(-18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: (i % cols) * 35 + Math.floor(i / cols) * 50, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }));
+        }
+        function pick(k, page, animate) { cur = k; at = page || 0; fill(animate); }
+        function remember() { try { history.replaceState(null, '', '#' + SHELVES.find(s => s[0] === cur)[2]); } catch (e) {} }
+
+        function vend(i) {
+            const d = shown[i], slot = glass.children[i];
+            if (busy) return;
+            typed = '';
+            if (!d) return say('?', 'That slot is empty', true);
+            say(code(i), d.title, true);
+            const item = slot && $('.v-item', slot).firstElementChild;
+            if (reduced || !item || !item.animate) return open(d);
+            busy = true;
+            const a = item.getBoundingClientRect(), b = tray.getBoundingClientRect(), fall = item.cloneNode(true);
+            fall.className = 'v-fall'; Object.assign(fall.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+            document.body.append(fall); slot.classList.add('is-out');
+            // stop at the tray, or just below the screen when the tray is further down
+            const dy = Math.min(b.top + b.height * 0.55, window.innerHeight + a.height) - a.top - a.height / 2;
+            const done = () => { fall.remove(); slot.classList.remove('is-out'); busy = false; open(d); };
+            const an = fall.animate([{ transform: 'none', easing: 'ease-out' }, { transform: 'scale(1.1)', offset: 0.28, easing: 'cubic-bezier(.5,0,1,.6)' }, { transform: 'translateY(' + dy + 'px) rotate(12deg) scale(.8)', offset: 0.78, easing: 'ease-out' }, { transform: 'translateY(' + (dy - 14) + 'px) rotate(6deg) scale(.8)', offset: 0.88, easing: 'ease-in' }, { transform: 'translateY(' + dy + 'px) rotate(8deg) scale(.8)' }], { duration: 850, fill: 'forwards' });
+            an.onfinish = done; an.oncancel = done;
+            tray.animate([{ transform: 'none' }, { transform: 'translateY(3px)' }, { transform: 'none' }], { duration: 160, delay: 660 });
+        }
+        function press(c) {
+            if (busy) return;
+            if (c === 'back') { typed = ''; return idle(); }
+            if (/[A-E]/.test(c)) { typed = c; return say(c + ' -', 'Now a number', true); }
+            if (!typed) return say('- ' + c, 'Letter first, then the number', true);
+            vend('ABCDE'.indexOf(typed) * cols + (+c - 1));
+        }
+        function build() {
+            const keep = at * (cols * rows || 0);
+            cols = small.matches ? 3 : 5; rows = small.matches ? 5 : 3; at = Math.floor(keep / (cols * rows));
+            keys.innerHTML = [...'ABCDE'.slice(0, rows)].concat([...'12345'.slice(0, cols)]).map(c => '<button type="button" data-c="' + c + '">' + c + '</button>').join('') + '<button type="button" data-c="back" aria-label="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6l-6 6 6 6"/></svg></button>';
+            fill();
+        }
+
+        groups.innerHTML = shelves.map(s => '<button type="button" data-k="' + s[0] + '">' + esc(s[1]) + '<span>' + stock[s[0]].length + '</span></button>').join('');
+        groups.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; pick(b.dataset.k, 0, true); status.textContent = b.firstChild.data + ', ' + stock[cur].length + ' items'; remember(); });
+        pager.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; pick(cur, at + +b.dataset.step, true); status.textContent = $('span', pager).textContent; if (b.disabled) $('button:not(:disabled)', pager).focus({ preventScroll: true }); });
+        keys.addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.c); });
+        glass.addEventListener('click', e => { const b = e.target.closest('.v-slot'); if (b) vend(+b.dataset.i); });
+        const peek = e => { const b = e.target.closest('.v-slot'); if (b && !busy && !typed) say(code(+b.dataset.i), shown[+b.dataset.i].title); };
+        glass.addEventListener('pointerover', peek); glass.addEventListener('focusin', peek);
+        glass.addEventListener('pointerleave', () => { if (!busy && !typed) idle(); });
+        // with the keyboard on the machine, a code can simply be typed
+        $('.v-body', root).addEventListener('keydown', e => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const b = $$('button', keys).find(x => x.dataset.c === e.key.toUpperCase()) || (e.key === 'Backspace' && keys.lastElementChild);
+            if (b) { e.preventDefault(); press(b.dataset.c); }
+        });
+        tray.addEventListener('click', () => {
+            if (busy) return;
+            const all = shelves.flatMap(s => stock[s[0]].map((d, i) => [s[0], i])), size = cols * rows, r = all[Math.floor(Math.random() * all.length)];
+            pick(r[0], Math.floor(r[1] / size)); vend(r[1] % size);
+        });
+
+        function fromHash(first) {
+            const h = (location.hash || '').slice(1).toLowerCase(), study = stock.web.find(d => d.id && d.id === h);
+            if (study) {
+                pick('web', Math.floor(stock.web.indexOf(study) / (cols * rows)));
+                // on a first visit the opening animation finishes before the case study opens
+                return Promise.resolve(first).then(() => { if (!card.open) openCard(study); });
+            }
+            const k = SHELF_HASH[h];
+            if (k && stock[k].length) { pick(k, 0, !first); if (!first) scrollToEl(root, 0); }
+        }
+        build();
+        small.addEventListener('change', build);
+        fromHash(arguments[0] || Promise.resolve());
+        window.addEventListener('hashchange', () => { closeCard(); fromHash(); });
     }
 
     /* =========================================================

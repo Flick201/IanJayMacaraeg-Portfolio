@@ -30,7 +30,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </script>
     <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/main.min.css?v=scroll-20261226">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=scroll2-20261226">
 <style>
 .trabaho-case{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);margin:clamp(1.4rem,4vw,3rem) 0;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);scroll-margin-top:calc(var(--nav-h) + 1rem)}
 .trabaho-case h3{font:700 clamp(1.5rem,4vw,2.4rem)/1.1 var(--font-display);margin:.45rem 0 .75rem}.trabaho-case p{max-width:60ch;color:var(--muted)}.trabaho-case .case-demo{align-self:center;padding-inline-start:clamp(.8rem,2vw,1.5rem);border-inline-start:1px solid var(--line)}.trabaho-case .case-demo h4{margin:0 0 .35rem}.trabaho-case .case-demo a{margin:.8rem 0 .35rem;min-height:44px}.trabaho-case .case-note{font-size:.85rem}
@@ -63,16 +63,26 @@ sessionStorage.setItem('seen','1');}catch(e){}
     <div class="mm-foot"><a href="mailto:macaraegianjay2003@gmail.com">macaraegianjay2003@gmail.com</a><span>Philippines</span></div>
 </div>
 <main id="main" tabindex="-1">
-<section class="page-hero">
-    <div class="hero-bg" aria-hidden="true"><div class="blob b1"></div></div>
-    <div class="container" style="position:relative">
-        <span class="label" data-hero>Selected work &middot; <span data-n="pieces">59</span> pieces</span>
-        <h1 class="display" style="margin-top:1.4rem">Projects &amp; <em>proof</em></h1>
-        <p class="lead" data-hero>Videos, photography, logos, graphics and documents &mdash; filter by discipline, click anything to open it full size.</p>
+<section class="page-hero vend" id="all">
+    <div class="container">
+        <div class="v-top"><h1 class="display">Projects &amp; <em>proof</em></h1><p class="lead" data-hero>Pick a shelf, press a code and see what drops.</p></div>
+        <div class="v-machine" data-hero>
+            <div class="v-body" role="group" aria-label="Project vending machine">
+                <div class="v-glass"></div>
+                <div class="v-disp" aria-hidden="true"><b></b><span></span></div>
+                <div class="v-page"><button type="button" data-step="-1" aria-label="Previous shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span></span><button type="button" data-step="1" aria-label="Next shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+                <div class="v-keys" role="group" aria-label="Keypad"></div>
+                <div class="v-groups" role="group" aria-label="Shelves"></div>
+                <button type="button" class="v-tray"><span>Surprise me</span></button>
+            </div>
+        </div>
+        <p class="sr-only" role="status"></p>
+        <p class="v-foot">The code for my sites is on GitHub: <a class="link-underline" href="https://github.com/Flick201/system-templates" target="_blank" rel="noopener">systems</a> and <a class="link-underline" href="https://github.com/Flick201/website-templates" target="_blank" rel="noopener">templates</a>.</p>
     </div>
 </section>
+<!-- The same projects as a plain page: the vending machine reads its stock from here, and visitors without JavaScript see this instead -->
+<div class="plist">
 <section class="container" style="padding-bottom:4rem">
-    <div class="filter-bar"><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All<sup></sup></button><button class="filter" data-filter="video" aria-pressed="false">Videos<sup></sup></button><button class="filter" data-filter="art" aria-pressed="false">2D Art<sup></sup></button><button class="filter" data-filter="photo" aria-pressed="false">Photography<sup></sup></button><button class="filter" data-filter="cert" aria-pressed="false">Certificates<sup></sup></button><button class="filter" data-filter="logo" aria-pressed="false">Logos<sup></sup></button><button class="filter" data-filter="graphic" aria-pressed="false">Graphics<sup></sup></button><button class="filter" data-filter="web" aria-pressed="false">Web &amp; Systems<sup></sup></button><button class="filter" data-filter="documents" aria-pressed="false">Slides &amp; Docs<sup></sup></button></div></div>
     <div class="pgrid">
 <div class="pitem" data-fp="Humorous Edit 1|~|AscendyX creative edit.|~|https://youtube.com/shorts/iI2Cw093OE4|~|portrait|~|assets/img/videos/iI2Cw093OE4.webp" data-type="video" data-cat="video" data-cat-label="Video" data-ratio="1.7778" data-yt="https://youtube.com/shorts/iI2Cw093OE4" data-title="Humorous Edit 1" data-desc="AscendyX creative edit."><button class="pcard" data-cursor="Play" aria-label="Play video: Humorous Edit 1"><img src="assets/img/videos/iI2Cw093OE4.webp" alt="Video thumbnail: Humorous Edit 1" loading="lazy" decoding="async" width="360" height="640" draggable="false"><span class="badge">Reel</span><span class="vplay"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></i></span><span class="cap"><span>Humorous Edit 1</span><small>AscendyX creative edit.</small></span></button></div>
 <div class="pitem" data-fp="art|~|Character 01|~|2D character design art 01|~|assets/img/character1-lg.webp|~|assets/img/character1-md.webp|~|assets/img/character1-sm.webp|~|657|~|900|~|0" data-type="image" data-cat="art" data-cat-label="2D Art" data-ratio="1.3699" data-lg="assets/img/character1-lg.webp" data-title="Character 01"><button class="pcard" data-cursor="View" aria-label="View image: Character 01"><img src="assets/img/character1-md.webp" srcset="assets/img/character1-sm.webp 480w, assets/img/character1-md.webp 900w" sizes="(max-width: 640px) 50vw, (max-width: 980px) 33vw, 25vw" alt="2D character design art 01" loading="lazy" decoding="async" width="657" height="900"><span class="badge">2D Art</span><span class="cap"><span>Character 01</span><small>2D Art</small></span></button></div>
@@ -142,7 +152,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
         <div class="section-head"><span class="label" data-reveal>Systems &amp; web development</span><h2 id="webp-title" class="display section-title" data-split>Built with <em>code</em></h2>
         <p class="lead" data-reveal>Management systems built with React and TypeScript, plus business websites in plain HTML, CSS and JavaScript. Preview each one on desktop, tablet and mobile, or open it live.</p></div>
         <div class="web-meta" data-reveal><span><b data-n="systems">2</b> management systems</span><span><b data-n="templates">10</b> business site templates</span><span><b>34</b> unit tests</span><span>Source on GitHub: <a class="link-underline" href="https://github.com/Flick201/system-templates" target="_blank" rel="noopener">systems</a> &middot; <a class="link-underline" href="https://github.com/Flick201/website-templates" target="_blank" rel="noopener">templates</a></span></div>
-        <article class="trabaho-case" id="trabahofinder-case-study" aria-labelledby="trabaho-case-title">
+        <article class="trabaho-case" id="trabahofinder-case-study" data-shot="assets/img/systems/trabahofinder" aria-labelledby="trabaho-case-title">
             <div>
                 <span class="label">Featured case study</span>
                 <h3 id="trabaho-case-title">TrabahoFinder: From page reloads to live job search</h3>
@@ -155,7 +165,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
                 <p class="case-note">Demo only. Jobs and employers are fictional. No real applications are sent.</p>
             </div>
         </article>
-        <article class="trabaho-case" id="learnpath-case-study" aria-labelledby="learnpath-case-title">
+        <article class="trabaho-case" id="learnpath-case-study" data-shot="assets/img/systems/learnpath" aria-labelledby="learnpath-case-title">
             <div>
                 <span class="label">Case study</span>
                 <h3 id="learnpath-case-title">LearnPath: Show students what they can do next</h3>
@@ -168,7 +178,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
                 <p class="case-note">Sample data only. This demo is not connected to a school or real student records.</p>
             </div>
         </article>
-        <article class="trabaho-case" id="client-inquiry-tracker" aria-labelledby="inquiry-tracker-title">
+        <article class="trabaho-case" id="client-inquiry-tracker" data-shot="assets/img/systems/client-inquiry-tracker" aria-labelledby="inquiry-tracker-title">
   <div>
     <span class="label">Interactive prototype</span>
     <h3 id="inquiry-tracker-title">Client Inquiry Tracker: From first message to follow-up</h3>
@@ -207,6 +217,7 @@ sessionStorage.setItem('seen','1');}catch(e){}
         </div>
     </div>
 </section>
+</div>
 </main>
 <footer class="footer">
     <div class="container">
@@ -237,6 +248,6 @@ sessionStorage.setItem('seen','1');}catch(e){}
 </footer>
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/vendor.min.js"></script>
-<script defer src="assets/js/main.min.js?v=scroll-20261226"></script>
+<script defer src="assets/js/main.min.js?v=scroll2-20261226" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
