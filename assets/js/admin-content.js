@@ -151,7 +151,7 @@
         },
         gallery: {
             id: 'gallery', table: 'gallery_items', title: 'Gallery', noun: 'picture', icon: 'image', order: 50, add: 'Add pictures', page: 'projects.html', fit: 'contain', scopeBy: 'category',
-            hint: '2D art, photography, graphics, logos and certificates shown on the Projects page. You can add many pictures at once.',
+            hint: '2D art, photography, graphics, logos and certificates shown on the Projects page and in the gallery walk on the home page. You can add many pictures at once.',
             name: function (r) { return r.title; },
             thumb: function (r) { return r.image_sm_url || r.image_md_url || r.image_url; },
             meta: function (r) { var m = [CAT_LABEL[r.category] || r.category]; if (!r.alt) m.push('no description'); return m; },
