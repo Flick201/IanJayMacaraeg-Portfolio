@@ -1586,7 +1586,7 @@
     /* =========================================================
        Page: CONTACT
        ========================================================= */
-    function initContact() {
+    function initContact(intro) {
         const form = $('#contactForm'); if (!form) return;
         if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: 'GK8QR_6OKXOpZha_A' });
         const submitBtn = $('#submitBtn'), submitText = $('.submit-text', submitBtn);
@@ -1600,7 +1600,7 @@
         let turnstileToken = '';
         if (TURNSTILE_SITE_KEY) {
             window.onTurnstileLoad = function () {
-                turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITE_KEY, size: 'flexible', theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; } });
+                turnstile.render('#turnstileBox', { sitekey: TURNSTILE_SITE_KEY, size: 'flexible', theme: 'light', callback: t => { turnstileToken = t; }, 'expired-callback': () => { turnstileToken = ''; } });
             };
             let tsLoaded = false;
             const loadTurnstile = () => {
@@ -1617,7 +1617,7 @@
         }
         const lastSentAt = () => { try { return Number(localStorage.getItem('contactLastSent')) || 0; } catch (e) { return 0; } };
         const markSent = () => { try { localStorage.setItem('contactLastSent', String(Date.now())); } catch (e) {} };
-        const setLoading = on => { submitBtn.disabled = on; submitText.textContent = on ? 'Sending…' : (kind === 'testimonial' ? 'Send testimonial' : 'Send message'); };
+        const setLoading = on => { submitBtn.disabled = on; submitText.textContent = on ? 'Sending…' : (kind === 'testimonial' ? 'Send testimonial' : 'Send order'); };
         const showMsg = (el, ms = 6000) => { el.classList.add('show'); setTimeout(() => el.classList.remove('show'), ms); };
 
         // message / testimonial switch (a testimonial is sent as a message whose subject starts with "Testimonial", so it reaches the same protected inbox)
@@ -1625,15 +1625,41 @@
         const msgLabel = $('#messageLabel'), kindNote = $('#kindNote');
         const setKind = k => {
             kind = k;
-            $$('.kind-btn', form).forEach(b => { const on = b.dataset.kind === k; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+            $$('.kind-btn', form).forEach(b => { const on = b.dataset.kind === k; b.setAttribute('aria-pressed', on); });
             $$('[data-for]', form).forEach(f => { f.hidden = f.dataset.for !== k; });
-            if (msgLabel) msgLabel.textContent = k === 'testimonial' ? 'Your testimonial: what was it like to work with me?' : 'Tell me about your project';
+            if (msgLabel) msgLabel.textContent = k === 'testimonial' ? 'What was it like to work with me?' : 'Tell me about your project';
             if (kindNote) kindNote.hidden = k !== 'testimonial';
-            submitText.textContent = k === 'testimonial' ? 'Send testimonial' : 'Send message';
-            okEl.lastChild.textContent = k === 'testimonial' ? 'Thank you! I will read it and add it to the site.' : 'Message sent! I\u2019ll be in touch soon.';
+            submitText.textContent = k === 'testimonial' ? 'Send testimonial' : 'Send order';
+            okEl.lastChild.textContent = k === 'testimonial' ? 'Thank you! I will read it and add it to the site.' : 'Order sent! I\u2019ll be in touch soon.';
         };
-        $$('.kind-btn', form).forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
-        if ((location.hash || '').toLowerCase() === '#testimonial') setKind('testimonial');
+        $$('.kind-btn', form).forEach(b => b.addEventListener('click', () => { setKind(b.dataset.kind); print(); }));
+        const fromHash = () => { if ((location.hash || '').toLowerCase() === '#testimonial') { setKind('testimonial'); print(); } };
+
+        // the order slip prints what is being typed
+        const slip = $('.slip'), rows = $('dl', slip), note = $('.slip-note', slip), total = $('.slip-total b:last-child', slip);
+        const picked = () => $$('[data-serv]:checked', form).map(x => x.dataset.serv);
+        let lines = '';
+        function print() {
+            const t = kind === 'testimonial', items = t ? ['Testimonial'] : picked(), v = n => form[n].value.trim();
+            const list = [['For', v('name') || '...'], ['Reply to', v('email') || '...']];
+            if (t && v('role')) list.push(['Role', v('role')]);
+            (items.length ? items : ['...']).forEach(x => list.push(['1x ' + x, '']));
+            rows.replaceChildren(...list.flatMap(r => r.map((x, i) => { const e = document.createElement(i ? 'dd' : 'dt'); e.textContent = x; return e; })));
+            note.textContent = v('message') || 'Notes: ...'; total.textContent = t ? 'Thank you!' : 'Let\u2019s talk';
+            const now = items.join();
+            if (now !== lines && !reduced && slip.animate) slip.animate([{ transform: 'translateY(-26px)' }, { transform: 'none' }], { duration: 380, easing: 'steps(7)' });
+            lines = now;
+        }
+        $('[data-day]', slip).textContent = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila' }).format(new Date());
+        form.addEventListener('input', print);
+        fromHash(); print(); window.addEventListener('hashchange', fromHash);
+        const feed = delay => slip.animate([{ transform: 'translateY(-101%)' }, { transform: 'none' }], { duration: 1500, delay: delay, easing: 'steps(26)', fill: 'backwards' });
+        // sent: the slip is torn off, then an empty one is printed
+        const tear = () => {
+            if (reduced || !slip.animate) return print();
+            const a = slip.animate([{ transform: 'none' }, { transform: 'translateY(22px) rotate(2deg)', offset: 0.3 }, { transform: 'translate(60px, 110%) rotate(9deg)', opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' });
+            a.onfinish = () => { print(); a.cancel(); feed(0); };
+        };
 
         // char counter
         const msg = $('#message'), cnt = $('.count', msg.parentElement);
@@ -1649,14 +1675,15 @@
             if (Date.now() - loadedAt < MIN_FILL_MS) { showMsg(earlyEl || errEl); return; }
             if (Date.now() - lastSentAt() < COOLDOWN_MS) { showMsg(waitEl); return; }
             if (TURNSTILE_SITE_KEY && !turnstileToken) { showMsg(errEl, 6000); return; }
+            form.subject.value = 'Order: ' + (picked().join(', ') || 'project inquiry');
             if (kind === 'testimonial') form.subject.value = 'Testimonial' + (form.role.value.trim() ? ' | ' + form.role.value.trim() : '');
             setLoading(true);
             const cfg = window.SITE_CONFIG || {};
             const resetCheck = () => { if (TURNSTILE_SITE_KEY && window.turnstile) { try { turnstile.reset(); } catch (e) {} turnstileToken = ''; } };
             const done = () => {
                 markSent(); resetCheck();
-                form.reset(); setKind('message'); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
-                setLoading(false); showMsg(okEl); sparkle(); toast('Message sent — talk soon!');
+                const thanks = kind; form.reset(); setKind(thanks); showMsg(okEl); if (cnt) cnt.textContent = '0 / ' + msg.maxLength;
+                setLoading(false); tear(); sparkle(); toast('Message sent — talk soon!');
             };
             const failed = err => { console.error('Contact form error:', err); resetCheck(); setLoading(false); showMsg(errEl, 8000); };
             // e-mail alert through EmailJS (also the fallback if the inbox is unreachable)
@@ -1689,11 +1716,7 @@
                 failed(err);
             });
         });
-        if (hasGSAP && !reduced) {
-            gsap.from('.field', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.9 });
-            gsap.from('.info-row', { x: -40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.7 });
-            gsap.from('.social', { scale: 0, duration: 0.7, ease: 'back.out(2)', stagger: 0.07, delay: 1 });
-        }
+        if (!reduced && slip.animate) intro.then(() => feed(500));
     }
 
     /* =========================================================
@@ -1928,7 +1951,7 @@
             }
         });
         if (page === 'projects') contentReady.then(() => initProjects(intro));
-        if (page === 'contact') initContact();
+        if (page === 'contact') initContact(intro);
         if (hasGSAP) setTimeout(() => ScrollTrigger.refresh(), 300);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
