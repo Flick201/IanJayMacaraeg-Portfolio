@@ -139,13 +139,13 @@
         },
         projects: {
             id: 'projects', table: 'web_projects', title: 'Web projects', noun: 'project', icon: 'web', order: 40, add: 'Add a project', page: 'projects.html#web', home: true,
-            hint: 'Websites and systems shown in Web & Systems. Projects marked with a star also appear on the home page.',
+            hint: 'Websites and systems shown in Web & Systems. All visible projects are on the home page flip card; the ones with a star come first.', first: true,
             name: function (r) { return r.name; },
             thumb: function (r) { return r.image_sm_url || r.image_url || ''; },
             meta: function (r) { var m = [r.kind === 'system' ? 'Management system' : 'Website / template']; if (r.niche) m.push(r.niche); return m; },
             searchText: function (r) { return r.name + ' ' + (r.niche || '') + ' ' + (r.blurb || '') + ' ' + (r.chips || []).join(' ') + ' ' + r.live_url; },
             images: function (r) { return [r.image_url, r.image_sm_url]; },
-            filters: [['all', 'All'], ['visible', 'Visible'], ['hidden', 'Hidden'], ['home', 'On home page'], ['system', 'Systems'], ['template', 'Templates'], ['nopic', 'No screenshot']],
+            filters: [['all', 'All'], ['visible', 'Visible'], ['hidden', 'Hidden'], ['home', 'Starred'], ['system', 'Systems'], ['template', 'Templates'], ['nopic', 'No screenshot']],
             match: function (r, f) { return f === 'system' ? r.kind === 'system' : f === 'template' ? r.kind !== 'system' : f === 'nopic' ? !r.image_url : true; },
             blank: { kind: 'template', featured: false, published: true }
         },
@@ -225,7 +225,7 @@
             f.source = text('f-source', r.source_url, 500, 'https://github.com/…'); nodes.push(field('Source code link (optional)', f.source));
             var pic = picker({ label: 'Screenshot', current: [r.image_url], sizes: [1280, 640], emptyText: 'Drop a screenshot here, click to choose, or paste with Ctrl V', note: 'A wide 16:9 screenshot of the top of the site works best. It is resized and compressed for you.' });
             nodes.push(pic.node);
-            f.featured = check('f-featured', 'Show on the home page', r.featured, 'Shown in the Web & Systems picks on the home page.'); f.published = check('f-published', 'Visible on the site', r.published);
+            f.featured = check('f-featured', 'Show first on the home page', r.featured, 'Puts it at the front of the flip card on the home page.'); f.published = check('f-published', 'Visible on the site', r.published);
             nodes.push(f.featured, f.published);
             return {
                 nodes: nodes, focus: f.name, pics: [{ p: pic, fields: ['image_url', 'image_sm_url'], folder: 'projects', sizes: [1280, 640] }],
@@ -428,7 +428,7 @@
             }
             var main = el('div', 'cx-main'); main.appendChild(el('strong', '', T.name(r)));
             var meta = el('div', 'cx-meta'); T.meta(r).forEach(function (m) { meta.appendChild(el('span', m === 'no description' ? 'cx-warn' : '', m)); });
-            if (r.featured) meta.appendChild(el('span', 'cx-badge', 'Home')); if (!r.published && !grid) meta.appendChild(el('span', 'cx-badge off', 'Hidden'));
+            if (r.featured) meta.appendChild(el('span', 'cx-badge', T.first ? 'First' : 'Home')); if (!r.published && !grid) meta.appendChild(el('span', 'cx-badge off', 'Hidden'));
             main.appendChild(meta);
             if (T.quote) main.appendChild(el('p', 'cx-quote', T.quote(r)));
             it.appendChild(main);
@@ -436,7 +436,7 @@
             var act = el('div', 'cx-actions');
             function ib(name, label, fn, cls) { var b = A.iconBtn(name, label, cls, function (e) { e.stopPropagation(); fn(); }); act.appendChild(b); return b; }
             if (reorder && !S.select) { ib('up', 'Move earlier', function () { move(r.id, -1); }); ib('down', 'Move later', function () { move(r.id, 1); }); }
-            if (T.home) { var st = ib('star', r.featured ? 'Remove from the home page' : 'Show on the home page', function () { patchRows([r], { featured: !r.featured }, r.featured ? 'Removed from the home page' : 'Added to the home page'); }, r.featured ? 'on' : ''); st.setAttribute('aria-pressed', r.featured ? 'true' : 'false'); }
+            if (T.home) { var st = ib('star', T.first ? (r.featured ? 'Remove the star' : 'Show first on the home page') : r.featured ? 'Remove from the home page' : 'Show on the home page', function () { patchRows([r], { featured: !r.featured }, T.first ? (r.featured ? 'Star removed' : 'Now shown first on the home page') : r.featured ? 'Removed from the home page' : 'Added to the home page'); }, r.featured ? 'on' : ''); st.setAttribute('aria-pressed', r.featured ? 'true' : 'false'); }
             var vis = ib(r.published ? 'eye' : 'eyeoff', r.published ? 'Visible: click to hide' : 'Hidden: click to show', function () { patchRows([r], { published: !r.published }, r.published ? 'Hidden from the site' : 'Now visible on the site'); }, r.published ? '' : 'off'); vis.setAttribute('aria-pressed', r.published ? 'true' : 'false');
             ib('edit', 'Edit', function () { openForm(r); });
             ib('copy', 'Duplicate', function () { duplicate(r); });
@@ -476,8 +476,8 @@
             var show = A.btn('Show', '', function () { patchRows(rows, { published: true }, n + ' now visible'); }, 'eye'); show.disabled = !n; bar.appendChild(show);
             var hide = A.btn('Hide', '', function () { patchRows(rows, { published: false }, n + ' hidden'); }, 'eyeoff'); hide.disabled = !n; bar.appendChild(hide);
             if (T.home) {
-                var on = A.btn('Add to home', '', function () { patchRows(rows, { featured: true }, n + ' added to the home page'); }, 'star'); on.disabled = !n; bar.appendChild(on);
-                var off = A.btn('Remove from home', '', function () { patchRows(rows, { featured: false }, n + ' removed from the home page'); }); off.disabled = !n; bar.appendChild(off);
+                var on = A.btn(T.first ? 'Add star' : 'Add to home', '', function () { patchRows(rows, { featured: true }, n + (T.first ? ' starred' : ' added to the home page')); }, 'star'); on.disabled = !n; bar.appendChild(on);
+                var off = A.btn(T.first ? 'Remove star' : 'Remove from home', '', function () { patchRows(rows, { featured: false }, n + (T.first ? ' no longer starred' : ' removed from the home page')); }); off.disabled = !n; bar.appendChild(off);
             }
             var del = A.btn('Delete', 'adm-danger-btn', function () { removeRows(rows); }, 'trash'); del.disabled = !n; bar.appendChild(del);
             bar.appendChild(A.btn('Done', 'btn--ghost', function () { S.select = false; S.picked = {}; render(); }));

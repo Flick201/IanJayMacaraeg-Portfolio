@@ -958,6 +958,100 @@
         if (!reduced) setInterval(() => { if (seen && !document.hidden && Date.now() - last > 9000 && !board.matches(':hover, :focus-within')) press(by['PSHAWVJYFEUGC'[turn++ % 13]]); }, 2200);
     }
 
+    /* ---------- web & systems: a ringed flip card, and the site it names comes apart with the scroll ---------- */
+    // folder of the site: word on the card, card colour, text colour, then where the menu, words, buttons and picture sit (left top width height, in %)
+    // the layers are assets/img/web/<folder>-0.webp (background) to -4.webp; a project that is not listed here shows its screenshot in one piece
+    const FLIP = {
+        'trabahofinder': ['job board', '#143c2d', '#f3efe2', ['0 0 100 9.25', '2.03 21.6 54.3 29.2', '2.03 51.55 54.3 10.94', '57.27 14.75 40.7 57.5']],
+        'learnpath': ['school', '#2338a8', '#fff', ['0 0 20.63 100', '22.2 11.12 76.2 32', '22.2 43.76 76.2 19.44', '22.2 64 50.45 36']],
+        'construction': ['building company', '#141413', '#ffb400', ['0 0 100 10.26', '2.03 14.62 49.83 48.64', '2.03 64.75 49.83 9.5', '52.67 14.14 45.3 60.59']],
+        'clinic': ['clinic', '#e9f8f4', '#14524e', ['0 0 100 10.75', '2.03 17.55 47.19 52.7', '2.03 71.76 47.19 9.5', '52.01 16.26 45.94 77.49']],
+        'restaurant': ['restaurant', '#260d0a', '#e2b877', ['0 0 100 10.26', '3.28 12.75 52.5 73.38', '3.28 88.13 52.5 8.5', '60.16 17.44 36.56 74.5']],
+        'salon-spa': ['salon', '#f5e6dd', '#40312a', ['0 0 100 11.74', '2.66 17.84 51.06 63.82', '2.66 83.17 51.06 8.5', '56.03 15.65 41.31 84.35']],
+        'real-estate': ['real estate agency', '#0e1f31', '#f0bf5e', ['0 0 100 10.26', '2.03 14.14 46.4 71.2', '2.03 87.84 95.94 12.16', '49.36 18.78 48.61 61.92']],
+        'gym': ['gym', '#f2f1ec', '#111', ['0 0 100 9.74', '2.66 15.25 44.68 70.16', '2.66 86.4 39.58 9.5', '55.78 23.76 41.56 70']],
+        'law-accounting': ['law firm', '#efe8d8', '#0f3329', ['0 0 100 7.89', '14.17 13.6 38.46 67.66', '14.17 82.42 38.46 6.32', '55.25 25.55 30.58 55.3']],
+        'auto-repair': ['repair shop', '#c30f12', '#fff', ['0 0 100 9.74', '1.72 15.25 49.63 70.8', '1.72 87.04 36.65 8.51', '53.17 35.07 45.11 47.66']],
+        'tutoring': ['tutoring center', '#fff8e3', '#1d3fa8', ['0 0 100 10.26', '2.03 15.52 49.11 45.62', '2.03 62.14 49.11 9.5', '53.33 12.54 44.64 73.73']],
+        'home-cleaning': ['cleaning service', '#1556d6', '#fff', ['0 0 100 10.53', '1.97 15.09 50.51 68.75', '2.03 84.83 50.45 9.74', '54.67 34.78 43.3 63.9']]
+    };
+    const FLIP_LABELS = ['A look of its own', 'A menu people can follow', 'Words that sell', 'One clear next step', 'Pictures that fit'];
+    const FLIP_LABELS_LEARN = ['A look of its own', 'A menu that stays put', 'A warm welcome', 'Progress at a glance', 'Lessons that unlock'];
+
+    function setupWebFlip() {
+        const sec = $('.webflip'); if (!sec) return;
+        const items = $$('.wf-item', sec), N = items.length; if (!N) return;
+        const run = $('.wf-run', sec), view = $('.wf-view', sec), btn = $('.wf-cards', sec), cur = $('.wf-cur', btn), nxt = $('.wf-next', btn), say = $('.wf-say', sec), an = $('.wf-an', sec);
+        const cards = items.map(li => {
+            const key = li.dataset.url.replace(/(index\.html)?[?#].*$/, '').replace(/\/+$/, '').split('/').pop(), known = /^(\.?\/)?(templates|systems)\//.test(li.dataset.url) && FLIP[key];
+            const word = known ? known[0] : (li.dataset.niche.split(/[,&]/)[0].trim().toLowerCase() || 'business');
+            const cut = word.length > 11 ? word.lastIndexOf(' ') : -1, lines = cut > 0 ? [word.slice(0, cut), word.slice(cut + 1)] : [word];
+            const scene = document.createElement('div'); scene.className = 'wf-scene';
+            const site = document.createElement('div'); site.className = 'wf-site'; scene.appendChild(site);
+            const layer = (cls, src, label, box) => {
+                const d = document.createElement('div'), im = document.createElement('img'); d.className = cls; im.alt = ''; im.dataset.src = src; d.appendChild(im);
+                if (label) { const b = document.createElement('b'); b.textContent = label; d.appendChild(b); }
+                if (box) box.split(' ').forEach((v, i) => { d.style[['left', 'top', 'width', 'height'][i]] = v + '%'; });
+                site.appendChild(d); return im;
+            };
+            const shot = $('img', li), alt = shot ? shot.alt : '';
+            if (known) {
+                const learn = key === 'learnpath', lab = learn ? FLIP_LABELS_LEARN : FLIP_LABELS;
+                if (learn) site.classList.add('learn'); // a dashboard: its parts sit in rows, so they lift in another order
+                layer('wf-base', 'assets/img/web/' + key + '-0.webp', lab[0]).alt = alt;
+                (learn ? [4, 3, 2, 1] : [3, 4, 2, 1]).forEach(n => layer('wf-part wf-p' + n, 'assets/img/web/' + key + '-' + n + '.webp', lab[n], known[3][n - 1]));
+            } else if (shot) { site.classList.add('whole'); layer('wf-base', shot.getAttribute('src'), '').alt = alt; }
+            view.appendChild(scene);
+            return { word, lines, bg: known ? known[1] : '#f4f1e4', fg: known ? known[2] : '#b8402c', size: Math.min(176 / Math.max(...lines.map(l => l.length)), lines.length > 1 ? 19 : 30), scene, site, li };
+        });
+        const face = (el, c) => {
+            const s = el.firstElementChild; s.textContent = c.lines[0];
+            if (c.lines[1]) s.append(document.createElement('br'), c.lines[1]);
+            el.style.setProperty('--bg', c.bg); el.style.setProperty('--fg', c.fg); el.style.setProperty('--fs', c.size.toFixed(1));
+        };
+        const name = c => { an.hidden = !/^[aeiou]/.test(c.word); btn.setAttribute('aria-label', 'Now showing: ' + c.word + '. Show the next business'); };
+        const load = i => Promise.all($$('img[data-src]', cards[(i + N) % N].scene).map(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); return im.decode ? im.decode().catch(() => {}) : 0; }));
+        let at = 0, k = 0, busy = false, then = null, seen = false, last = 0;
+        const draw = () => cards[at].site.style.setProperty('--k', k.toFixed(4));
+        const show = i => { const o = cards[at], c = cards[i]; o.scene.classList.remove('on'); o.li.classList.remove('on'); at = i; draw(); c.scene.classList.add('on'); c.li.classList.add('on'); name(c); };
+        const go = i => {
+            if (busy) { then = i; return; }
+            if (i === at) return;
+            busy = true;
+            // a slow connection must not hold the card back for long
+            Promise.race([load(i), new Promise(r => setTimeout(r, 1200))]).then(() => {
+                const old = cards[at], c = cards[i];
+                const done = () => { face(cur, c); cur.classList.remove('go'); btn.classList.remove('go'); busy = false; load(i + 1); if (then !== null) { const t = then; then = null; go(t); } };
+                if (reduced) { show(i); done(); return; }
+                face(nxt, c); cur.classList.add('go'); btn.classList.add('go');
+                const turn = k < 0.02; // flat: the page turns over with the card. Already apart: it only fades
+                setTimeout(() => {
+                    show(i);
+                    if (turn) { old.scene.classList.add('turn'); c.scene.classList.add('under'); setTimeout(() => { old.scene.classList.remove('turn'); c.scene.classList.remove('under'); }, 820); }
+                }, 90);
+                setTimeout(done, 960);
+            });
+        };
+        const step = d => { const i = ((then !== null ? then : at) + d + N) % N; go(i); return i; };
+        const user = d => { last = Date.now(); if (N < 2) return; const c = cards[step(d)]; say.textContent = c.word + ': ' + $('h3', c.li).textContent; };
+        face(cur, cards[0]); face(nxt, cards[1 % N]); show(0);
+        btn.addEventListener('click', () => user(1));
+        btn.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); user(d); } });
+        if (!('IntersectionObserver' in window)) { load(0); return; }
+        const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load(0); load(1); } }, { rootMargin: '2200px 0px' }); near.observe(sec);
+        if (reduced) return;
+        const cl = x => clamp(x, 0, 1), ease = x => x * x * (3 - 2 * x);
+        const scrolled = () => {
+            const r = run.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - innerHeight));
+            const v = ease(cl((p - 0.04) / 0.4)) * (1 - ease(cl((p - 0.78) / 0.2)));
+            if (v !== k) { k = v; draw(); }
+        };
+        addEventListener('scroll', scrolled, { passive: true }); addEventListener('resize', scrolled); scrolled();
+        new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { rootMargin: '-45% 0px' }).observe(run);
+        /* flips by itself until the visitor takes over, and again when they stop */
+        setInterval(() => { if (N > 1 && seen && k < 0.02 && !busy && !document.hidden && Date.now() - last > 6000 && !$('.wf-tent:hover, .wf-list:hover, .wf-grid :focus-visible', sec) && !$('[aria-modal="true"].open')) step(1); }, 3400);
+    }
+
     /* ---------- full stack page: one big key shows the tool being read ---------- */
     function setupStack() {
         const root = $('.stackp'); if (!root) return;
@@ -1106,6 +1200,7 @@
 
         setupDevices();
         setupKeyboard();
+        setupWebFlip();
 
         /* video rail */
         setupRails();
@@ -1116,7 +1211,7 @@
         /* CTA scrub */
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
     }
-    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupRails(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupRails(); }
 
     /* video rails (drag to scroll, arrows, progress, modal) */
     function setupRails() {
@@ -1444,6 +1539,19 @@
             (/^(?:\.\/)?systems\/(?:trabahofinder|learnpath)\/?$/i.test(live) ? '<a class="btn btn--sm btn--solid" href="' + esc(live) + '" target="_blank" rel="noopener" aria-label="Try the demo: ' + name + '">Try the demo</a><button class="btn btn--sm" data-preview="' + esc(live) + '" data-title="' + name + '" aria-label="Preview ' + name + ' at different screen sizes">Preview screen sizes</button>' : (ext ? '' : '<button class="btn btn--sm" data-preview="' + esc(live) + '" data-title="' + name + '">Preview</button>') + '<a class="btn btn--sm" href="' + esc(live) + '" target="_blank" rel="noopener">Open live</a>') +
             (src ? '<a class="link-underline src" href="' + esc(src) + '" target="_blank" rel="noopener">Source</a>' : '') + '</div></div></article>';
     }
+    /* one site for the flip card on the home page: the visitor reads the card, the rest is built in setupWebFlip */
+    function flipItemHTML(p) {
+        const live = safeUrl(p.live_url), name = esc(p.name === 'TRABAHOFINDER' ? 'TrabahoFinder' : p.name);
+        const img = p.image_url ? safeUrl(p.image_url) : '', sm = p.image_sm_url ? safeUrl(p.image_sm_url) : '';
+        return '<li class="wf-item" data-fp="' + fpWeb(p) + '" data-url="' + esc(live) + '" data-niche="' + esc(p.niche) + '">' +
+            (img ? '<img src="' + esc(img) + '"' + (sm ? ' srcset="' + esc(sm) + ' 640w, ' + esc(img) + ' 960w" sizes="(max-width: 860px) 100vw, 60vw"' : '') + ' alt="Home page of ' + name + '" width="960" height="540" loading="lazy" decoding="async">' : '') +
+            '<h3>' + name + '</h3><p>' + esc(p.blurb) + '</p><div class="acts"><a class="btn btn--solid" href="' + esc(live) + '" target="_blank" rel="noopener" aria-label="Open the site: ' + name + '">Open the site</a>' +
+            (isExternal(live) ? '' : '<button type="button" class="btn" data-preview="' + esc(live) + '" data-title="' + name + '" aria-label="Preview ' + name + ' at different screen sizes">Preview screen sizes</button>') +
+            (/trabahofinder\/?$/.test(live) ? '<a class="link-underline" href="projects.html#trabahofinder-case-study">Read the case study</a>' : '') + '</div></li>';
+    }
+    // every visible project gets a card; the starred ones come first
+    const flipOrder = web => web.filter(p => p.featured).concat(web.filter(p => !p.featured));
+
     function vcardHTML(v, n, land) {
         return '<article class="' + (land ? 'vcard land' : 'vcard') + '" data-fp="' + fpVideo(v) + '" data-yt="' + esc(v.youtube_url) + '" data-title="' + esc(v.title) + '" data-desc="' + esc(v.descr) + '" tabindex="0" role="button" aria-label="Play video: ' + esc(v.title) + '" data-cursor="Play">' +
             '<div class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="' + (land ? 640 : 360) + '" height="' + (land ? 360 : 640) + '" draggable="false">' + PLAY + '</div>' +
@@ -1482,10 +1590,11 @@
             const sec = tgrid.closest('section'); if (sec) sec.hidden = !testi.length;
         }
         // ----- web projects
-        const homeWeb = $('.web-grid--home');
+        const homeWeb = $('.wf-list');
         if (homeWeb) {
-            const want = featured(web);
-            if (sig($$('.wcard', homeWeb)) !== wantSig(want, fpWeb)) homeWeb.innerHTML = want.map(wcardHTML).join('');
+            const want = flipOrder(web);
+            if (sig($$('.wf-item', homeWeb)) !== wantSig(want, fpWeb)) homeWeb.innerHTML = want.map(flipItemHTML).join('');
+            homeWeb.closest('section').hidden = !want.length;
         }
         const sysGrid = $('.web-grid--systems'), tplGrid = $('.web-grid--templates');
         const systems = web.filter(p => p.kind === 'system'), templates = web.filter(p => p.kind !== 'system');
