@@ -912,6 +912,75 @@
         ScrollTrigger.create({ trigger: trail, start: () => `top-=${gap} 60%`, end: 'bottom 60%', invalidateOnRefresh: true, onUpdate: redraw, onRefresh: redraw });
     }
 
+    /* ---------- skills: a 3D laptop and phone that turn with the scroll and show each skill at work ---------- */
+    function setupDevices() {
+        const sec = $('.devices'); if (!sec) return;
+        const names = $$('.skill', sec), laps = $$('.lap .scr', sec), phs = $$('.ph .scr', sec), N = names.length;
+        const rig = $('.rig', sec), lap = $('.lap', sec), lid = $('.lid', sec), ph = $('.ph', sec), shade = $('.fp', sec);
+        /* one pose per skill. scene: tilt, turn. laptop: x, z, turn. phone: x, y, z, turn */
+        const wide = [
+            [-13, -15, -5, -4, 11, 22, -1, 24, -2],
+            [-9, 13, -5, -10, 6, 22, -1, 24, -18],
+            [-14, 13, 7, -4, -10, -18, -1, 25, 2],
+            [-9, -13, 6, -10, -6, -20, -1, 24, 18],
+            [-12, -17, -5, -4, 10, 23, -1, 24, 2],
+            [-16, 12, 7, -4, -9, -18, -1, 25, 3]];
+        const tall = wide.map(p => { const q = p.slice(); q[1] *= 0.8; q[2] *= 0.5; q[5] *= 0.7; q[7] = 26; return q; });
+        let top = 0, len = 1, u = 16, set = wide, cur = 0, live = false, now = null, mx = 0, my = 0, tx = 0, ty = 0;
+        const smooth = t => t * t * (3 - 2 * t);
+        const show = n => {
+            cur = n;
+            [names, laps, phs].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === n)));
+            names.forEach((e, i) => $('button', e).setAttribute('aria-current', i === n));
+        };
+        /* each pose holds for a while, then turns into the next; the screens swap mid-turn */
+        const target = () => {
+            const y = window.scrollY - top, p = clamp(y / len, 0, 1) * N, i = Math.min(N - 1, Math.floor(p)), f = p - i, a = set[i];
+            if (i !== cur) show(i);
+            let pose = a;
+            if (!reduced && f < 0.28 && i > 0) { const k = 0.5 + smooth(f / 0.28) * 0.5; pose = a.map((v, n) => lerp(set[i - 1][n], v, k)); }
+            else if (!reduced && f > 0.72 && i < N - 1) { const k = smooth((f - 0.72) / 0.28) * 0.5; pose = a.map((v, n) => lerp(v, set[i + 1][n], k)); }
+            return pose.concat(reduced ? 1 : smooth(clamp((y + innerHeight * 0.62) / (innerHeight * 0.72), 0, 1)));   // the lid opens on the way in
+        };
+        const draw = snap => {
+            const t = target();
+            let moved = !now || snap;
+            if (moved) now = t;
+            else {
+                now = now.map((v, i) => { const d = t[i] - v; if (Math.abs(d) > 0.004) moved = true; return v + d * 0.13; });
+                if (Math.abs(mx - tx) + Math.abs(my - ty) > 0.002) moved = true;
+            }
+            if (!moved) return;
+            tx += (mx - tx) * 0.07; ty += (my - ty) * 0.07;
+            const [tilt, turn, lx, lz, lr, px, py, pz, pr, o] = now, e = n => n * u + 'px';
+            rig.style.transform = `rotateX(${tilt - ty * 4 - (1 - o) * 14}deg) rotateY(${turn + tx * 7 - (1 - o) * 35}deg) translateZ(${e(-20)})`;
+            lap.style.transform = `translate3d(${e(lx)}, 0, ${e(lz)}) rotateY(${lr}deg)`;
+            lid.style.transform = `rotateX(${lerp(-89, 14, o)}deg)`;
+            ph.style.transform = `translate3d(${e(px)}, ${e(py + 1.6 + (1 - o) * 12)}, ${e(pz)}) rotateY(${pr + (1 - o) * 200}deg) rotateX(4deg)`;
+            ph.style.opacity = Math.min(1, o * 2.5);
+            shade.style.transform = `translate3d(${e(px)}, ${e(1.7)}, ${e(pz - 7)}) rotateX(90deg)`; shade.style.opacity = o * 0.8;
+        };
+        const size = () => {
+            const r = sec.getBoundingClientRect(); top = r.top + window.scrollY; len = r.height - innerHeight;
+            u = parseFloat(getComputedStyle(rig).fontSize); set = innerWidth <= 900 && innerHeight > innerWidth ? tall : wide; draw(true);
+        };
+        const go = i => { const y = top + len * (i + 0.5) / N; if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else window.scrollTo({ top: y, behavior: reduced ? 'instant' : 'smooth' }); };
+        names.forEach((n, i) => {
+            $('button', n).addEventListener('click', () => go(i));
+            n.addEventListener('focusin', e => { if (i !== cur && e.target.matches(':focus-visible')) go(i); });
+        });
+        size(); window.addEventListener('resize', size); window.addEventListener('load', size);
+        if (hasGSAP) ScrollTrigger.addEventListener('refresh', size);
+        if (reduced) { window.addEventListener('scroll', () => draw(true), { passive: true }); return; }
+        if (fine) window.addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+        const loop = () => { if (!live) return; draw(); requestAnimationFrame(loop); };
+        new IntersectionObserver(es => {
+            const v = es[es.length - 1].isIntersecting; sec.classList.toggle('live', v);
+            if (v && !live) { live = true; now = null; loop(); }
+            live = v;
+        }).observe(sec);
+    }
+
     function initHome(introDone) {
         const hero = $('.hero');
         if (!hero) return;
@@ -957,21 +1026,7 @@
 
         setupGuide();
 
-        /* services: pinned horizontal scroll (desktop only) */
-        const mm = gsap.matchMedia();
-        mm.add('(min-width: 900px)', () => {
-            const sec = $('.hscroll'), track = $('.hscroll-track'), prog = $('.hscroll-progress i'), cnt = $('.hscroll-count b');
-            if (!sec || !track) return;
-            const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 40);
-            const cards = $$('.svc', track);
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-                    onUpdate: self => { if (cnt) cnt.textContent = String(Math.min(cards.length, Math.floor(self.progress * cards.length) + 1)).padStart(2, '0'); }
-                }
-            }).to(track, { x: () => -dist(), ease: 'none' }, 0).to(prog, { scaleX: 1, ease: 'none' }, 0);
-            return () => { gsap.set(track, { clearProps: 'transform' }); };
-        });
+        setupDevices();
 
         /* video rail */
         setupRails();
@@ -983,7 +1038,7 @@
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
         /* tools marquee rows are handled by setupMarquees */
     }
-    function initHomeStatic() { setupGuide(); setupRails(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupRails(); }
 
     /* video rails (drag to scroll, arrows, progress, modal) */
     function setupRails() {
@@ -1474,8 +1529,8 @@
             Promise.all([intro, fontsReady]).then(() => { showNav(); innerHeroIntro(); });
         }
         Promise.all([fontsReady, contentReady]).then(() => {
-            /* set up from the top of the page: one-time triggers that fire while the pinned
-               section is still being created break ScrollTrigger (refresh or link mid-page) */
+            /* set up from the top of the page: one-time triggers that fire while others
+               are still being created can break ScrollTrigger (refresh or link mid-page) */
             const y = hasGSAP && page === 'home' ? window.scrollY : 0;
             const jump = to => { window.scrollTo({ top: to, behavior: 'instant' }); if (lenis) lenis.scrollTo(to, { immediate: true, force: true }); };
             if (y) jump(0);
