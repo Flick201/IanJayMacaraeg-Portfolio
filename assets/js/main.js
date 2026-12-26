@@ -1202,8 +1202,7 @@
         setupKeyboard();
         setupWebFlip();
 
-        /* video rail */
-        setupRails();
+        setupShelf();
         /* visual work images */
         $$('.work-item img').forEach(img => {
             gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -1211,38 +1210,66 @@
         /* CTA scrub */
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
     }
-    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupRails(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupShelf(); }
 
-    /* video rails (drag to scroll, arrows, progress, modal) */
-    function setupRails() {
-        $$('.rail-wrap').forEach(wrap => {
-            const rail = $('.rail', wrap), bar = $('.rail-bar i', wrap);
-            if (!rail) return;
-            const upd = () => {
-                const max = rail.scrollWidth - rail.clientWidth;
-                const p = max > 0 ? rail.scrollLeft / max : 1;
-                const vis = rail.clientWidth / rail.scrollWidth;
-                if (bar) bar.style.transform = 'scaleX(' + clamp(vis + p * (1 - vis), 0.05, 1) + ')';
+    /* ---------- videos: a rental shelf. Pull a case out to see its cover, press it again to watch ---------- */
+    function setupShelf() {
+        const unit = $('.vunit'); if (!unit) return;
+        const now = $('.vnow'), wait = {};
+        const tell = c => { $('h3', now).textContent = c.dataset.title; $('p', now).textContent = c.dataset.desc; };
+        const shelves = $$('.vshelf', unit).map(shelf => {
+            const cases = $$('.vcase', shelf); if (!cases.length) return null;
+            let on = null;
+            const pull = (c, quiet) => {
+                if (c === on) return;
+                const old = on; on = c;
+                if (old) {
+                    // the cover stays drawn while the case slides back
+                    old.classList.remove('on'); old.classList.add('was'); clearTimeout(wait[old.href]); wait[old.href] = setTimeout(() => old.classList.remove('was'), 600);
+                    old.setAttribute('aria-expanded', 'false'); old.setAttribute('aria-label', old.dataset.title);
+                }
+                c.classList.remove('was'); c.classList.add('on'); c.setAttribute('aria-expanded', 'true'); c.setAttribute('aria-label', 'Play video: ' + c.dataset.title);
+                cases.forEach(x => { x.tabIndex = x === c ? 0 : -1; });
+                if (!quiet) tell(c);
+                const centre = behavior => {
+                    if (shelf.scrollWidth <= shelf.clientWidth + 4) return;
+                    const li = c.parentNode; // offsets ignore the slide-in, which would throw the middle off
+                    shelf.scrollTo({ left: li.offsetLeft - cases[0].parentNode.offsetLeft - (shelf.clientWidth - li.offsetWidth) / 2, behavior });
+                };
+                if (quiet || reduced) setTimeout(() => { if (on === c) centre('instant'); }, quiet ? 700 : 0); else setTimeout(() => { if (on === c) centre('smooth'); }, 420);
             };
-            rail.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
-            const step = () => (rail.querySelector('.vcard') || { offsetWidth: 300 }).offsetWidth + 16;
-            $('.rail-prev', wrap) && $('.rail-prev', wrap).addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: reduced ? 'auto' : 'smooth' }));
-            $('.rail-next', wrap) && $('.rail-next', wrap).addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: reduced ? 'auto' : 'smooth' }));
-            // drag
-            let down = false, sx = 0, sl = 0, moved = 0;
-            rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('is-dragging'); });
-            window.addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - sx; moved = Math.max(moved, Math.abs(d)); rail.scrollLeft = sl - d; });
-            window.addEventListener('pointerup', () => { if (!down) return; down = false; rail.classList.remove('is-dragging'); });
-            rail.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
-            // entrance
-            if (hasGSAP && !reduced) {
-                gsap.from($$('.vcard', rail), { x: 80, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: rail, start: 'top 88%', once: true } });
-            }
-        });
-        $$('.vcard[data-yt]').forEach(c => {
-            c.addEventListener('click', () => openVideo(c.dataset.yt, c.dataset.title, c.dataset.desc));
-            c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
-        });
+            cases.forEach((c, i) => {
+                c.setAttribute('role', 'button'); c.setAttribute('aria-expanded', 'false'); c.setAttribute('aria-label', c.dataset.title);
+                c.parentNode.style.setProperty('--i', i);
+                c.addEventListener('click', e => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                    e.preventDefault();
+                    if (c === on) { tell(c); openVideo(c.dataset.yt, c.dataset.title, c.dataset.desc); } else pull(c);
+                });
+                // fetch the cover as soon as someone reaches for the case
+                const reach = () => { new Image().src = $('img', c).getAttribute('src'); if (c === on) tell(c); };
+                c.addEventListener('pointerenter', reach); c.addEventListener('focus', reach);
+                c.addEventListener('keydown', e => {
+                    if (e.key === ' ') { e.preventDefault(); c.click(); return; }
+                    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: cases.length - 1 }[e.key];
+                    if (to === undefined) return;
+                    e.preventDefault();
+                    const n = cases[clamp(to, 0, cases.length - 1)]; pull(n); n.focus({ preventScroll: true });
+                });
+            });
+            const first = cases[Math.min(+shelf.dataset.open || 0, cases.length - 1)]; pull(first, true);
+            return first;
+        }).filter(Boolean);
+        if (!shelves.length) return;
+        tell(shelves[0]);
+        if (reduced || !('IntersectionObserver' in window)) return;
+        // the cases slide onto the shelf the first time it is seen
+        unit.classList.add('wait');
+        const io = new IntersectionObserver(es => {
+            if (!es.some(e => e.isIntersecting)) return;
+            io.disconnect(); unit.classList.add('fill'); unit.classList.remove('wait'); setTimeout(() => unit.classList.remove('fill'), 1700);
+        }, { threshold: 0.15 });
+        io.observe(unit);
     }
 
     /* =========================================================
@@ -1549,13 +1576,18 @@
             (isExternal(live) ? '' : '<button type="button" class="btn" data-preview="' + esc(live) + '" data-title="' + name + '" aria-label="Preview ' + name + ' at different screen sizes">Preview screen sizes</button>') +
             (/trabahofinder\/?$/.test(live) ? '<a class="link-underline" href="projects.html#trabahofinder-case-study">Read the case study</a>' : '') + '</div></li>';
     }
-    // every visible project gets a card; the starred ones come first
-    const flipOrder = web => web.filter(p => p.featured).concat(web.filter(p => !p.featured));
+    // the home page shows every visible project and video; the starred ones come first
+    const starredFirst = list => list.filter(x => x.featured).concat(list.filter(x => !x.featured));
 
-    function vcardHTML(v, n, land) {
-        return '<article class="' + (land ? 'vcard land' : 'vcard') + '" data-fp="' + fpVideo(v) + '" data-yt="' + esc(v.youtube_url) + '" data-title="' + esc(v.title) + '" data-desc="' + esc(v.descr) + '" tabindex="0" role="button" aria-label="Play video: ' + esc(v.title) + '" data-cursor="Play">' +
-            '<div class="vthumb"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="' + (land ? 640 : 360) + '" height="' + (land ? 360 : 640) + '" draggable="false">' + PLAY + '</div>' +
-            '<div class="vmeta"><span class="n">' + String(n).padStart(2, '0') + '</span><div><h3>' + esc(v.title) + '</h3><p>' + esc(v.descr) + '</p></div></div></article>';
+    // spine colours, taken from each video's own picture; a video that is not listed gets one from SPINES
+    const SPINE = { 'iI2Cw093OE4': '#ae8553', '1Q_fj8CnpZw': '#ce8b4c', '8LI4XZ0AXtY': '#909a22', '_1fWlj9ZymU': '#005bf3', 'sTDp1-DF2nQ': '#8f7367', 'lhv-zWRpmmY': '#0d59b8', 'qCsE0OqDk0U': '#0b5384', 'XEVRh09wMpQ': '#d7515a', 'g9zzzXpjQX4': '#10d5e0', 'FU_GdECTLIU': '#a15b29', 'KmHN6Gqsgkw': '#c97a02', 'ZDreJcNNh48': '#9a6d51', '3rjeGPTErao': '#0b59bb', 'DgZCjjp_IBU': '#d48837', 'CjQAw2PhC3k': '#5ba3d7', 'toqr1jGCnqs': '#dfc530', 'Yr50gu3uHcs': '#9c0b21', 'xE4MkE71ZUw': '#f22d50', 'bCPhMop-6bA': '#080e13', 'm5452AWc6X8': '#68f077', 'KcfUndFRi3k': '#ae5124', 'TYHNMMP-cOY': '#95d273', 'YCj8XvM5XYo': '#849eb1', 'BPtYmHKKycM': '#000000', '52fpb0e0mWU': '#fafbf6', 'MfHUdA7rWKk': '#0533ae' };
+    const SPINES = ['#b9462f', '#2f6f8f', '#c98a1b', '#4d7a43', '#7a4b8c', '#1f5b43', '#a83d5c', '#3b4ea3'];
+    function caseHTML(v) {
+        const land = v.orient === 'landscape', id = ytId(v.youtube_url), name = esc(v.title);
+        const c = SPINE[id] || SPINES[[...(id || v.title)].reduce((n, x) => (n * 31 + x.charCodeAt(0)) % 997, 7) % SPINES.length];
+        const l = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
+        return '<li><a class="vcase" href="' + esc(safeUrl(v.youtube_url)) + '" target="_blank" rel="noopener" data-fp="' + fpVideo(v) + '" data-yt="' + esc(v.youtube_url) + '" data-title="' + name + '" data-desc="' + esc(v.descr) + '" style="--c:' + c + ';--t:' + (l > 0.18 ? '#14110f' : '#fff') + '">' +
+            '<span class="vbox"><span class="vspine"><b>' + name + '</b></span><span class="vcover"><img src="' + esc(thumbOf(v)) + '" alt="" loading="lazy" decoding="async" width="' + (land ? 640 : 360) + '" height="' + (land ? 360 : 640) + '">' + PLAY + '</span></span></a></li>';
     }
     function pitemHTML(v) {
         const land = v.orient === 'landscape';
@@ -1582,7 +1614,6 @@
     const setN = (key, n) => $$('[data-n="' + key + '"]').forEach(e => { e.textContent = n; if (e.dataset.count !== undefined) e.dataset.count = n; });
 
     function applyContent(vids, web, gallery, testi) {
-        const featured = list => list.filter(x => x.featured);
         // ----- testimonials (home page)
         const tgrid = $('[data-testimonials]');
         if (tgrid && testi) {
@@ -1592,7 +1623,7 @@
         // ----- web projects
         const homeWeb = $('.wf-list');
         if (homeWeb) {
-            const want = flipOrder(web);
+            const want = starredFirst(web);
             if (sig($$('.wf-item', homeWeb)) !== wantSig(want, fpWeb)) homeWeb.innerHTML = want.map(flipItemHTML).join('');
             homeWeb.closest('section').hidden = !want.length;
         }
@@ -1607,13 +1638,13 @@
             }
         }
         setN('web', web.length); setN('systems', systems.length); setN('templates', templates.length);
-        // ----- videos: home rails
-        $$('.rail[data-rail]').forEach(rail => {
-            const land = rail.dataset.rail === 'landscape';
-            const want = featured(vids).filter(v => (v.orient === 'landscape') === land);
-            if (sig($$('.vcard', rail)) !== wantSig(want, fpVideo)) rail.innerHTML = want.map((v, i) => vcardHTML(v, i + 1, land)).join('');
-            const wrap = rail.closest('.rail-wrap');
-            if (wrap) { wrap.hidden = !want.length; const lab = wrap.previousElementSibling; if (lab && lab.classList.contains('rail-sub')) lab.hidden = !want.length; }
+        // ----- videos: the home page shelves
+        $$('.vshelf').forEach(shelf => {
+            const land = shelf.dataset.shelf === 'landscape';
+            const want = starredFirst(vids.filter(v => (v.orient === 'landscape') === land));
+            if (sig($$('.vcase', shelf)) !== wantSig(want, fpVideo)) shelf.innerHTML = want.map(caseHTML).join('');
+            shelf.hidden = shelf.nextElementSibling.hidden = !want.length;
+            shelf.closest('section').hidden = !vids.length;
         });
         // ----- videos: projects gallery (mixed with the pictures, round-robin like the built-in order)
         const grid = $('.pgrid');
