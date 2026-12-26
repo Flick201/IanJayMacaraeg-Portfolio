@@ -1204,13 +1204,78 @@
 
         setupShelf();
         /* visual work images */
-        $$('.work-item img').forEach(img => {
-            gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-        });
+        setupGallery();
         /* CTA scrub */
         gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
     }
-    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupShelf(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupShelf(); setupGallery(); }
+
+    /* ---------- visual work: a hallway you walk by scrolling, with the pictures on both walls ----------
+       Without scripts or with reduced motion the same pictures hang on one flat wall. */
+    function setupGallery() {
+        const sec = $('.gwalk'); if (!sec) return;
+        const frames = $$('.gw-wall li', sec), pics = frames.map(li => $('.gw-pic', li)), N = frames.length; if (!N) return;
+        const list = pics.map(a => ({ src: a.getAttribute('href'), title: a.dataset.title, cat: a.dataset.catLabel, alt: $('img', a).alt }));
+        pics.forEach((a, i) => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openLightbox(list, i); }));
+        if (reduced) return;
+        const cam = $('.gw-cam', sec), end = $('.gw-end', sec), nav = $('.gw-rooms', sec), shell = $$('.gw-shell > i', sec);
+        const TILE = 480; // the walls, floor and ceiling repeat every 480px, so short pieces can loop for ever
+        let gap, last, top = 0, len = 1, z = 0, goal = 0, raf = 0, room = -1;
+        const depth = [];
+        sec.classList.add('walk');
+        sec.style.setProperty('--walk', clamp(60 + N * 12, 170, 480) + 'svh');
+        const rooms = [];
+        list.forEach((it, i) => { if (!rooms.length || rooms[rooms.length - 1].name !== it.cat) rooms.push({ name: it.cat, at: i }); });
+        const to = (y, now) => { if (lenis) lenis.scrollTo(y, now ? { immediate: true, force: true } : { duration: 1.6 }); else window.scrollTo({ top: y, behavior: now ? 'instant' : 'smooth' }); };
+        const spot = (i, d) => top + len * clamp((d - depth[i]) / (last - 380), 0, 1); // where to stand so picture i is d away
+        rooms.forEach(r => {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = r.name;
+            b.addEventListener('click', () => { measure(); to(spot(r.at, -260)); }); nav.appendChild(b); r.b = b;
+        });
+        $('.gw-skip', sec).addEventListener('click', () => { measure(); to(top + len + window.innerHeight); });
+        const measure = () => { const r = sec.getBoundingClientRect(); top = r.top + window.scrollY; len = Math.max(1, r.height - window.innerHeight); };
+        const draw = () => {
+            cam.style.transform = 'translateZ(' + z.toFixed(1) + 'px)';
+            const loop = 'translateZ(' + (z % TILE).toFixed(1) + 'px)';
+            shell.forEach(p => { p.style.transform = p.dataset.at + loop; });
+            for (let i = 0; i < N; i++) {
+                const d = depth[i] + z, li = frames[i];
+                // behind the visitor: unseen, but still there for the keyboard
+                const o = d > 560 ? 0 : clamp((d + 3300) / 600, 0, 1);
+                if (li._o !== o) { li._o = o; li.style.opacity = o; li.classList.toggle('off', o < 0.3); }
+                if (d > -1300 && d < 560 && !li._hd) { li._hd = true; $('img', li).sizes = '900px'; } // sharper file as it comes close
+            }
+            sec.classList.toggle('going', z > 250);
+            let n = 0; rooms.forEach((r, i) => { if (depth[r.at] + z > -300) n = i; });
+            if (n !== room) {
+                room = n; rooms.forEach((r, i) => { if (i === n) r.b.setAttribute('aria-current', 'true'); else r.b.removeAttribute('aria-current'); });
+                const b = rooms[n].b; nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+            }
+        };
+        // Lenis already smooths the wheel; without it (touch) the camera eases by itself
+        const tick = () => { raf = 0; z += (goal - z) * (lenis ? 0.5 : 0.28); if (Math.abs(goal - z) < 0.4) z = goal; draw(); if (z !== goal) raf = requestAnimationFrame(tick); };
+        const move = () => {
+            const y = window.scrollY; if (y < top - window.innerHeight * 1.2 && goal === 0 || y > top + len + window.innerHeight * 1.2 && goal === last - 380) return;
+            goal = clamp((y - top) / len, 0, 1) * (last - 380); if (!raf) raf = requestAnimationFrame(tick);
+        };
+        const size = () => {
+            const small = window.innerWidth < 760, W = Math.min(window.innerWidth * 0.52, 620); gap = small ? 330 : 400; last = Math.ceil(N / 2) * gap + 500;
+            sec.style.setProperty('--W', W + 'px');
+            frames.forEach((li, i) => {
+                const left = i % 2 === 0, w = li.offsetWidth * 0.625;
+                depth[i] = -Math.floor(i / 2) * gap - (left ? 0 : gap / 2) - 150;
+                li.style.transform = 'translate(-50%,-50%) translate3d(' + (left ? -1 : 1) * (W - w * 0.27) + 'px,-10px,' + depth[i] + 'px) rotateY(' + (left ? 58 : -58) + 'deg) scale(0.625)';
+            });
+            end.style.transform = 'translateZ(' + -last + 'px)';
+            [['translateX(-' + W + 'px)', ' rotateY(90deg)'], ['translateX(' + W + 'px)', ' rotateY(90deg)'], ['', ' rotateX(-90deg)'], ['', ' rotateX(-90deg)']].forEach((t, i) => { shell[i].dataset.at = t[0] + ' '; shell[i].firstChild.style.transform = 'translateZ(700px)' + t[1] + ' scale(2)'; });
+            measure(); move(); draw();
+        };
+        size();
+        window.addEventListener('scroll', () => { measure(); move(); }, { passive: true });
+        window.addEventListener('resize', size);
+        pics.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { measure(); to(spot(i, 50), true); } }));
+        end.addEventListener('focus', () => { if (end.matches(':focus-visible')) { measure(); to(top + len, true); } });
+    }
 
     /* ---------- videos: a rental shelf. Pull a case out to see its cover, press it again to watch ---------- */
     function setupShelf() {
@@ -1603,6 +1668,13 @@
             '<button class="pcard" data-cursor="View" aria-label="View image: ' + title + '"><img src="' + esc(md) + '" srcset="' + esc(sm) + ' 480w, ' + esc(md) + ' 900w" sizes="' + (wide ? '(max-width: 640px) 100vw, (max-width: 980px) 66vw, 50vw' : '(max-width: 640px) 50vw, (max-width: 980px) 33vw, 25vw') + '" alt="' + esc(g.alt || g.title) + '" loading="lazy" decoding="async" width="' + (g.width | 0) + '" height="' + (g.height | 0) + '">' +
             '<span class="badge">' + label + '</span><span class="cap"><span>' + title + '</span><small>' + label + '</small></span></button></div>';
     }
+    // the home page gallery: one room per kind, in this order
+    const GALLERY_ROOMS = ['photo', 'art', 'logo', 'graphic', 'cert'];
+    function frameHTML(g) {
+        const lg = safeUrl(g.image_url), md = safeUrl(g.image_md_url) || lg, sm = safeUrl(g.image_sm_url) || md, r = g.width && g.height ? clamp(g.width / g.height, 0.4, 2.4) : 1;
+        return '<li style="--r:' + r.toFixed(4) + '"><a class="gw-pic" href="' + esc(lg) + '" data-cursor="View" data-fp="' + fpGallery(g) + '" data-title="' + esc(g.title) + '" data-cat-label="' + (GALLERY_LABEL[g.category] || 'Gallery') + '" aria-label="View ' + esc(g.title) + '">' +
+            '<img src="' + esc(sm) + '" srcset="' + esc(sm) + ' 480w, ' + esc(md) + ' 900w" sizes="300px" alt="' + esc(g.alt || g.title) + '" loading="lazy" decoding="async" width="' + (g.width | 0) + '" height="' + (g.height | 0) + '"></a></li>';
+    }
     function tcardHTML(t) {
         return '<figure class="tcard" data-fp="' + fpTesti(t) + '" data-reveal><blockquote>' + esc(t.quote) + '</blockquote><figcaption><b>' + esc(t.name) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>';
     }
@@ -1646,6 +1718,13 @@
             shelf.hidden = shelf.nextElementSibling.hidden = !want.length;
             shelf.closest('section').hidden = !vids.length;
         });
+        // ----- pictures: the home page hallway
+        const wall = $('.gw-wall');
+        if (wall && gallery) {
+            const want = GALLERY_ROOMS.flatMap(k => gallery.filter(g => g.category === k));
+            if (sig($$('.gw-pic', wall)) !== wantSig(want, fpGallery)) wall.innerHTML = want.map(frameHTML).join('');
+            wall.closest('section').hidden = !want.length;
+        }
         // ----- videos: projects gallery (mixed with the pictures, round-robin like the built-in order)
         const grid = $('.pgrid');
         if (grid) {
