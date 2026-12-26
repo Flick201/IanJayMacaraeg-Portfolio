@@ -278,7 +278,7 @@
             const lab = e.target.closest('[data-cursor]');
             if (lab) { label.textContent = lab.dataset.cursor; ring.classList.add('has-label'); ring.classList.remove('is-link'); return; }
             ring.classList.remove('has-label');
-            ring.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea, .acc-head'));
+            ring.classList.toggle('is-link', !!e.target.closest('a, button, input, textarea'));
         });
     }
 
@@ -1569,38 +1569,28 @@
     /* =========================================================
        Page: ABOUT
        ========================================================= */
-    function initAbout() {
-        // accordion
-        const items = $$('.acc-item');
-        items.forEach((it, idx) => {
-            const head = $('.acc-head', it), body = $('.acc-body', it);
-            const open = (on, animate = true) => {
-                it.classList.toggle('open', on); head.setAttribute('aria-expanded', on);
-                if (!hasGSAP || reduced || !animate) { body.style.height = on ? 'auto' : '0'; return; }
-                gsap.to(body, { height: on ? 'auto' : 0, duration: 0.7, ease: 'power3.inOut', onComplete: () => { if (hasGSAP) ScrollTrigger.refresh(); } });
-            };
-            head.addEventListener('click', () => {
-                const will = !it.classList.contains('open');
-                items.forEach(o => { if (o !== it && o.classList.contains('open')) { o.classList.remove('open'); $('.acc-head', o).setAttribute('aria-expanded', false); hasGSAP && !reduced ? gsap.to($('.acc-body', o), { height: 0, duration: 0.6, ease: 'power3.inOut' }) : ($('.acc-body', o).style.height = '0'); } });
-                open(will);
-            });
-            if (idx === 0) open(true, false);
+    function initAbout(intro) {
+        const root = $('.comic'); if (!root) return;
+        const [hi, why] = $$('.pup', root).map(p => reduced || !hasGSAP ? null : setupPuppet(p));
+        // what drives my work: one answer at a time, he says each one
+        const vals = $$('.p-why li', root), next = $('.p-why button', root); let at = 0;
+        next.addEventListener('click', () => {
+            vals[at].classList.remove('on'); at = (at + 1) % vals.length; vals[at].classList.add('on');
+            if (why) { why.talk(1.3); vals[at].animate([{ transform: 'scale(.86)' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.3,1.8,.5,1)' }); }
         });
-        if (!hasGSAP || reduced) return;
-        // journey line + items
-        const jl = $('.journey-line');
-        if (jl) gsap.to(jl, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top 70%', end: 'bottom 60%', scrub: true } });
-        // about paragraph scrub
-        $$('.about-copy p').forEach(p => {
-            if (typeof SplitText === 'undefined') return;
-            const s = SplitText.create(p, { type: 'words', wordsClass: 'w' });
-            gsap.fromTo(s.words, { opacity: 0.2 }, { opacity: 1, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: p, start: 'top 85%', end: 'bottom 55%', scrub: true } });
+        if (reduced || !hasGSAP) return;
+        // each panel is drawn in the first time it is reached
+        intro.then(() => {
+            const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+                io.unobserve(e.target);
+                setTimeout(() => {
+                    e.target.classList.add('in');
+                    if (hi && e.target.matches('.p-hi')) setTimeout(() => { hi.wave(); hi.talk(3); }, 500);
+                    if (why && e.target.matches('.p-why')) setTimeout(() => why.talk(1.5), 500);
+                }, i * 160);
+            }), { threshold: 0.15 });
+            $$('.pn', root).forEach(p => io.observe(p));
         });
-        // values
-        ScrollTrigger.batch('.value', { start: 'top 92%', once: true, onEnter: b => gsap.from(b, { y: 60, opacity: 0, rotate: 2, duration: 1, ease: 'power3.out', stagger: 0.1, clearProps: 'all' }) });
-        // portrait stamp
-        const stamp = $('.about-photo .stamp');
-        if (stamp) gsap.from(stamp, { scale: 0, rotate: -40, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: stamp, start: 'top 92%', once: true } });
     }
 
     /* =========================================================
@@ -1940,7 +1930,7 @@
             if (y) jump(0);
             if (hasGSAP) { setupReveals(); setupMarquees(); }
             if (page === 'home') initHome(intro);
-            if (page === 'about') initAbout();
+            if (page === 'about') initAbout(intro);
             if (page === 'stack') setupStack();
             if (hasGSAP) ScrollTrigger.refresh();
             if (y) {
