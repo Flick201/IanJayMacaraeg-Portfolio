@@ -97,9 +97,14 @@
         } else {
             window.addEventListener('scroll', () => { state.scrollY = window.scrollY; onScrollUI(); }, { passive: true });
         }
+        /* the browser stretches the bar by itself where it can: setting its scale from here made it work out the layers of the whole page again on every frame */
+        const auto = bar && typeof ScrollTimeline !== 'undefined';
+        if (auto) bar.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { timeline: new ScrollTimeline({ source: html, axis: 'block' }), fill: 'both' });
         function onScrollUI() {
-            const max = document.documentElement.scrollHeight - innerHeight;
-            if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? clamp(state.scrollY / max, 0, 1) : 0) + ')';
+            if (bar && !auto) {
+                const max = html.scrollHeight - innerHeight;
+                bar.style.transform = 'scaleX(' + (max > 0 ? clamp(state.scrollY / max, 0, 1) : 0) + ')';
+            }
             updateNavVisibility();
         }
         onScrollUI();
@@ -141,8 +146,7 @@
         const y = state.scrollY;
         const hide = y > 220 && y > lastY + 4 && !menuOpen;
         const show = y < lastY - 4 || y < 120;
-        if (hide) navEl.classList.add('is-hidden');
-        else if (show) navEl.classList.remove('is-hidden');
+        if ((hide || show) && navEl.classList.contains('is-hidden') !== hide) navEl.classList.toggle('is-hidden', hide);
         lastY = y;
     }
     let menuOpen = false;
@@ -668,6 +672,12 @@
     /* =========================================================
        Footer: clock, year
        ========================================================= */
+    /* small endless animations stop while they are off screen: each one costs a style pass on every frame */
+    function setupResting() {
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '60px' });
+        $$('.pulse-dot, .toolset .nm').forEach(e => io.observe(e));
+    }
     function setupFooter() {
         const y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
         const clocks = $$('[data-clock]');
@@ -1789,6 +1799,7 @@
         setupTheme();
         setupNav();
         setupFooter();
+        setupResting();
         setupPalette();
         setupEasterEgg();
         setupScroll();
