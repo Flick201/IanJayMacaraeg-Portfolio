@@ -386,6 +386,7 @@ html.pre .preloader { display: flex; }
 }
 .bay.on .arch-label { border-color: var(--accent); }
 .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); animation: pulse 2s infinite; }
+.pulse-dot.rest, .toolset .nm.rest::after { animation-play-state: paused; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
 
 .hero-title { position: relative; z-index: 2; margin-top: -0.62em; text-align: center; white-space: nowrap; font-size: min(11.2vw, 10.1rem); line-height: 1; letter-spacing: -0.045em; pointer-events: none; }
@@ -730,6 +731,8 @@ html:not(.js) .guide .walker, html.reduced .guide .walker, html.no-gsap .guide .
 .devices .scr { visibility: hidden; transition: clip-path .01s .7s, visibility 0s .7s; }
 .devices .scr.on { visibility: visible; transition: clip-path .7s var(--ease-io); }
 .devices:not(.live) .scr * { animation-play-state: paused; }
+/* stronger than the ".devices .on ..." rules above, which would start them again */
+html.js:not(.reduced) .devices:not(.live) .scr *, html.js:not(.reduced) .devices:not(.live) .scr *::before { animation-play-state: paused; }
 .devices .skill button:focus-visible { outline-offset: 2px; }
 [data-theme=light] .devices .floor { background: radial-gradient( closest-side, rgba(60, 40, 20, .34), transparent); }
 @media (max-width: 900px) and (orientation: portrait) {
@@ -1378,6 +1381,10 @@ html.js.reduced .wf-stick { position: static; height: auto; min-height: 100svh; 
 .wcard--system .wbody h3 { font-size: 1.55rem; }
 .stack { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: -0.2rem; }
 @media (max-width: 760px) { .web-grid--systems { grid-template-columns: 1fr; } }
+
+/* the three pinned stages hold most of the page's 3D layers. The browser may leave them out while they are far from the screen;
+   their height is fixed and they already clip their content, so nothing moves or looks different */
+html.js:not(.reduced) :is(.devices-stick, .wf-stick, .walk .gw-stick) { content-visibility: auto; }
 
 /* grain overlay is decoration only: skip it on touch and small screens */
 @media (hover: none), (pointer: coarse), (max-width: 760px) { .grain { display: none; } }
