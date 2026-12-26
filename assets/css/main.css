@@ -1010,11 +1010,40 @@ html:not(.js) .vshelf .vspine b { writing-mode: horizontal-tb; rotate: none; }
 @media (max-height: 520px) { .walk .gw-head { padding-top: 1.2rem; } .walk .gw-head h2 { font-size: 1.6rem; } }
 @media (max-width: 760px) { .walk .gw-foot { flex-direction: column-reverse; align-items: stretch; gap: 0.5rem; } .gw-skip { align-self: flex-end; } }
 
-/* ---------- CTA + footer ---------- */
-.cta { position: relative; overflow: hidden; text-align: center; padding-block: clamp(6rem, 14vw, 13rem); }
-.cta-title { font-size: clamp(2.8rem, 10vw, 9.5rem); }
-.cta-sub { margin: 1.6rem auto 2.4rem; color: var(--muted); max-width: 46ch; }
-.cta .blob.b1 { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60vw; height: 40vw; }
+/* ---------- Closing + footer ---------- */
+.msky { --top: #563b74; --low: #b8514f; --far: #9a4f63; --near: #3c2745; --dark: 0.45; --sx: 90%; --sy: 60%; --mx: -20%; --my: 60%; --ground: clamp(4.4rem, 6vw, 5.5rem); position: relative; overflow: hidden; overflow: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; color: #fff8ea; background: linear-gradient(var(--top), var(--low) 78%); }
+.msky.is-light { color: #101a24; }
+.ms-text { position: relative; z-index: 3; padding-top: clamp(6.5rem, 15svh, 9rem); }
+.ms-text h2 { max-width: 9.5em; font: 800 clamp(2.4rem, 5.4vw, 5.6rem)/1 var(--font-display); letter-spacing: -0.045em; }
+.ms-text h2 span { display: block; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ms-say { max-width: min(44ch, 46vw); min-height: 3.2em; margin-top: 1rem; font-size: 1.1rem; font-weight: 500; }
+.ms-acts { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.8rem 0 1.3rem; }
+.ms-acts .btn:not(.btn--solid) { color: inherit; border-color: currentColor; }
+.ms-acts .btn--solid { background: #ee6f5a; color: #1a0d09; border: 1px solid rgba(26, 13, 9, 0.35); }
+.ms-time { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 1rem; font-weight: 600; min-height: 74px; }
+.ms-time label { grid-column: 1 / -1; }
+.ms-time input { width: min(20rem, 50vw); height: 44px; margin: 0; accent-color: #ee6f5a; cursor: grab; touch-action: pan-y; }
+.ms-now { min-height: 44px; white-space: nowrap; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.ms-now[hidden] { display: none; }
+.msky :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.ms-sky, .ms-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ms-stars { fill: #fff; opacity: var(--dark); height: 75%; }
+.ms-sun, .ms-moon { --d: clamp(70px, 9vw, 130px); position: absolute; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; }
+.ms-sun { left: var(--sx); top: var(--sy); background: #ffd98a; box-shadow: 0 0 60px 20px rgba(255, 200, 107, 0.5); }
+.ms-moon { left: var(--mx); top: var(--my); background: radial-gradient(circle at 35% 40%, #d9d4c4 9%, transparent 10%), radial-gradient(circle at 62% 62%, #d9d4c4 13%, transparent 14%), #f6f1e0; box-shadow: 0 0 50px 10px rgba(255, 255, 255, 0.3); }
+.no-sun .ms-sun, .no-moon .ms-moon { visibility: hidden; }
+.ms-far, .ms-near { position: absolute; left: 0; bottom: var(--ground); width: 100%; height: clamp(150px, 34svh, 340px); }
+.ms-far { fill: var(--far); }
+.ms-near { fill: var(--near); }
+.ms-near .lit { fill: #ffd27a; opacity: var(--dark); }
+.ms-near .l2 { opacity: calc(var(--dark) * 0.35); }
+.ms-street { position: relative; z-index: 2; flex: none; height: var(--ground); margin-top: clamp(150px, 26svh, 280px); background: #2a2623; border-top: 8px solid #6d625a; }
+.ms-street::after { content: ""; position: absolute; left: 0; right: 0; top: 56%; height: 5px; background: repeating-linear-gradient(90deg, #f2b66a 0 50px, transparent 50px 100px); opacity: 0.7; }
+.ms-me { position: absolute; z-index: 1; left: 0; bottom: 34%; width: clamp(100px, 11vw, 150px); will-change: transform; pointer-events: none; }
+html:not(.js) .ms-time { display: none; }
+html:not(.js) .ms-me { left: 62%; }
+@media (max-width: 859px) { .ms-text { padding-top: 10rem; } .ms-say { max-width: 44ch; } .ms-sun, .ms-moon { --d: 70px; } }
+
 .footer { border-top: 1px solid var(--line); padding-block: 3.2rem 2rem; background: var(--bg-2); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
 .footer h4 { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 1rem; }

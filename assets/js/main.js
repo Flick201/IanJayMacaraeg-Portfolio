@@ -1215,10 +1215,67 @@
         setupShelf();
         /* visual work images */
         setupGallery();
-        /* CTA scrub */
-        gsap.fromTo('.cta-title', { scale: 0.88 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'center center', scrub: true } });
+        setupSky();
     }
-    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupShelf(); setupGallery(); }
+    function initHomeStatic() { setupGuide(); setupDevices(); setupKeyboard(); setupWebFlip(); setupShelf(); setupGallery(); setupSky(); }
+
+    /* ---------- closing: Manila at whatever time it is there right now ---------- */
+    // minute of the day, sky top, sky bottom, far buildings, near buildings, how dark it is (stars, lit windows)
+    const SKY = [[0, '#0b1030', '#252a56', '#1c2147', '#10142f', 1], [270, '#141a40', '#4b3a63', '#2a2a52', '#151936', 1], [345, '#4b5a94', '#f2a06f', '#8d6480', '#3c3452', 0.35], [420, '#7fb9e0', '#fbdcae', '#a9b9c9', '#5b6f86', 0],
+        [720, '#4aa5e0', '#c5e8f7', '#a5c9dc', '#557f98', 0], [990, '#5b9fd0', '#fbd9a0', '#c0b3ab', '#665f70', 0], [1070, '#6a4a86', '#ee6f5a', '#9a4f63', '#3c2745', 0.45], [1140, '#1d1c4a', '#6e3d63', '#392c57', '#1a1636', 1], [1440, '#0b1030', '#252a56', '#1c2147', '#10142f', 1]];
+    function setupSky() {
+        const sec = $('.msky'); if (!sec) return;
+        const range = $('#ms-range', sec), back = $('.ms-now', sec), title = $('h2', sec), say = $('.ms-say', sec), street = $('.ms-street', sec), me = $('.ms-me', sec);
+        const rgb = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16)), blend = (a, b, t) => a.map((v, i) => Math.round(lerp(v, b[i], t)));
+        const lum = c => c.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const vars = (k, v) => sec.style.setProperty(k, v);
+        let hand = false;
+        const paint = m => {
+            let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] <= m) i++;
+            const a = SKY[i], b = SKY[i + 1], t = (m - a[0]) / (b[0] - a[0]), c = [1, 2, 3, 4].map(n => blend(rgb(a[n]), rgb(b[n]), t));
+            // dark or light words, whichever reads better; around sunrise and sunset the sky itself deepens until they do
+            const reads = (sky, light) => Math.min(...[0.12, 0.45, 0.75].map(q => lum(blend(sky[0], sky[1], q))).map(l => light ? (l + 0.05) / 0.059 : 0.99 / (l + 0.05)));
+            const light = reads(c, true) > reads(c, false) * 1.35, toward = light ? [255, 255, 255] : [34, 16, 58], sky = [c[0], c[1]];
+            for (let k = 0.04; k < 0.6 && reads(sky, light) < 5.3; k += 0.04) { sky[0] = blend(c[0], toward, k); sky[1] = blend(c[1], toward, k); }
+            ['--top', '--low', '--far', '--near'].forEach((k, n) => vars(k, 'rgb(' + (sky[n] || c[n]) + ')'));
+            vars('--dark', lerp(a[5], b[5], t).toFixed(3));
+            sec.classList.toggle('is-light', light);
+            const small = window.innerWidth < 860, day = (m - 330) / 760, night = ((m + 360) % 1440) / 720;
+            // on wide screens they cross beside the words, on small ones above them
+            const arc = q => small ? [-12 + q * 124 + '%', 104 - Math.sin(clamp(q, 0, 1) * Math.PI) * 52 + 'px'] : [60 + q * 32 + '%', 78 - Math.sin(clamp(q, -0.15, 1.15) * Math.PI) * 54 + '%'];
+            [['--sx', arc(day)[0]], ['--sy', arc(day)[1]], ['--mx', arc(night)[0]], ['--my', arc(night)[1]]].forEach(v => vars(v[0], v[1]));
+            sec.classList.toggle('no-sun', day < -0.12 || day > 1.12); sec.classList.toggle('no-moon', night < -0.12 || night > 1.12);
+            const h = Math.floor(m / 60), clock = (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+            title.innerHTML = '<span>It\u2019s ' + clock + '</span> <span>in Manila</span>'; range.setAttribute('aria-valuetext', clock);
+            const line = h < 6 ? 'I\u2019m probably asleep. Leave me a note and I\u2019ll read it when I wake up.' : h < 12 ? 'Good morning! I\u2019m probably at my desk. Tell me what you\u2019d like to make.' : h < 18 ? 'I\u2019m probably building something right now. It could be yours next.' : 'The city\u2019s winding down, but my inbox is open. What are we making?';
+            if (say.textContent !== line) say.textContent = line;
+        };
+        const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+        const live = () => { if (hand) return; const p = fmt.format(new Date()).split(':'), m = +p[0] * 60 + +p[1]; range.value = m; paint(m); };
+        live(); setInterval(live, 10000);
+        range.addEventListener('input', () => { hand = true; back.hidden = false; paint(+range.value); });
+        back.addEventListener('click', () => { hand = false; back.hidden = true; live(); range.focus({ preventScroll: true }); });
+        window.addEventListener('resize', () => paint(+range.value));
+        // he walks along the street to wherever the visitor points, and waves when he gets there
+        const wide = () => sec.clientWidth;
+        let x = wide() * 0.3, to = wide() * 0.62, face = 1, ph = 0, moving = false, seen = false, idle = 0;
+        const place = () => { me.style.transform = 'translate3d(' + (x - me.offsetWidth / 2).toFixed(1) + 'px,0,0)'; me.firstElementChild.style.scale = face + ' 1'; };
+        if (reduced || !hasGSAP) { x = to; place(); window.addEventListener('resize', () => { x = wide() * 0.62; place(); }); return; }
+        const doll = setupPuppet($('.pup', me)); place();
+        new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; idle = 0; }).observe(street);
+        const aim = e => { to = clamp(e.clientX - sec.getBoundingClientRect().left, 50, wide() - 50); idle = 0; };
+        sec.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e); }); sec.addEventListener('click', aim);
+        gsap.ticker.add((t, dt) => {
+            if (!seen) return;
+            to = Math.min(to, wide() - 50);
+            const d = to - x;
+            if (Math.abs(d) > (moving ? 4 : 30)) {
+                const v = Math.sign(d) * Math.min(Math.abs(d) * 0.06 + 0.4, 3.4) * Math.min(dt, 50) / 16.7;
+                x += v; face = d > 0 ? 1 : -1; ph += Math.abs(v) * 0.035; moving = true; doll.step(ph); place();
+            } else if (moving) { moving = false; idle = 0; doll.wave(); }
+            else if ((idle += dt) > 6500) { idle = 0; to = wide() * (0.15 + Math.random() * 0.7); } // left alone, he takes a stroll
+        });
+    }
 
     /* ---------- visual work: a hallway you walk by scrolling, with the pictures on both walls ----------
        Without scripts or with reduced motion the same pictures hang on one flat wall. */
