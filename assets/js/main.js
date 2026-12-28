@@ -676,7 +676,7 @@
     function setupResting() {
         if (!('IntersectionObserver' in window)) return;
         const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '60px' });
-        $$('.pulse-dot, .toolset .nm').forEach(e => io.observe(e));
+        $$('.pulse-dot, .toolset .nm, .pup, .bay, .vshelf').forEach(e => io.observe(e));
     }
     function setupFooter() {
         const y = $('[data-year]'); if (y) y.textContent = new Date().getFullYear();
@@ -1285,10 +1285,15 @@
         const list = pics.map(a => ({ src: a.getAttribute('href'), title: a.dataset.title, cat: a.dataset.catLabel, alt: $('img', a).alt }));
         pics.forEach((a, i) => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); openLightbox(list, i); }));
         if (reduced) return;
-        const cam = $('.gw-cam', sec), end = $('.gw-end', sec), nav = $('.gw-rooms', sec), shell = $$('.gw-shell > i', sec);
+        const cam = $('.gw-cam', sec), end = $('.gw-end', sec), nav = $('.gw-rooms', sec), shell = $$('.gw-shell > i', sec), stick = $('.gw-stick', sec);
+        const touch = matchMedia('(hover: none)').matches; let small = false, wide = 0;
+        if (touch) { const h = $('.gw-hint', sec); h.textContent = h.textContent.replace('Click', 'Tap'); }
+        // pictures out of sight are not drawn at all, so phones do not run out of graphics memory. Tab brings them back for the keyboard
+        window.addEventListener('keydown', e => { if (e.key === 'Tab') sec.classList.add('keys'); });
         const TILE = 480; // the walls, floor and ceiling repeat every 480px, so short pieces can loop for ever
         let gap, last, top = 0, len = 1, z = 0, goal = 0, raf = 0, room = -1;
-        const depth = [];
+        const depth = [], spotX = [];
+        const hang = (i, by) => { const side = i % 2 ? 1 : -1; return 'translate(-50%,-50%) translate3d(' + (side * (spotX[i] + by)).toFixed(1) + 'px,-10px,' + depth[i] + 'px) rotateY(' + side * (small ? -38 : -58) + 'deg) scale(' + (small ? 0.8 : 0.625) + ')'; };
         sec.classList.add('walk');
         sec.style.setProperty('--walk', clamp(60 + N * 12, 170, 480) + 'svh');
         const rooms = [];
@@ -1300,7 +1305,7 @@
             b.addEventListener('click', () => { measure(); to(spot(r.at, -260)); }); nav.appendChild(b); r.b = b;
         });
         $('.gw-skip', sec).addEventListener('click', () => { measure(); to(top + len + window.innerHeight); });
-        const measure = () => { const r = sec.getBoundingClientRect(); top = r.top + window.scrollY; len = Math.max(1, r.height - window.innerHeight); };
+        const measure = () => { const r = sec.getBoundingClientRect(); top = r.top + window.scrollY; len = Math.max(1, r.height - stick.offsetHeight); };
         const draw = () => {
             cam.style.transform = 'translateZ(' + z.toFixed(1) + 'px)';
             const loop = 'translateZ(' + (z % TILE).toFixed(1) + 'px)';
@@ -1308,8 +1313,10 @@
             for (let i = 0; i < N; i++) {
                 const d = depth[i] + z, li = frames[i];
                 // behind the visitor: unseen, but still there for the keyboard
-                const o = d > 560 ? 0 : clamp((d + 3300) / 600, 0, 1);
-                if (li._o !== o) { li._o = o; li.style.opacity = o; li.classList.toggle('off', o < 0.3); }
+                const o = small ? (d > 330 ? 0 : clamp((d + 1700) / 400, 0, 1)) : d > 560 ? 0 : clamp((d + 3300) / 600, 0, 1);
+                // on phones a picture moves aside as you pass it, or it would fill the whole screen
+                if (small) { const by = d > 330 ? 0 : Math.max(0, d + 90) * 0.62; if (li._by !== by) { li._by = by; li.style.transform = hang(i, by); } }
+                if (li._o !== o) { li._o = o; li.style.opacity = o; li.classList.toggle('off', o < 0.3); li.classList.toggle('gone', !o); }
                 if (d > -1300 && d < 560 && !li._hd) { li._hd = true; $('img', li).sizes = '900px'; } // sharper file as it comes close
             }
             sec.classList.toggle('going', z > 250);
@@ -1326,20 +1333,21 @@
             goal = clamp((y - top) / len, 0, 1) * (last - 380); if (!raf) raf = requestAnimationFrame(tick);
         };
         const size = () => {
-            const small = window.innerWidth < 760, W = Math.min(window.innerWidth * 0.52, 620); gap = small ? 330 : 400; last = Math.ceil(N / 2) * gap + 500;
+            wide = window.innerWidth; small = wide < 600; const W = Math.min(wide * 0.52, 620); gap = wide < 760 ? 330 : 400; last = Math.ceil(N / 2) * gap + 500;
             sec.style.setProperty('--W', W + 'px');
             frames.forEach((li, i) => {
-                const left = i % 2 === 0, w = li.offsetWidth * 0.625;
+                const left = i % 2 === 0, w = li.offsetWidth * (small ? 0.8 : 0.625);
                 depth[i] = -Math.floor(i / 2) * gap - (left ? 0 : gap / 2) - 150;
-                li.style.transform = 'translate(-50%,-50%) translate3d(' + (left ? -1 : 1) * (W - w * 0.27) + 'px,-10px,' + depth[i] + 'px) rotateY(' + (left ? 58 : -58) + 'deg) scale(0.625)';
+                spotX[i] = small ? w * 0.4 + wide * 0.05 : W - w * 0.27; li._by = 0; li.style.transform = hang(i, 0);
             });
             end.style.transform = 'translateZ(' + -last + 'px)';
-            [['translateX(-' + W + 'px)', ' rotateY(90deg)'], ['translateX(' + W + 'px)', ' rotateY(90deg)'], ['', ' rotateX(-90deg)'], ['', ' rotateX(-90deg)']].forEach((t, i) => { shell[i].dataset.at = t[0] + ' '; shell[i].firstChild.style.transform = 'translateZ(700px)' + t[1] + ' scale(2)'; });
+            [['translateX(-' + W + 'px)', ' rotateY(90deg)'], ['translateX(' + W + 'px)', ' rotateY(90deg)'], ['', ' rotateX(-90deg)'], ['', ' rotateX(-90deg)']].forEach((t, i) => { shell[i].dataset.at = t[0] + ' '; shell[i].firstChild.style.transform = 'translateZ(700px)' + t[1] + ' scale(' + (wide < 1100 ? 4 : 2) + ')'; });
             measure(); move(); draw();
         };
         size();
         window.addEventListener('scroll', () => { measure(); move(); }, { passive: true });
-        window.addEventListener('resize', size);
+        // a phone's address bar sliding away is also a resize: only a new width needs a new hallway
+        window.addEventListener('resize', () => { if (touch && window.innerWidth === wide) { measure(); move(); } else size(); });
         pics.forEach((a, i) => a.addEventListener('focus', () => { if (a.matches(':focus-visible')) { measure(); to(spot(i, 50), true); } }));
         end.addEventListener('focus', () => { if (end.matches(':focus-visible')) { measure(); to(top + len, true); } });
     }
