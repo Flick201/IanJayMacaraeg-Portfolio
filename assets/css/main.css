@@ -1074,14 +1074,18 @@ html:not(.js) .ms-me { left: 62%; }
 @media (max-width: 859px) { .ms-text { padding-top: 10rem; } .ms-say { max-width: 44ch; } .ms-sun, .ms-moon { --d: 70px; } }
 
 .footer { border-top: 1px solid var(--line); padding-block: 3.2rem 2rem; background: var(--bg-2); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr minmax(max-content, 1fr); gap: 2rem; }
 .footer h4 { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 1rem; }
 .footer li { margin-bottom: 0.45rem; }
 .footer-big { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; margin-bottom: 1rem; }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; align-items: center; }
 .clock { font-family: var(--font-mono); font-size: 0.82rem; display: inline-flex; align-items: center; gap: 0.5rem; }
 .to-top { display: inline-flex; align-items: center; gap: 0.6rem; }
-@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 1240px) { .footer-grid { grid-template-columns: 1fr 1fr minmax(max-content, 1fr); } .footer-grid > :first-child { grid-column: 1 / -1; } }
+/* the contact column takes the whole row, so the e-mail address stays on one line */
+@media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :is(:first-child, :last-child) { grid-column: 1 / -1; } }
+.footer li button { text-align: left; }
+@media (hover: none) { .footer .kbd { display: none; } }
 
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero { padding-top: calc(var(--nav-h) + clamp(3rem, 9vw, 8rem)); padding-bottom: clamp(2rem, 5vw, 4rem); position: relative; overflow: clip; }
@@ -1545,8 +1549,8 @@ html.js:not(.reduced):not(.no-gsap) .pn:not(.in) .cap { transform: translateY(10
 html:not(.js) .o-shop { display: none; }
 .o-menu { display: grid; gap: 0.9rem; padding: clamp(1.1rem, 1.9vw, 1.8rem); border-radius: 18px; background: #ffe08a; color: var(--ink); position: relative; }
 .o-menu :focus-visible, .o-serv input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.o-kind { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
-.kind-btn { min-height: 48px; padding: 0.3rem 0.6rem; font-weight: 700; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.o-kind { display: grid; grid-template-columns: 1fr 1.25fr; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.kind-btn { min-height: 48px; padding: 0.3rem 0.2rem; font-weight: 700; font-size: clamp(0.8rem, 3.9vw, 1rem); white-space: nowrap; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s; }
 .kind-btn:focus-visible { outline-offset: -6px !important; }
 .kind-btn[aria-pressed="true"] { background: var(--ink); color: #ffe08a; }
 .kind-btn[aria-pressed="true"]:focus-visible { outline-color: #ffe08a !important; }
